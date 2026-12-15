@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-glass="liquid" data-fluid="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#122B22" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MOTOFIT" />
+  <meta name="description" content="MOTOFIT — Find the right fit. Offline-ready motorcycle spare-parts catalogue." />
+  <title>MOTOFIT — Find the right fit.</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    /* =========================================================
+       MOTOFIT LIQUID GLASS DESIGN SYSTEM
+       Light: Warm Ivory & Forest Green | Dark: Obsidian & White
+       ========================================================= */
+    :root {
+      --bg-base: #EFEAE0;
+      --bg-elevated: rgba(255, 254, 250, 0.36);
+      --bg-glass: rgba(255, 253, 248, 0.34);
+      --bg-glass-strong: rgba(255, 253, 249, 0.56);
+      --bg-subtle: rgba(18, 43, 34, 0.06);
+      --bg-subtle-hover: rgba(18, 43, 34, 0.11);
+
+      --glass-blur: 22px;
+      --glass-saturate: 190%;
+      --glass-highlight: rgba(255, 255, 255, 0.85);
+      --glass-inner-ring: rgba(255, 255, 255, 0.36);
+      --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(255, 255, 255, 0.16) 100%);
+
+      --text-primary: #10281F;
+      --text-secondary: #435C52;
+      --text-muted: #6C8279;
+
+      --accent-solid: #122B22;
+      --accent-solid-text: #F6F3EB;
+      --accent-soft: rgba(132, 204, 22, 0.22);
+      --accent-border: rgba(101, 163, 13, 0.36);
+      --accent-eyebrow-text: #2A5209;
+      --focus-ring: rgba(123, 191, 24, 0.35);
+
+      --border-hairline: rgba(255, 255, 255, 0.55);
+      --border-strong: rgba(17, 42, 33, 0.16);
+
+      --status-direct-bg: rgba(132, 204, 22, 0.20);
+      --status-direct-text: #264F07;
+      --status-direct-border: rgba(101, 163, 13, 0.38);
+
+      --status-modified-bg: rgba(217, 155, 38, 0.18);
+      --status-modified-text: #7C4F04;
+      --status-modified-border: rgba(217, 155, 38, 0.40);
+
+      --status-incompatible-bg: rgba(204, 68, 59, 0.16);
+      --status-incompatible-text: #94241C;
+      --status-incompatible-border: rgba(204, 68, 59, 0.34);
+
+      --status-unverified-bg: rgba(100, 116, 139, 0.13);
+      --status-unverified-text: #475569;
+      --status-unverified-border: rgba(100, 116, 139, 0.36);
+
+      --shadow-soft: 0 12px 34px -10px rgba(17, 42, 33, 0.12), 0 2px 10px -2px rgba(17, 42, 33, 0.06);
+      --shadow-float: 0 24px 56px -14px rgba(17, 42, 33, 0.24);
+
+      --orb-1: rgba(154, 222, 58, 0.46);
+      --orb-2: rgba(24, 72, 54, 0.26);
+      --orb-3: rgba(114, 194, 150, 0.36);
+      --orb-4: rgba(218, 198, 158, 0.48);
+
+      --radius-xl: 26px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --nav-height: 78px;
+      --spring: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Elegant Monochrome Black & White Dark Mode */
+    html[data-theme="dark"] {
+      --bg-base: #060607;
+      --bg-elevated: rgba(255, 255, 255, 0.055);
+      --bg-glass: rgba(12, 12, 14, 0.46);
+      --bg-glass-strong: rgba(20, 20, 23, 0.68);
+      --bg-subtle: rgba(255, 255, 255, 0.07);
+      --bg-subtle-hover: rgba(255, 255, 255, 0.12);
+
+      --glass-highlight: rgba(255, 255, 255, 0.24);
+      --glass-inner-ring: rgba(255, 255, 255, 0.08);
+      --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.01) 50%, rgba(255, 255, 255, 0.06) 100%);
+
+      --text-primary: #F7F7F8;
+      --text-secondary: #A4A6AD;
+      --text-muted: #70737C;
+
+      --accent-solid: #F5F5F7;
+      --accent-solid-text: #09090B;
+      --accent-soft: rgba(255, 255, 255, 0.10);
+      --accent-border: rgba(255, 255, 255, 0.22);
+      --accent-eyebrow-text: #ECECEF;
+      --focus-ring: rgba(255, 255, 255, 0.28);
+
+      --border-hairline: rgba(255, 255, 255, 0.14);
+      --border-strong: rgba(255, 255, 255, 0.24);
+
+      --status-direct-bg: rgba(255, 255, 255, 0.12);
+      --status-direct-text: #F4F4F6;
+      --status-direct-border: rgba(255, 255, 255, 0.30);
+
+      --status-modified-bg: rgba(245, 184, 65, 0.13);
+      --status-modified-text: #F6CF7B;
+      --status-modified-border: rgba(245, 184, 65, 0.30);
+
+      --status-incompatible-bg: rgba(239, 98, 98, 0.13);
+      --status-incompatible-text: #F5A3A3;
+      --status-incompatible-border: rgba(239, 98, 98, 0.30);
+
+      --status-unverified-bg: rgba(255, 255, 255, 0.06);
+      --status-unverified-text: #B4B7C0;
+      --status-unverified-border: rgba(255, 255, 255, 0.24);
+
+      --shadow-soft: 0 16px 40px -12px rgba(0, 0, 0, 0.72);
+      --shadow-float: 0 26px 64px -14px rgba(0, 0, 0, 0.88);
+
+      --orb-1: rgba(255, 255, 255, 0.18);
+      --orb-2: rgba(145, 150, 165, 0.16);
+      --orb-3: rgba(220, 222, 228, 0.12);
+      --orb-4: rgba(70, 72, 80, 0.28);
+    }
+
+    /* User Glass Mode Variations */
+    html[data-glass="frosted"] {
+      --bg-elevated: rgba(255, 253, 248, 0.72);
+      --bg-glass: rgba(255, 253, 248, 0.68);
+      --bg-glass-strong: rgba(255, 253, 248, 0.86);
+      --glass-blur: 16px;
+      --glass-saturate: 145%;
+    }
+    html[data-theme="dark"][data-glass="frosted"] {
+      --bg-elevated: rgba(24, 24, 28, 0.72);
+      --bg-glass: rgba(16, 16, 19, 0.70);
+      --bg-glass-strong: rgba(22, 22, 26, 0.88);
+    }
+    html[data-glass="solid"] {
+      --bg-elevated: #FAF7F0;
+      --bg-glass: rgba(250, 247, 240, 0.96);
+      --bg-glass-strong: #FFFFFF;
+      --glass-blur: 2px;
+      --glass-saturate: 100%;
+    }
+    html[data-theme="dark"][data-glass="solid"] {
+      --bg-elevated: #121215;
+      --bg-glass: rgba(12, 12, 14, 0.96);
+      --bg-glass-strong: #17171B;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    /* Scroll fix: never apply overflow-x: hidden on BOTH html and body */
+    html {
+      overscroll-behavior-y: contain;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+      transition: background-color 320ms ease, color 320ms ease;
+      overscroll-behavior-y: contain;
+      touch-action: pan-y;
+    }
+    .app-shell {
+      position: relative;
+      min-height: 100dvh;
+      overflow-x: clip;
+    }
+
+    /* =========================================================
+       MOVING LIQUID FLUID LAYER (Visible Refraction Under Glass)
+       ========================================================= */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 320ms ease;
+    }
+    html[data-fluid="off"] .ambient-bg { opacity: 0.25; }
+    .fluid-blob {
+      position: absolute;
+      filter: blur(56px);
+      will-change: transform, border-radius;
+      opacity: 0.95;
+    }
+    .fluid-blob-1 {
+      width: min(74vw, 520px);
+      height: min(74vw, 520px);
+      top: -12%;
+      right: -14%;
+      background: radial-gradient(circle at 35% 35%, var(--orb-1), transparent 68%);
+      border-radius: 42% 58% 63% 37% / 44% 39% 61% 56%;
+      animation: liquidFlow1 13s ease-in-out infinite alternate;
+    }
+    .fluid-blob-2 {
+      width: min(82vw, 580px);
+      height: min(82vw, 580px);
+      bottom: -16%;
+      left: -18%;
+      background: radial-gradient(circle at 60% 45%, var(--orb-2), transparent 70%);
+      border-radius: 58% 42% 38% 62% / 53% 61% 39% 47%;
+      animation: liquidFlow2 16s ease-in-out infinite alternate;
+    }
+    .fluid-blob-3 {
+      width: min(64vw, 440px);
+      height: min(64vw, 440px);
+      top: 26%;
+      left: 14%;
+      background: radial-gradient(circle at 50% 50%, var(--orb-3), transparent 70%);
+      border-radius: 48% 52% 41% 59% / 60% 38% 62% 40%;
+      animation: liquidFlow3 14s ease-in-out infinite alternate;
+    }
+    .fluid-blob-4 {
+      width: min(56vw, 390px);
+      height: min(56vw, 390px);
+      top: 48%;
+      right: 4%;
+      background: radial-gradient(circle at 45% 55%, var(--orb-4), transparent 70%);
+      border-radius: 61% 39% 54% 46% / 41% 58% 42% 59%;
+      animation: liquidFlow4 18s ease-in-out infinite alternate;
+    }
+    html[data-fluid="off"] .fluid-blob { animation: none !important; }
+
+    @keyframes liquidFlow1 {
+      0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); border-radius: 42% 58% 63% 37% / 44% 39% 61% 56%; }
+      50%  { transform: translate3d(-14vw, 18vh, 0) rotate(65deg) scale(1.12); border-radius: 58% 42% 45% 55% / 52% 62% 38% 48%; }
+      100% { transform: translate3d(-24vw, 32vh, 0) rotate(130deg) scale(0.96); border-radius: 39% 61% 57% 43% / 61% 40% 60% 39%; }
+    }
+    @keyframes liquidFlow2 {
+      0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      50%  { transform: translate3d(18vw, -16vh, 0) rotate(-55deg) scale(1.14); }
+      100% { transform: translate3d(28vw, -28vh, 0) rotate(-110deg) scale(1.02); }
+    }
+    @keyframes liquidFlow3 {
+      0%   { transform: translate3d(-6vw, 4vh, 0) scale(0.95); }
+      50%  { transform: translate3d(16vw, -10vh, 0) scale(1.16); }
+      100% { transform: translate3d(26vw, 14vh, 0) scale(1.0); }
+    }
+    @keyframes liquidFlow4 {
+      0%   { transform: translate3d(4vw, 0, 0) rotate(0deg) scale(1); }
+      100% { transform: translate3d(-22vw, -22vh, 0) rotate(95deg) scale(1.15); }
+    }
+
+    /* =========================================================
+       TOP HEADER
+       ========================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      background: var(--bg-glass);
+      border-bottom: 1px solid var(--border-hairline);
+      box-shadow: inset 0 -1px 0 var(--glass-inner-ring);
+    }
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--accent-solid);
+      color: var(--accent-solid-text);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+      border: 1px solid var(--border-hairline);
+    }
+    html[data-theme="light"] .brand-mark {
+      color: #A4E635;
+    }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-name { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.06em; color: var(--text-primary); }
+    .brand-tagline { font-size: 0.74rem; color: var(--text-secondary); font-weight: 560; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .offline-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      font-size: 0.72rem;
+      font-weight: 650;
+      color: var(--text-secondary);
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #65A30D; }
+    html[data-theme="dark"] .status-dot { background: #F5F5F7; }
+    .status-dot.offline { background: #D99B26 !important; }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform var(--spring), background var(--spring), border-color var(--spring);
+    }
+    .icon-btn:hover { background: var(--bg-subtle-hover); border-color: var(--border-strong); transform: translateY(-1px); }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .install-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--accent-solid);
+      color: var(--accent-solid-text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+      transition: transform var(--spring);
+    }
+    .install-chip-btn:active { transform: scale(0.95); }
+
+    /* =========================================================
+       MAIN CONTENT & DIRECTIONAL TAB TRANSITIONS
+       ========================================================= */
+    .app-main {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 22px 18px calc(var(--nav-height) + 48px);
+    }
+
+    .tab-view { display: none; }
+    .tab-view.active { display: block; animation: fadeSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .tab-view.slide-from-right { animation: slideFromRight 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .tab-view.slide-from-left { animation: slideFromLeft 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes slideFromRight {
+      from { opacity: 0; transform: translate3d(32px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translate3d(-32px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Typography & Sections */
+    .hero-block { margin-bottom: 22px; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-eyebrow-text);
+      border: 1px solid var(--accent-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      margin-bottom: 11px;
+    }
+    .hero-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.62rem, 3.2vw, 2.2rem);
+      font-weight: 790;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .hero-subtitle { margin: 0; color: var(--text-secondary); font-size: 0.96rem; max-width: 58ch; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 26px 0 14px;
+    }
+    .section-title { margin: 0; font-size: 1.07rem; font-weight: 730; letter-spacing: -0.01em; }
+    .section-link {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 640;
+      cursor: pointer;
+      padding: 5px 10px;
+      border-radius: 10px;
+      transition: background var(--spring), color var(--spring);
+    }
+    .section-link:hover { background: var(--bg-subtle); color: var(--text-primary); }
+
+    /* =========================================================
+       CLEAR LIQUID GLASS CARDS & INTERACTIVE SHEEN
+       ========================================================= */
+    .glass-card, .stat-card, .product-card, .add-mode-card {
+      position: relative;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      border: 1px solid var(--border-hairline);
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 0 0 1px var(--glass-inner-ring),
+        var(--shadow-soft);
+    }
+    .glass-card::before, .stat-card::before, .product-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--glass-sheen);
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .glass-card { border-radius: var(--radius-xl); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+    .stat-card {
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: transform var(--spring), border-color var(--spring);
+      text-align: left;
+      overflow: hidden;
+    }
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .stat-card:active { transform: scale(0.98); }
+    .stat-value { display: block; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--text-primary); }
+    .stat-label { display: block; margin-top: 4px; font-size: 0.77rem; font-weight: 620; color: var(--text-secondary); }
+
+    /* Product Cards Grid */
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--spring), box-shadow var(--spring), border-color var(--spring);
+      text-align: left;
+      padding: 0;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-float);
+    }
+    .product-card:active { transform: scale(0.985); }
+    .product-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: rgba(128, 128, 128, 0.08);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .product-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-muted); font-size: 0.74rem; font-weight: 600; }
+    .card-category-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(12, 14, 14, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F7F7F8;
+      font-size: 0.7rem;
+      font-weight: 620;
+    }
+    .product-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .product-card-title { margin: 0; font-size: 1rem; font-weight: 730; color: var(--text-primary); line-height: 1.28; }
+    .product-part-no {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 2px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+    .card-compat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+
+    /* Compatibility Status Badges */
+    .fit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.71rem;
+      font-weight: 680;
+      border: 1px solid transparent;
+      line-height: 1.2;
+    }
+    .fit-direct { background: var(--status-direct-bg); color: var(--status-direct-text); border-color: var(--status-direct-border); }
+    .fit-modified { background: var(--status-modified-bg); color: var(--status-modified-text); border-color: var(--status-modified-border); }
+    .fit-incompatible { background: var(--status-incompatible-bg); color: var(--status-incompatible-text); border-color: var(--status-incompatible-border); }
+    .fit-unverified { background: var(--status-unverified-bg); color: var(--status-unverified-text); border: 1px dashed var(--status-unverified-border); }
+
+    /* Empty State */
+    .empty-state { padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .empty-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 4px;
+    }
+    .empty-state h3 { margin: 0; font-size: 1.15rem; font-weight: 740; }
+    .empty-state p { margin: 0; max-width: 44ch; font-size: 0.9rem; color: var(--text-secondary); }
+    .empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 660;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--spring), background var(--spring), box-shadow var(--spring), border-color var(--spring);
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: var(--accent-solid);
+      color: var(--accent-solid-text);
+      box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-secondary {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: var(--text-primary);
+      border-color: var(--border-hairline);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
+    }
+    .btn-secondary:hover { background: var(--bg-subtle-hover); border-color: var(--border-strong); }
+    .btn-danger { background: var(--status-incompatible-bg); color: var(--status-incompatible-text); border-color: var(--status-incompatible-border); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 10px; }
+
+    /* Add Tab Mode Switcher */
+    .add-mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+    .add-mode-card {
+      padding: 14px 12px;
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 660;
+      transition: all var(--spring);
+    }
+    .add-mode-card:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .add-mode-card.active {
+      background: var(--accent-solid);
+      color: var(--accent-solid-text);
+      border-color: var(--accent-solid);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.28);
+    }
+
+    .add-panel { display: none; }
+    .add-panel.active { display: block; animation: fadeSlideUp 240ms ease; }
+
+    /* Forms & Inputs */
+    .form-card { padding: 22px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.82rem; font-weight: 680; color: var(--text-secondary); }
+    .input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color var(--spring), box-shadow var(--spring), background var(--spring);
+    }
+    html[data-theme="dark"] .input,
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] textarea {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+    html[data-theme="dark"] select option {
+      background: #141417;
+      color: #F7F7F8;
+    }
+    .input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-solid);
+      box-shadow: 0 0 0 3px var(--focus-ring);
+    }
+    textarea { resize: vertical; min-height: 84px; }
+
+    /* Image Uploader */
+    .upload-box {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .upload-preview {
+      width: 88px;
+      height: 88px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+    .upload-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .upload-controls { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 190px; }
+    .upload-hint { font-size: 0.77rem; color: var(--text-muted); }
+
+    /* Tag & Compatibility Builder */
+    .inline-builder { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .inline-builder .input { flex: 2; min-width: 165px; }
+    .inline-builder select { flex: 1.2; min-width: 135px; }
+    .suggestions-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .suggestion-chip {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--spring);
+    }
+    .suggestion-chip:hover { background: var(--accent-soft); color: var(--text-primary); border-color: var(--border-strong); }
+
+    .compat-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .compat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
+    }
+    .compat-item-main { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .compat-item-name { font-weight: 680; font-size: 0.9rem; }
+    .compat-item-note { font-size: 0.78rem; color: var(--text-secondary); }
+    .remove-chip-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+    }
+    .remove-chip-btn:hover { background: var(--bg-subtle); color: var(--status-incompatible-text); }
+
+    .tag-chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-hairline);
+      font-size: 0.78rem;
+      font-weight: 620;
+      color: var(--text-primary);
+    }
+    .tag-pill.interactive { cursor: pointer; transition: all var(--spring); }
+    .tag-pill.interactive:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .tag-pill.active {
+      background: var(--accent-solid);
+      color: var(--accent-solid-text);
+      border-color: var(--accent-solid);
+    }
+
+    /* Search Screen */
+    .search-bar-wrap { position: relative; display: flex; align-items: center; margin-bottom: 14px; }
+    .search-icon { position: absolute; left: 16px; color: var(--text-muted); pointer-events: none; display: grid; place-items: center; }
+    .search-input {
+      width: 100%;
+      padding: 15px 46px;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-soft);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color var(--spring), box-shadow var(--spring);
+    }
+    .search-input:focus { border-color: var(--accent-solid); box-shadow: 0 0 0 4px var(--focus-ring), var(--shadow-soft); }
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: none;
+      place-items: center;
+    }
+    .search-clear.visible { display: grid; }
+
+    .filter-block { margin-bottom: 14px; }
+    .filter-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+      display: block;
+    }
+    .search-meta { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 12px; font-size: 0.84rem; color: var(--text-secondary); font-weight: 600; }
+
+    /* Floating Clear-Glass Bottom Navigation with Sliding Pill */
+    .bottom-nav-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 45;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    .bottom-nav {
+      pointer-events: auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 100%;
+      max-width: 404px;
+      padding: 6px;
+      border-radius: 26px;
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-float);
+    }
+    .nav-pill-indicator {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      bottom: 6px;
+      width: calc((100% - 24px) / 3);
+      border-radius: 20px;
+      background: var(--accent-solid);
+      box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .nav-btn {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 9px 10px;
+      border-radius: 20px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 240ms ease, transform var(--spring);
+    }
+    .nav-btn:active { transform: scale(0.94); }
+    .nav-btn.active { color: var(--accent-solid-text); }
+    html[data-theme="light"] .nav-btn.active { color: #A4E635; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(6, 8, 8, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; animation: fadeIn 180ms ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-float);
+      padding: 22px;
+      position: relative;
+      animation: scaleIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-sheet.narrow { max-width: 460px; }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .detail-hero-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--border-hairline); margin-bottom: 16px; }
+    .detail-placeholder { width: 100%; height: 170px; border-radius: var(--radius-lg); background: var(--bg-subtle); display: grid; place-items: center; margin-bottom: 16px; color: var(--text-muted); }
+    .unverified-notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--status-unverified-bg);
+      border: 1px dashed var(--status-unverified-border);
+      color: var(--status-unverified-text);
+      font-size: 0.8rem;
+      margin-top: 10px;
+    }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-hairline); }
+
+    /* Options Controls */
+    .option-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 10px;
+    }
+    .option-meta { display: flex; flex-direction: column; gap: 2px; }
+    .option-title { font-size: 0.9rem; font-weight: 700; color: var(--text-primary); }
+    .option-desc { font-size: 0.77rem; color: var(--text-secondary); }
+
+    .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch-slider {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      background: var(--border-strong);
+      border-radius: var(--radius-pill);
+      transition: background 220ms ease;
+    }
+    .switch-slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .switch input:checked + .switch-slider { background: var(--accent-solid); }
+    html[data-theme="dark"] .switch input:checked + .switch-slider::before { background: #09090B; }
+    .switch input:checked + .switch-slider::before { transform: translateX(20px); }
+
+    .segmented-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .seg-btn {
+      padding: 8px 6px;
+      border-radius: 11px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 660;
+      cursor: pointer;
+      transition: all var(--spring);
+    }
+    .seg-btn.active { background: var(--accent-solid); color: var(--accent-solid-text); border-color: var(--accent-solid); }
+
+    /* Import Review */
+    .import-conflict-row {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .import-conflict-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    /* Toast */
+    .toast-container { position: fixed; top: 76px; right: 18px; z-index: 100; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+    .toast {
+      pointer-events: auto;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--accent-solid);
+      color: var(--accent-solid-text);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-float);
+      font-size: 0.86rem;
+      font-weight: 650;
+      animation: fadeSlideUp 200ms ease;
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid { gap: 8px; }
+      .stat-card { padding: 12px; }
+      .stat-value { font-size: 1.3rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .offline-pill span.label-text { display: none; }
+      .modal-sheet { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Moving Liquid Fluid Layer -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="fluid-blob fluid-blob-1"></div>
+      <div class="fluid-blob fluid-blob-2"></div>
+      <div class="fluid-blob fluid-blob-3"></div>
+      <div class="fluid-blob fluid-blob-4"></div>
+    </div>
+
+    <!-- Top App Bar -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand" id="brandHomeBtn" role="button" tabindex="0" aria-label="MOTOFIT Home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3.2"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">MOTOFIT</span>
+            <span class="brand-tagline">Find the right fit.</span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="install-chip-btn" id="headerInstallBtn" style="display:none;">Install</button>
+          <div class="offline-pill" id="networkBadge" title="Local storage status">
+            <span class="status-dot" id="networkDot"></span>
+            <span class="label-text" id="networkLabel">Offline Ready</span>
+          </div>
+          <button class="icon-btn" id="optionsOpenBtn" aria-label="User options and preferences" title="Options">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+              <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+              <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+            <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main" id="swipeRegion">
+      <!-- ==================== TAB 1: HOME ==================== -->
+      <section id="view-home" class="tab-view active" aria-label="Home">
+        <div class="hero-block">
+          <span class="hero-eyebrow" id="homeEyebrow">Workshop Parts Companion</span>
+          <h1 class="hero-title" id="homeWelcomeTitle">Welcome to MOTOFIT</h1>
+          <p class="hero-subtitle">Store spare parts once, tag motorcycle fitments cleanly, and find the right fit offline in seconds.</p>
+        </div>
+
+        <div class="stats-grid" id="homeStatsGrid">
+          <button class="stat-card" data-jump-search="all">
+            <span class="stat-value" id="statTotalParts">0</span>
+            <span class="stat-label">Saved Parts</span>
+          </button>
+          <button class="stat-card" data-jump-search="Direct Fit">
+            <span class="stat-value" id="statDirectFits">0</span>
+            <span class="stat-label">Direct Fit Links</span>
+          </button>
+          <button class="stat-card" data-jump-search="tags">
+            <span class="stat-value" id="statUniqueTags">0</span>
+            <span class="stat-label">Active Tags</span>
+          </button>
+        </div>
+
+        <div id="homeEmptyState" class="glass-card empty-state" style="display:none">
+          <div class="empty-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <h3>Your workshop catalogue is empty</h3>
+          <p>Start by adding a spare part manually with its photo and compatibility tags, or import a catalogue file shared by another workshop.</p>
+          <div class="empty-actions">
+            <button class="btn btn-primary" id="emptyAddBtn">Add First Part</button>
+            <button class="btn btn-secondary" id="emptyImportBtn">Import Records</button>
+          </div>
+        </div>
+
+        <div id="recentlyAddedSection" style="display:none">
+          <div class="section-header">
+            <h2 class="section-title">Recently Added</h2>
+            <button class="section-link" id="homeBrowseAllBtn">Browse All &rarr;</button>
+          </div>
+          <div class="products-grid" id="recentlyAddedGrid"></div>
+        </div>
+
+        <div id="recentlyViewedSection" style="display:none">
+          <div class="section-header">
+            <h2 class="section-title">Recently Viewed</h2>
+          </div>
+          <div class="products-grid" id="recentlyViewedGrid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: ADD ==================== -->
+      <section id="view-add" class="tab-view" aria-label="Add, Import or Export">
+        <div class="hero-block">
+          <h1 class="hero-title" id="addViewTitle">Catalogue Actions</h1>
+          <p class="hero-subtitle">Add a spare part manually, import records from peers, or export your local catalogue.</p>
+        </div>
+
+        <div class="add-mode-grid" role="tablist" aria-label="Add actions">
+          <button class="add-mode-card active" data-mode="manual" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Manually</span>
+          </button>
+          <button class="add-mode-card" data-mode="import" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Import</span>
+          </button>
+          <button class="add-mode-card" data-mode="export" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Export</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Add / Edit Manually -->
+        <div id="panel-manual" class="add-panel active">
+          <form id="partForm" class="glass-card form-card" novalidate>
+            <input type="hidden" id="editingId" />
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:10px;flex-wrap:wrap;">
+              <h2 class="section-title" id="formModeHeading">Add Spare Part</h2>
+              <button type="button" class="btn btn-secondary btn-sm" id="cancelEditBtn" style="display:none">Cancel Edit</button>
+            </div>
+
+            <div class="form-group">
+              <label>Product Picture</label>
+              <div class="upload-box">
+                <div class="upload-preview" id="imagePreviewBox">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <div class="upload-controls">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <label for="partImageInput" class="btn btn-secondary btn-sm" style="cursor:pointer;margin:0;">Choose Photo</label>
+                    <button type="button" class="btn btn-secondary btn-sm" id="removeImageBtn" style="display:none;">Remove</button>
+                  </div>
+                  <input type="file" id="partImageInput" accept="image/*" style="display:none" />
+                  <span class="upload-hint">Compressed automatically for fast offline storage.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="partName">Product Name *</label>
+                <input class="input" id="partName" type="text" placeholder="e.g. Timing Chain" required />
+              </div>
+
+              <div class="form-group">
+                <label for="partNumber">Part Number</label>
+                <input class="input" id="partNumber" type="text" placeholder="e.g. 14401-KST-940" />
+              </div>
+
+              <div class="form-group full">
+                <label for="partCategory">Category</label>
+                <input class="input" id="partCategory" type="text" placeholder="e.g. Engine, Brakes, Electrical" />
+                <div class="suggestions-strip" id="categoryQuickChips"></div>
+              </div>
+
+              <div class="form-group full">
+                <label for="partDescription">Description / Workshop Notes</label>
+                <textarea id="partDescription" placeholder="Dimensions, tooth count, OEM specs, or workshop observations..."></textarea>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Motorcycle Compatibility Tags &amp; Fit Status</label>
+              <div class="inline-builder">
+                <input class="input" id="compatTagInput" type="text" placeholder="Motorcycle / model (e.g. Splendor Plus)" autocomplete="off" />
+                <select id="compatStatusSelect" aria-label="Compatibility status">
+                  <option value="Unverified">Unverified</option>
+                  <option value="Direct Fit">Direct Fit</option>
+                  <option value="Modified Fit">Modified Fit</option>
+                  <option value="Incompatible">Incompatible</option>
+                </select>
+                <input class="input" id="compatNoteInput" type="text" placeholder="Optional note (e.g. BS4/BS6)" style="flex:1.2;min-width:130px;" />
+                <button type="button" class="btn btn-secondary btn-sm" id="addCompatBtn">+ Add Fit</button>
+              </div>
+              <div class="suggestions-strip" id="compatSuggestions"></div>
+              <div class="compat-list" id="compatList"></div>
+            </div>
+
+            <div class="form-group">
+              <label>Additional Search Tags (Make, Part Type, Keywords)</label>
+              <div class="inline-builder">
+                <input class="input" id="generalTagInput" type="text" placeholder="e.g. Hero, Timing Chain, OEM" autocomplete="off" />
+                <button type="button" class="btn btn-secondary btn-sm" id="addGeneralTagBtn">+ Add Tag</button>
+              </div>
+              <div class="suggestions-strip" id="generalTagSuggestions"></div>
+              <div class="tag-chips-wrap" id="generalTagList"></div>
+            </div>
+
+            <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;">
+              <button type="reset" class="btn btn-secondary" id="resetFormBtn">Clear</button>
+              <button type="submit" class="btn btn-primary" id="savePartBtn">Save Part</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Panel 2: Import -->
+        <div id="panel-import" class="add-panel">
+          <div class="glass-card form-card">
+            <h2 class="section-title" style="margin-bottom:8px;">Import Shared Records</h2>
+            <p style="margin:0 0 16px;color:var(--text-secondary);font-size:0.9rem;">
+              Load a <code>.motofit.json</code> or <code>.json</code> file shared by another workshop. Existing records are never silently overwritten — conflicts are reviewed first.
+            </p>
+
+            <div class="upload-box" style="margin-bottom:16px;">
+              <div class="upload-controls">
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                  <label for="importFileInput" class="btn btn-primary" style="cursor:pointer;margin:0;">Select JSON File</label>
+                  <input type="file" id="importFileInput" accept=".json,.motofit.json,application/json" style="display:none" />
+                  <span class="upload-hint">Validates structure, tags &amp; fit statuses automatically.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="importJsonPaste">Or Paste Shared JSON</label>
+              <textarea id="importJsonPaste" placeholder="Paste exported MOTOFIT JSON here..."></textarea>
+              <div style="margin-top:10px;">
+                <button type="button" class="btn btn-secondary" id="parsePastedImportBtn">Review Pasted Data</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Export -->
+        <div id="panel-export" class="add-panel">
+          <div class="glass-card form-card">
+            <h2 class="section-title" style="margin-bottom:8px;">Export Catalogue</h2>
+            <p style="margin:0 0 18px;color:var(--text-secondary);font-size:0.9rem;">
+              Create a portable backup file containing your parts, compressed images, tags, and compatibility statuses. No account required.
+            </p>
+
+            <div class="compat-item" style="margin-bottom:14px;">
+              <div>
+                <strong id="exportCountLabel">0 parts ready to export</strong>
+                <div class="compat-item-note">Saved locally in IndexedDB</div>
+              </div>
+              <button type="button" class="btn btn-primary" id="exportAllBtn">Download Backup</button>
+            </div>
+
+            <div class="compat-item">
+              <div>
+                <strong>Share via System Sheet</strong>
+                <div class="compat-item-note">Send the catalogue file directly on supported browsers</div>
+              </div>
+              <button type="button" class="btn btn-secondary" id="shareAllBtn">Share File</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: SEARCH ==================== -->
+      <section id="view-search" class="tab-view" aria-label="Search Catalogue">
+        <div class="hero-block">
+          <h1 class="hero-title">Search Parts &amp; Fitments</h1>
+          <p class="hero-subtitle">Search by product name, part number, motorcycle model, or tap tags to narrow results.</p>
+        </div>
+
+        <div class="search-bar-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="search" id="searchInput" class="search-input" placeholder="Try 'Timing Chain', 'Splendor Plus', '14401'..." autocomplete="off" />
+          <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="filter-block">
+          <span class="filter-label">Compatibility Status</span>
+          <div class="tag-chips-wrap" id="statusFilters"></div>
+        </div>
+
+        <div class="filter-block" id="relatedTagsBlock" style="display:none">
+          <span class="filter-label" id="relatedTagsLabel">Suggested Tags</span>
+          <div class="tag-chips-wrap" id="relatedTagsWrap"></div>
+        </div>
+
+        <div class="filter-block" id="activeFiltersBlock" style="display:none">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span class="filter-label" style="margin:0;">Active Tag Filters</span>
+            <button type="button" class="section-link" id="clearAllFiltersBtn">Clear all</button>
+          </div>
+          <div class="tag-chips-wrap" id="activeFiltersWrap"></div>
+        </div>
+
+        <div class="search-meta">
+          <span id="searchResultsMeta">0 matching parts</span>
+        </div>
+
+        <div class="products-grid" id="searchResultsGrid"></div>
+
+        <div id="searchEmptyState" class="glass-card empty-state" style="display:none;margin-top:14px;">
+          <h3>No matching parts found</h3>
+          <p>Try another keyword, remove a tag filter, or add this spare part to your catalogue.</p>
+          <button class="btn btn-secondary btn-sm" id="searchResetBtn">Reset Filters</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Navigation (Exactly 3 Primary Tabs) -->
+    <nav class="bottom-nav-wrap" aria-label="Primary Navigation">
+      <div class="bottom-nav">
+        <div class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></div>
+        <button class="nav-btn active" data-tab="home" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="nav-btn" data-tab="add" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>Add</span>
+        </button>
+        <button class="nav-btn" data-tab="search" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>Search</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: USER OPTIONS ==================== -->
+  <div class="modal-backdrop" id="optionsModal" role="dialog" aria-modal="true" aria-labelledby="optionsTitle">
+    <div class="modal-sheet narrow">
+      <div class="modal-top">
+        <div>
+          <h2 id="optionsTitle" style="margin:0;font-size:1.25rem;">Workshop &amp; App Options</h2>
+          <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.84rem;">Personalize glass clarity, gestures, and install status.</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeOptionsBtn" aria-label="Close options">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label for="optWorkshopName">Workshop Name (Home Greeting)</label>
+        <input class="input" id="optWorkshopName" type="text" placeholder="e.g. MOTOFIT or Apex Motors" maxlength="40" />
+      </div>
+
+      <div class="form-group">
+        <label>Glass &amp; Surface Clarity</label>
+        <div class="segmented-3" id="optGlassModeGroup">
+          <button type="button" class="seg-btn" data-glass="liquid">Clear Liquid</button>
+          <button type="button" class="seg-btn" data-glass="frosted">Soft Frosted</button>
+          <button type="button" class="seg-btn" data-glass="solid">Crisp Solid</button>
+        </div>
+      </div>
+
+      <div class="option-row">
+        <div class="option-meta">
+          <span class="option-title">Swipe Left / Right Tabs</span>
+          <span class="option-desc">Swipe horizontally to switch Home, Add &amp; Search</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="optSwipeToggle" />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="option-row">
+        <div class="option-meta">
+          <span class="option-title">Moving Fluid Glass Backdrop</span>
+          <span class="option-desc">Animated organic reflections behind clear glass</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="optFluidToggle" />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="form-group" style="margin-top:14px;">
+        <label for="optDefaultFitStatus">Default Fitment Status on New Tags</label>
+        <select id="optDefaultFitStatus">
+          <option value="Unverified">Unverified (Recommended)</option>
+          <option value="Direct Fit">Direct Fit</option>
+          <option value="Modified Fit">Modified Fit</option>
+          <option value="Incompatible">Incompatible</option>
+        </select>
+      </div>
+
+      <div class="option-row" style="margin-top:10px;flex-direction:column;align-items:stretch;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div class="option-meta">
+            <span class="option-title">Install App (PWA)</span>
+            <span class="option-desc" id="pwaStatusDesc">Checking install readiness...</span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="optInstallBtn">Install</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="downloadPngIconsBtn">Download PNG Icons (192 &amp; 512px)</button>
+      </div>
+
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button type="button" class="btn btn-danger btn-sm" id="optClearAllBtn">Clear All Data</button>
+        <button type="button" class="btn btn-primary btn-sm" id="optDoneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PRODUCT DETAIL ==================== -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div>
+          <span class="fit-badge fit-direct" id="detailCategoryBadge" style="margin-bottom:6px;">Category</span>
+          <h2 id="detailTitle" style="margin:0;font-size:1.35rem;line-height:1.2;"></h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="Close details">&times;</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRMATION ==================== -->
+  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-sheet narrow">
+      <h2 id="confirmTitle" style="margin:0 0 8px;font-size:1.18rem;">Delete Spare Part?</h2>
+      <p id="confirmMessage" style="margin:0;color:var(--text-secondary);font-size:0.92rem;"></p>
+      <div class="modal-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmDeleteBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: IMPORT CONFLICT REVIEW ==================== -->
+  <div class="modal-backdrop" id="importModal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div>
+          <h2 id="importModalTitle" style="margin:0;font-size:1.25rem;">Review Import</h2>
+          <p id="importSummaryText" style="margin:4px 0 0;color:var(--text-secondary);font-size:0.86rem;"></p>
+        </div>
+        <button type="button" class="icon-btn" id="closeImportModalBtn" aria-label="Close import review">&times;</button>
+      </div>
+      <div id="importReviewBody"></div>
+      <div class="modal-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-secondary" id="cancelImportBtn">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmImportBtn">Apply Import</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =========================================================
+         1. APP GUARD: RESTRICT LONG-CLICK, REFRESH & ZOOMING
+            (Preserves normal vertical touch scrolling)
+         ========================================================= */
+      function initAppProtections() {
+        document.addEventListener('contextmenu', (e) => {
+          e.preventDefault();
+        }, { passive: false });
+
+        ['gesturestart', 'gesturechange', 'gestureend'].forEach(evt => {
+          document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
+        });
+
+        // Only block multi-finger pinch zoom; single-finger vertical scroll stays untouched
+        document.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+
+        // Prevent double-tap zoom on non-form elements
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', (e) => {
+          const now = Date.now();
+          if (now - lastTouchEnd <= 260) {
+            const tag = (e.target && e.target.tagName) || '';
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+              e.preventDefault();
+            }
+          }
+          lastTouchEnd = now;
+        }, { passive: false });
+
+        document.addEventListener('wheel', (e) => {
+          if (e.ctrlKey || e.metaKey) e.preventDefault();
+        }, { passive: false });
+
+        document.addEventListener('keydown', (e) => {
+          const k = (e.key || '').toLowerCase();
+          if (k === 'f5') { e.preventDefault(); return; }
+          if ((e.ctrlKey || e.metaKey) && ['r', '+', '=', '-', '_', '0'].includes(k)) {
+            e.preventDefault();
+          }
+        });
+      }
+
+      /* =========================================================
+         2. CANONICAL TAG DICTIONARY
+         ========================================================= */
+      const CANONICAL_CATEGORIES = [
+        'Engine', 'Brakes', 'Transmission', 'Electrical', 'Suspension',
+        'Filters', 'Cables', 'Lighting', 'Body & Frame', 'Wheels & Tyres', 'Fuel System'
+      ];
+
+      const CANONICAL_TAGS = [
+        'Hero', 'Honda', 'Bajaj', 'TVS', 'Royal Enfield', 'Yamaha', 'Suzuki', 'KTM', 'Kawasaki',
+        'Splendor Plus', 'HF Deluxe', 'Passion Pro', 'Glamour', 'Xpulse 200',
+        'Activa 6G', 'Shine 125', 'SP 125', 'Unicorn 160', 'Hornet 2.0',
+        'Pulsar 150', 'Pulsar NS200', 'Platina 100', 'CT 100', 'Dominar 400',
+        'Apache RTR 160', 'Apache RTR 200', 'Jupiter 110', 'Raider 125', 'XL100',
+        'Classic 350', 'Bullet 350', 'Himalayan', 'Hunter 350', 'Meteor 350',
+        'FZ-S V3', 'R15 V4', 'MT-15', 'RayZR 125',
+        'Access 125', 'Gixxer 155', 'Duke 200', 'Duke 390',
+        'Timing Chain', 'Clutch Plate', 'Brake Pad', 'Brake Shoe', 'Air Filter',
+        'Oil Filter', 'Spark Plug', 'Chain Sprocket Kit', 'Clutch Cable', 'Throttle Cable',
+        'Headlight Bulb', 'Rectifier Regulator', 'Stator Coil', 'Wheel Bearing', 'Fork Oil Seal'
+      ];
+
+      const TAG_ALIAS_MAP = {
+        'splendor+': 'Splendor Plus', 'splender plus': 'Splendor Plus', 'splendor plus': 'Splendor Plus', 'splendor': 'Splendor Plus',
+        'hf delux': 'HF Deluxe', 'hf deluxe': 'HF Deluxe',
+        'activa 6 g': 'Activa 6G', 'activa6g': 'Activa 6G',
+        'classic350': 'Classic 350', 're classic 350': 'Classic 350', 'bullet350': 'Bullet 350',
+        'pulsar150': 'Pulsar 150', 'pulser 150': 'Pulsar 150', 'ns200': 'Pulsar NS200', 'ns 200': 'Pulsar NS200',
+        'apache 160': 'Apache RTR 160', 'rtr 160': 'Apache RTR 160',
+        're': 'Royal Enfield', 'royalenfield': 'Royal Enfield',
+        'xpulse': 'Xpulse 200', 'shine': 'Shine 125', 'unicorn': 'Unicorn 160',
+        'fzs': 'FZ-S V3', 'fz s': 'FZ-S V3', 'r15': 'R15 V4', 'mt15': 'MT-15',
+        'access': 'Access 125', 'jupiter': 'Jupiter 110'
+      };
+
+      const VALID_STATUSES = ['Direct Fit', 'Modified Fit', 'Incompatible', 'Unverified'];
+      const TAB_ORDER = ['home', 'add', 'search'];
+
+      /* =========================================================
+         3. USER PREFERENCES
+         ========================================================= */
+      const DEFAULT_PREFS = {
+        theme: 'light',
+        glassMode: 'liquid',
+        swipeTabs: true,
+        fluidGlow: true,
+        workshopName: '',
+        defaultFitStatus: 'Unverified'
+      };
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem('motofit_prefs');
+          if (!raw) {
+            const legacyTheme = localStorage.getItem('motofit_theme');
+            return { ...DEFAULT_PREFS, theme: legacyTheme === 'dark' ? 'dark' : 'light' };
+          }
+          return { ...DEFAULT_PREFS, ...JSON.parse(raw) };
+        } catch {
+          return { ...DEFAULT_PREFS };
+        }
+      }
+
+      function savePrefs(prefs) {
+        try {
+          localStorage.setItem('motofit_prefs', JSON.stringify(prefs));
+          localStorage.setItem('motofit_theme', prefs.theme);
+        } catch {}
+      }
+
+      /* =========================================================
+         4. TAG NORMALIZATION & FUZZY MATCHING
+         ========================================================= */
+      function normalizeTagKey(raw) {
+        return String(raw || '')
+          .trim().toLowerCase()
+          .replace(/&/g, ' and ').replace(/\+/g, ' plus ')
+          .replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function titleCaseTag(raw) {
+        return String(raw || '').trim().replace(/\s+/g, ' ').split(' ')
+          .map(w => (/^[A-Z0-9]{2,5}$/.test(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)))
+          .join(' ');
+      }
+
+      function levenshtein(a, b) {
+        const m = a.length, n = b.length;
+        if (!m) return n;
+        if (!n) return m;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = 0; i <= m; i++) dp[i][0] = i;
+        for (let j = 0; j <= n; j++) dp[0][j] = j;
+        for (let i = 1; i <= m; i++) {
+          for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+          }
+        }
+        return dp[m][n];
+      }
+
+      function resolveCanonicalTag(rawInput) {
+        const cleaned = String(rawInput || '').trim().replace(/\s+/g, ' ');
+        if (!cleaned) return null;
+        const key = normalizeTagKey(cleaned);
+
+        if (TAG_ALIAS_MAP[key]) {
+          const label = TAG_ALIAS_MAP[key];
+          return { key: normalizeTagKey(label), label };
+        }
+        for (const t of state.savedTags.values()) if (t.key === key) return { key: t.key, label: t.label };
+        for (const canon of CANONICAL_TAGS) if (normalizeTagKey(canon) === key) return { key: normalizeTagKey(canon), label: canon };
+
+        const maxDist = key.length >= 7 ? 2 : 1;
+        for (const t of state.savedTags.values()) {
+          if (Math.abs(t.key.length - key.length) <= maxDist && levenshtein(t.key, key) <= maxDist) return { key: t.key, label: t.label };
+        }
+        for (const canon of CANONICAL_TAGS) {
+          const cKey = normalizeTagKey(canon);
+          if (Math.abs(cKey.length - key.length) <= maxDist && levenshtein(cKey, key) <= maxDist) return { key: cKey, label: canon };
+        }
+        return { key, label: titleCaseTag(cleaned) };
+      }
+
+      /* =========================================================
+         5. INDEXEDDB STORAGE LAYER
+         ========================================================= */
+      const DB_NAME = 'motofit_catalogue_db';
+      const DB_VERSION = 1;
+      let dbInstance = null;
+
+      function openDB() {
+        if (dbInstance) return Promise.resolve(dbInstance);
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('products')) {
+              const pStore = db.createObjectStore('products', { keyPath: 'id' });
+              pStore.createIndex('createdAt', 'createdAt');
+              pStore.createIndex('lastViewedAt', 'lastViewedAt');
+            }
+            if (!db.objectStoreNames.contains('tags')) {
+              db.createObjectStore('tags', { keyPath: 'key' });
+            }
+          };
+          req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function dbGetAll(storeName) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function dbPut(storeName, item) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).put(item);
+          tx.oncomplete = () => resolve(item);
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function dbDelete(storeName, key) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function dbClearAll() {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(['products', 'tags'], 'readwrite');
+          tx.objectStore('products').clear();
+          tx.objectStore('tags').clear();
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function rebuildTagIndex(products) {
+        const map = new Map();
+        const touch = (label) => {
+          const res = resolveCanonicalTag(label);
+          if (!res) return;
+          const prev = map.get(res.key);
+          map.set(res.key, { key: res.key, label: res.label, count: (prev ? prev.count : 0) + 1 });
+        };
+        for (const p of products) {
+          if (p.category) touch(p.category);
+          for (const t of (p.tags || [])) touch(t);
+          for (const c of (p.compatibilities || [])) touch(c.tag);
+        }
+        state.savedTags = map;
+        const db = await openDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('tags', 'readwrite');
+          const store = tx.objectStore('tags');
+          store.clear();
+          for (const entry of map.values()) store.put(entry);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      /* =========================================================
+         6. APPLICATION STATE & HELPERS
+         ========================================================= */
+      const state = {
+        prefs: loadPrefs(),
+        products: [],
+        savedTags: new Map(),
+        activeTab: 'home',
+        addMode: 'manual',
+        draftImageData: '',
+        draftCompatibilities: [],
+        draftGeneralTags: [],
+        searchQuery: '',
+        searchStatusFilter: 'All',
+        activeTagFilters: new Set(),
+        confirmAction: null,
+        pendingImportPlan: null,
+        deferredInstallPrompt: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function generateId() {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        return 'mf_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function showToast(msg) {
+        const container = $('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          el.style.transition = 'all 220ms ease';
+          setTimeout(() => el.remove(), 230);
+        }, 2500);
+      }
+
+      function statusClass(status) {
+        switch (status) {
+          case 'Direct Fit': return 'fit-direct';
+          case 'Modified Fit': return 'fit-modified';
+          case 'Incompatible': return 'fit-incompatible';
+          default: return 'fit-unverified';
+        }
+      }
+
+      function statusIcon(status) {
+        switch (status) {
+          case 'Direct Fit': return '✓';
+          case 'Modified Fit': return '~';
+          case 'Incompatible': return '✕';
+          default: return '?';
+        }
+      }
+
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Unable to read image'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Invalid image file'));
+            img.onload = () => {
+              const maxSide = 900;
+              let { width, height } = img;
+              if (width > maxSide || height > maxSide) {
+                if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; }
+                else { width = Math.round((width * maxSide) / height); height = maxSide; }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = width;
+              canvas.height = height;
+              canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+              const webp = canvas.toDataURL('image/webp', 0.82);
+              resolve(webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', 0.82));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function getAllProductTags(product) {
+        const set = new Map();
+        const add = (t) => {
+          const res = resolveCanonicalTag(t);
+          if (res) set.set(res.key, res.label);
+        };
+        if (product.category) add(product.category);
+        (product.tags || []).forEach(add);
+        (product.compatibilities || []).forEach(c => add(c.tag));
+        return Array.from(set.entries()).map(([key, label]) => ({ key, label }));
+      }
+
+      /* =========================================================
+         7. PREFERENCES, THEME, NAVIGATION & SWIPE
+         ========================================================= */
+      function applyPreferences() {
+        const p = state.prefs;
+        document.documentElement.setAttribute('data-theme', p.theme);
+        document.documentElement.setAttribute('data-glass', p.glassMode);
+        document.documentElement.setAttribute('data-fluid', p.fluidGlow ? 'on' : 'off');
+
+        const isDark = p.theme === 'dark';
+        $('themeIconSun').style.display = isDark ? 'block' : 'none';
+        $('themeIconMoon').style.display = isDark ? 'none' : 'block';
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', isDark ? '#060607' : '#122B22');
+
+        const customName = (p.workshopName || '').trim();
+        $('homeWelcomeTitle').textContent = customName ? `Welcome, ${customName}` : 'Welcome to MOTOFIT';
+        $('homeEyebrow').textContent = customName ? 'MOTOFIT Workshop Companion' : 'Workshop Parts Companion';
+        if (!$('editingId').value) {
+          $('compatStatusSelect').value = VALID_STATUSES.includes(p.defaultFitStatus) ? p.defaultFitStatus : 'Unverified';
+        }
+      }
+
+      function syncOptionsModalUI() {
+        const p = state.prefs;
+        $('optWorkshopName').value = p.workshopName || '';
+        $('optSwipeToggle').checked = !!p.swipeTabs;
+        $('optFluidToggle').checked = !!p.fluidGlow;
+        $('optDefaultFitStatus').value = VALID_STATUSES.includes(p.defaultFitStatus) ? p.defaultFitStatus : 'Unverified';
+        $('optGlassModeGroup').querySelectorAll('.seg-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.glass === p.glassMode);
+        });
+        updatePWAInstallUI();
+      }
+
+      function switchTab(tab, direction = 'none') {
+        const prevIdx = TAB_ORDER.indexOf(state.activeTab);
+        const nextIdx = TAB_ORDER.indexOf(tab);
+        if (nextIdx === -1) return;
+
+        let dirClass = '';
+        if (direction === 'left' || (direction === 'auto' && nextIdx > prevIdx)) dirClass = 'slide-from-right';
+        if (direction === 'right' || (direction === 'auto' && nextIdx < prevIdx)) dirClass = 'slide-from-left';
+
+        state.activeTab = tab;
+        document.querySelectorAll('.tab-view').forEach(v => {
+          v.classList.remove('active', 'slide-from-right', 'slide-from-left');
+        });
+
+        const nextView = $(`view-${tab}`);
+        nextView.classList.add('active');
+        if (dirClass) nextView.classList.add(dirClass);
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+        $('navPillIndicator').style.transform = `translateX(calc(${nextIdx * 100}% + ${nextIdx * 6}px))`;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (tab === 'home') renderHome();
+        if (tab === 'add') updateExportSummary();
+        if (tab === 'search') renderSearch();
+      }
+
+      function switchAddMode(mode) {
+        state.addMode = mode;
+        document.querySelectorAll('.add-mode-card').forEach(c => c.classList.toggle('active', c.dataset.mode === mode));
+        document.querySelectorAll('.add-panel').forEach(p => p.classList.remove('active'));
+        $(`panel-${mode}`).classList.add('active');
+        if (mode === 'export') updateExportSummary();
+      }
+
+      function initSwipeNavigation() {
+        let startX = 0, startY = 0, startTime = 0, tracking = false;
+        const region = $('swipeRegion');
+
+        const isBlockedTarget = (el) => el && el.closest('input, textarea, select, .modal-backdrop.open');
+        const anyModalOpen = () => !!document.querySelector('.modal-backdrop.open');
+
+        region.addEventListener('touchstart', (e) => {
+          if (!state.prefs.swipeTabs || e.touches.length !== 1 || anyModalOpen() || isBlockedTarget(e.target)) {
+            tracking = false;
+            return;
+          }
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          startTime = Date.now();
+          tracking = true;
+        }, { passive: true });
+
+        region.addEventListener('touchend', (e) => {
+          if (!tracking || !state.prefs.swipeTabs || anyModalOpen()) return;
+          tracking = false;
+          const touch = e.changedTouches[0];
+          if (!touch) return;
+          const dx = touch.clientX - startX;
+          const dy = touch.clientY - startY;
+          const dt = Date.now() - startTime;
+
+          if (dt < 650 && Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.7) {
+            const idx = TAB_ORDER.indexOf(state.activeTab);
+            if (dx < 0 && idx < TAB_ORDER.length - 1) switchTab(TAB_ORDER[idx + 1], 'left');
+            else if (dx > 0 && idx > 0) switchTab(TAB_ORDER[idx - 1], 'right');
+          }
+        }, { passive: true });
+      }
+
+      /* =========================================================
+         8. PWA INSTALLABILITY & PNG ICON HELPER
+         ========================================================= */
+      function isStandaloneMode() {
+        return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      }
+
+      function updatePWAInstallUI() {
+        const headerBtn = $('headerInstallBtn');
+        const optBtn = $('optInstallBtn');
+        const desc = $('pwaStatusDesc');
+
+        if (isStandaloneMode()) {
+          headerBtn.style.display = 'none';
+          optBtn.textContent = 'Installed';
+          optBtn.disabled = true;
+          desc.textContent = 'Running as installed app';
+          return;
+        }
+
+        optBtn.disabled = false;
+        if (state.deferredInstallPrompt) {
+          headerBtn.style.display = 'inline-flex';
+          optBtn.textContent = 'Install Now';
+          desc.textContent = 'Ready to install directly to your home screen';
+        } else {
+          headerBtn.style.display = 'none';
+          optBtn.textContent = 'How to Install';
+          if (location.protocol === 'file:') {
+            desc.textContent = 'Opened via file:// — serve over HTTPS or localhost to install';
+          } else if (!window.isSecureContext) {
+            desc.textContent = 'Requires HTTPS or localhost for browser install';
+          } else {
+            desc.textContent = 'Use browser menu "Add to Home Screen / Install App"';
+          }
+        }
+      }
+
+      async function triggerPWAInstall() {
+        if (state.deferredInstallPrompt) {
+          state.deferredInstallPrompt.prompt();
+          const { outcome } = await state.deferredInstallPrompt.userChoice;
+          if (outcome === 'accepted') {
+            state.deferredInstallPrompt = null;
+            showToast('Installing MOTOFIT...');
+          }
+          updatePWAInstallUI();
+          return;
+        }
+        if (location.protocol === 'file:' || !window.isSecureContext) {
+          showToast('Serve via HTTPS or localhost to enable PWA install.');
+        } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+          showToast('On iOS Safari: tap Share → Add to Home Screen.');
+        } else {
+          showToast('Open browser menu (⋮) → Install app / Add to Home screen.');
+        }
+      }
+
+      function downloadPngIcon(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const r = size * 0.22;
+        ctx.fillStyle = '#122B22';
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, r);
+        ctx.fill();
+
+        ctx.strokeStyle = '#A4E635';
+        ctx.lineWidth = size * 0.065;
+        ctx.lineCap = 'round';
+        const c = size / 2;
+        ctx.beginPath();
+        ctx.arc(c, c, size * 0.14, 0, Math.PI * 2);
+        ctx.stroke();
+
+        for (let i = 0; i < 8; i++) {
+          const ang = (i * Math.PI) / 4;
+          const x1 = c + Math.cos(ang) * size * 0.23;
+          const y1 = c + Math.sin(ang) * size * 0.23;
+          const x2 = c + Math.cos(ang) * size * 0.34;
+          const y2 = c + Math.sin(ang) * size * 0.34;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `icon-${size}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }, 'image/png');
+      }
+
+      /* =========================================================
+         9. RENDERING: PRODUCT CARDS & HOME
+         ========================================================= */
+      function buildProductCard(product) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'product-card';
+        card.addEventListener('click', () => openProductDetail(product.id));
+
+        const compatList = product.compatibilities || [];
+        const directCount = compatList.filter(c => c.status === 'Direct Fit').length;
+        const modCount = compatList.filter(c => c.status === 'Modified Fit').length;
+        const unverifiedCount = compatList.filter(c => c.status === 'Unverified').length;
+        const incompatCount = compatList.filter(c => c.status === 'Incompatible').length;
+
+        const badgesHtml = [];
+        if (directCount) badgesHtml.push(`<span class="fit-badge fit-direct">✓ ${directCount} Direct Fit</span>`);
+        if (modCount) badgesHtml.push(`<span class="fit-badge fit-modified">~ ${modCount} Modified</span>`);
+        if (unverifiedCount) badgesHtml.push(`<span class="fit-badge fit-unverified">? ${unverifiedCount} Unverified</span>`);
+        if (incompatCount) badgesHtml.push(`<span class="fit-badge fit-incompatible">✕ ${incompatCount} Incompatible</span>`);
+        if (!badgesHtml.length) badgesHtml.push(`<span class="fit-badge fit-unverified">No bike tags yet</span>`);
+
+        const thumbHtml = product.imageData
+          ? `<img class="product-thumb" src="${product.imageData}" alt="${escapeHtml(product.name)}" draggable="false" loading="lazy" />`
+          : `<div class="product-placeholder">
+               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+               <span>No Photo</span>
+             </div>`;
+
+        card.innerHTML = `
+          <div class="product-thumb-wrap">
+            ${thumbHtml}
+            ${product.category ? `<span class="card-category-pill">${escapeHtml(product.category)}</span>` : ''}
+          </div>
+          <div class="product-card-body">
+            <h3 class="product-card-title">${escapeHtml(product.name)}</h3>
+            ${product.partNumber ? `<span class="product-part-no">${escapeHtml(product.partNumber)}</span>` : ''}
+            <div class="card-compat-row">${badgesHtml.slice(0, 3).join('')}</div>
+          </div>
+        `;
+        return card;
+      }
+
+      function renderHome() {
+        const products = state.products;
+        $('statTotalParts').textContent = products.length;
+        const directTotal = products.reduce((sum, p) => sum + (p.compatibilities || []).filter(c => c.status === 'Direct Fit').length, 0);
+        $('statDirectFits').textContent = directTotal;
+        $('statUniqueTags').textContent = state.savedTags.size;
+
+        if (products.length === 0) {
+          $('homeEmptyState').style.display = 'flex';
+          $('recentlyAddedSection').style.display = 'none';
+          $('recentlyViewedSection').style.display = 'none';
+          return;
+        }
+
+        $('homeEmptyState').style.display = 'none';
+
+        const added = [...products].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 6);
+        const addedGrid = $('recentlyAddedGrid');
+        addedGrid.innerHTML = '';
+        added.forEach(p => addedGrid.appendChild(buildProductCard(p)));
+        $('recentlyAddedSection').style.display = 'block';
+
+        const viewed = products.filter(p => p.lastViewedAt).sort((a, b) => b.lastViewedAt - a.lastViewedAt).slice(0, 4);
+        if (viewed.length > 0) {
+          const viewedGrid = $('recentlyViewedGrid');
+          viewedGrid.innerHTML = '';
+          viewed.forEach(p => viewedGrid.appendChild(buildProductCard(p)));
+          $('recentlyViewedSection').style.display = 'block';
+        } else {
+          $('recentlyViewedSection').style.display = 'none';
+        }
+      }
+
+      /* =========================================================
+         10. ADD / EDIT FORM & TAG BUILDERS
+         ========================================================= */
+      function renderCategoryChips() {
+        const wrap = $('categoryQuickChips');
+        wrap.innerHTML = '';
+        CANONICAL_CATEGORIES.slice(0, 8).forEach(cat => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'suggestion-chip';
+          chip.textContent = cat;
+          chip.addEventListener('click', () => { $('partCategory').value = cat; });
+          wrap.appendChild(chip);
+        });
+      }
+
+      function getTagSuggestions(query, excludeKeys = new Set()) {
+        const q = normalizeTagKey(query);
+        const pool = new Map();
+        for (const t of state.savedTags.values()) pool.set(t.key, t.label);
+        for (const c of CANONICAL_TAGS) {
+          const k = normalizeTagKey(c);
+          if (!pool.has(k)) pool.set(k, c);
+        }
+        const results = [];
+        for (const [key, label] of pool.entries()) {
+          if (excludeKeys.has(key)) continue;
+          if (!q || key.includes(q)) results.push({ key, label });
+        }
+        return results.slice(0, 8);
+      }
+
+      function renderCompatSuggestions() {
+        const input = $('compatTagInput').value;
+        const existing = new Set(state.draftCompatibilities.map(c => normalizeTagKey(c.tag)));
+        const list = getTagSuggestions(input, existing);
+        const wrap = $('compatSuggestions');
+        wrap.innerHTML = '';
+        list.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'suggestion-chip';
+          btn.textContent = `+ ${item.label}`;
+          btn.addEventListener('click', () => {
+            $('compatTagInput').value = item.label;
+            addDraftCompatibility();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function renderGeneralTagSuggestions() {
+        const input = $('generalTagInput').value;
+        const existing = new Set(state.draftGeneralTags.map(t => normalizeTagKey(t)));
+        const list = getTagSuggestions(input, existing);
+        const wrap = $('generalTagSuggestions');
+        wrap.innerHTML = '';
+        list.forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'suggestion-chip';
+          btn.textContent = `+ ${item.label}`;
+          btn.addEventListener('click', () => {
+            $('generalTagInput').value = item.label;
+            addDraftGeneralTag();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function addDraftCompatibility() {
+        const raw = $('compatTagInput').value;
+        const resolved = resolveCanonicalTag(raw);
+        if (!resolved) { showToast('Enter a motorcycle or fitment tag first.'); return; }
+        const status = $('compatStatusSelect').value;
+        const note = $('compatNoteInput').value.trim();
+
+        const idx = state.draftCompatibilities.findIndex(c => normalizeTagKey(c.tag) === resolved.key);
+        if (idx >= 0) {
+          state.draftCompatibilities[idx] = { tag: resolved.label, status, note };
+          showToast(`Updated "${resolved.label}" (${status})`);
+        } else {
+          state.draftCompatibilities.push({ tag: resolved.label, status, note });
+        }
+
+        $('compatTagInput').value = '';
+        $('compatNoteInput').value = '';
+        renderDraftCompatibilities();
+        renderCompatSuggestions();
+      }
+
+      function renderDraftCompatibilities() {
+        const wrap = $('compatList');
+        wrap.innerHTML = '';
+        state.draftCompatibilities.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'compat-item';
+          row.innerHTML = `
+            <div class="compat-item-main">
+              <span class="compat-item-name">${escapeHtml(item.tag)}</span>
+              <span class="fit-badge ${statusClass(item.status)}">${statusIcon(item.status)} ${escapeHtml(item.status)}</span>
+              ${item.note ? `<span class="compat-item-note">· ${escapeHtml(item.note)}</span>` : ''}
+            </div>
+            <button type="button" class="remove-chip-btn" aria-label="Remove ${escapeHtml(item.tag)}">&times;</button>
+          `;
+          row.querySelector('.remove-chip-btn').addEventListener('click', () => {
+            state.draftCompatibilities.splice(index, 1);
+            renderDraftCompatibilities();
+            renderCompatSuggestions();
+          });
+          wrap.appendChild(row);
+        });
+      }
+
+      function addDraftGeneralTag() {
+        const raw = $('generalTagInput').value;
+        const resolved = resolveCanonicalTag(raw);
+        if (!resolved) return;
+        if (!state.draftGeneralTags.some(t => normalizeTagKey(t) === resolved.key)) {
+          state.draftGeneralTags.push(resolved.label);
+        }
+        $('generalTagInput').value = '';
+        renderDraftGeneralTags();
+        renderGeneralTagSuggestions();
+      }
+
+      function renderDraftGeneralTags() {
+        const wrap = $('generalTagList');
+        wrap.innerHTML = '';
+        state.draftGeneralTags.forEach((tag, idx) => {
+          const pill = document.createElement('span');
+          pill.className = 'tag-pill';
+          pill.innerHTML = `<span>${escapeHtml(tag)}</span><button type="button" class="remove-chip-btn" aria-label="Remove tag">&times;</button>`;
+          pill.querySelector('.remove-chip-btn').addEventListener('click', () => {
+            state.draftGeneralTags.splice(idx, 1);
+            renderDraftGeneralTags();
+            renderGeneralTagSuggestions();
+          });
+          wrap.appendChild(pill);
+        });
+      }
+
+      function resetPartForm() {
+        $('partForm').reset();
+        $('editingId').value = '';
+        state.draftImageData = '';
+        state.draftCompatibilities = [];
+        state.draftGeneralTags = [];
+        $('formModeHeading').textContent = 'Add Spare Part';
+        $('savePartBtn').textContent = 'Save Part';
+        $('cancelEditBtn').style.display = 'none';
+        $('compatStatusSelect').value = VALID_STATUSES.includes(state.prefs.defaultFitStatus) ? state.prefs.defaultFitStatus : 'Unverified';
+        updateImagePreview('');
+        renderDraftCompatibilities();
+        renderDraftGeneralTags();
+        renderCompatSuggestions();
+        renderGeneralTagSuggestions();
+      }
+
+      function updateImagePreview(dataUrl) {
+        const box = $('imagePreviewBox');
+        if (dataUrl) {
+          box.innerHTML = `<img src="${dataUrl}" alt="Selected part preview" draggable="false" />`;
+          $('removeImageBtn').style.display = 'inline-flex';
+        } else {
+          box.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
+          $('removeImageBtn').style.display = 'none';
+        }
+      }
+
+      function startEditProduct(productId) {
+        const product = state.products.find(p => p.id === productId);
+        if (!product) return;
+        closeDetailModal();
+        switchTab('add', 'auto');
+        switchAddMode('manual');
+
+        $('editingId').value = product.id;
+        $('partName').value = product.name || '';
+        $('partNumber').value = product.partNumber || '';
+        $('partCategory').value = product.category || '';
+        $('partDescription').value = product.description || '';
+        state.draftImageData = product.imageData || '';
+        state.draftCompatibilities = (product.compatibilities || []).map(c => ({ ...c }));
+        state.draftGeneralTags = [...(product.tags || [])];
+
+        $('formModeHeading').textContent = `Edit: ${product.name}`;
+        $('savePartBtn').textContent = 'Update Part';
+        $('cancelEditBtn').style.display = 'inline-flex';
+        updateImagePreview(state.draftImageData);
+        renderDraftCompatibilities();
+        renderDraftGeneralTags();
+        renderCompatSuggestions();
+        renderGeneralTagSuggestions();
+      }
+
+      async function handleSavePart(e) {
+        e.preventDefault();
+        const name = $('partName').value.trim();
+        if (!name) { showToast('Please enter a product name.'); $('partName').focus(); return; }
+
+        const editingId = $('editingId').value;
+        const partNumber = $('partNumber').value.trim();
+        const rawCategory = $('partCategory').value.trim();
+        const categoryResolved = rawCategory ? resolveCanonicalTag(rawCategory).label : '';
+        const description = $('partDescription').value.trim();
+
+        if (!editingId) {
+          const normPartNo = partNumber.toLowerCase().replace(/\s+/g, '');
+          const duplicate = state.products.find(p => {
+            if (normPartNo && p.partNumber && p.partNumber.toLowerCase().replace(/\s+/g, '') === normPartNo) return true;
+            return p.name.toLowerCase() === name.toLowerCase() && (p.category || '').toLowerCase() === categoryResolved.toLowerCase();
+          });
+          if (duplicate) {
+            showToast(`"${duplicate.name}" already exists. Opening record.`);
+            openProductDetail(duplicate.id);
+            return;
+          }
+        }
+
+        const existing = editingId ? state.products.find(p => p.id === editingId) : null;
+        const now = Date.now();
+        const record = {
+          id: editingId || generateId(),
+          name,
+          partNumber,
+          category: categoryResolved,
+          description,
+          imageData: state.draftImageData,
+          compatibilities: state.draftCompatibilities.map(c => ({
+            tag: resolveCanonicalTag(c.tag).label,
+            status: VALID_STATUSES.includes(c.status) ? c.status : 'Unverified',
+            note: (c.note || '').trim()
+          })),
+          tags: state.draftGeneralTags.map(t => resolveCanonicalTag(t).label),
+          createdAt: existing ? existing.createdAt : now,
+          updatedAt: now,
+          lastViewedAt: existing ? existing.lastViewedAt : null
+        };
+
+        await dbPut('products', record);
+        await reloadCatalogue();
+        resetPartForm();
+        showToast(editingId ? 'Spare part updated.' : 'Spare part saved.');
+        switchTab('home', 'right');
+      }
+
+      /* =========================================================
+         11. SEARCH & FILTERING
+         ========================================================= */
+      function renderStatusFilterChips() {
+        const wrap = $('statusFilters');
+        const options = ['All', ...VALID_STATUSES];
+        wrap.innerHTML = '';
+        options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tag-pill interactive' + (state.searchStatusFilter === opt ? ' active' : '');
+          btn.textContent = opt === 'All' ? 'All Statuses' : opt;
+          btn.addEventListener('click', () => { state.searchStatusFilter = opt; renderSearch(); });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function computeSearchResults() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const qNorm = normalizeTagKey(state.searchQuery);
+        const activeTagKeys = state.activeTagFilters;
+        const statusFilter = state.searchStatusFilter;
+
+        const scored = [];
+        for (const p of state.products) {
+          const allTags = getAllProductTags(p);
+          const allTagKeys = new Set(allTags.map(t => t.key));
+
+          let hasAllTags = true;
+          for (const reqKey of activeTagKeys) if (!allTagKeys.has(reqKey)) { hasAllTags = false; break; }
+          if (!hasAllTags) continue;
+
+          if (statusFilter !== 'All' && !(p.compatibilities || []).some(c => c.status === statusFilter)) continue;
+
+          if (q) {
+            let score = 0;
+            const nameL = (p.name || '').toLowerCase();
+            const pnL = (p.partNumber || '').toLowerCase();
+            const catL = (p.category || '').toLowerCase();
+            const descL = (p.description || '').toLowerCase();
+
+            if (pnL && pnL === q) score += 100;
+            else if (pnL && pnL.includes(q)) score += 70;
+            if (nameL.startsWith(q)) score += 60;
+            else if (nameL.includes(q)) score += 40;
+            if (catL.includes(q)) score += 25;
+            if (descL.includes(q)) score += 15;
+
+            for (const t of allTags) {
+              if (t.key === qNorm) score += 55;
+              else if (t.key.includes(qNorm) && qNorm) score += 30;
+            }
+            for (const c of (p.compatibilities || [])) if ((c.note || '').toLowerCase().includes(q)) score += 12;
+            if (score === 0) continue;
+            scored.push({ product: p, score });
+          } else {
+            scored.push({ product: p, score: p.createdAt || 0 });
+          }
+        }
+
+        scored.sort((a, b) => b.score - a.score);
+        return scored.map(s => s.product);
+      }
+
+      function renderSearch() {
+        renderStatusFilterChips();
+        const matches = computeSearchResults();
+        $('clearSearchBtn').classList.toggle('visible', state.searchQuery.length > 0);
+
+        const activeBlock = $('activeFiltersBlock');
+        const activeWrap = $('activeFiltersWrap');
+        activeWrap.innerHTML = '';
+        if (state.activeTagFilters.size > 0) {
+          activeBlock.style.display = 'block';
+          for (const key of state.activeTagFilters) {
+            const label = (state.savedTags.get(key) && state.savedTags.get(key).label) || titleCaseTag(key);
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'tag-pill interactive active';
+            chip.innerHTML = `<span>${escapeHtml(label)}</span><span aria-hidden="true">&times;</span>`;
+            chip.addEventListener('click', () => { state.activeTagFilters.delete(key); renderSearch(); });
+            activeWrap.appendChild(chip);
+          }
+        } else {
+          activeBlock.style.display = 'none';
+        }
+
+        const qNorm = normalizeTagKey(state.searchQuery);
+        const tagFreq = new Map();
+        const sourceProducts = matches.length ? matches : state.products;
+        for (const p of sourceProducts) {
+          for (const t of getAllProductTags(p)) {
+            if (state.activeTagFilters.has(t.key)) continue;
+            const prev = tagFreq.get(t.key);
+            const boost = (qNorm && t.key.includes(qNorm)) ? 50 : 0;
+            tagFreq.set(t.key, { key: t.key, label: t.label, weight: (prev ? prev.weight : 0) + 1 + boost });
+          }
+        }
+        if (qNorm) {
+          for (const t of state.savedTags.values()) {
+            if (!state.activeTagFilters.has(t.key) && t.key.includes(qNorm) && !tagFreq.has(t.key)) {
+              tagFreq.set(t.key, { key: t.key, label: t.label, weight: 40 });
+            }
+          }
+        }
+
+        const suggested = Array.from(tagFreq.values()).sort((a, b) => b.weight - a.weight).slice(0, 12);
+        const relatedBlock = $('relatedTagsBlock');
+        const relatedWrap = $('relatedTagsWrap');
+        relatedWrap.innerHTML = '';
+        if (suggested.length > 0) {
+          relatedBlock.style.display = 'block';
+          $('relatedTagsLabel').textContent = state.searchQuery.trim() ? 'Related Tags' : 'Browse by Tag';
+          suggested.forEach(t => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'tag-pill interactive';
+            chip.textContent = t.label;
+            chip.addEventListener('click', () => { state.activeTagFilters.add(t.key); renderSearch(); });
+            relatedWrap.appendChild(chip);
+          });
+        } else {
+          relatedBlock.style.display = 'none';
+        }
+
+        const grid = $('searchResultsGrid');
+        grid.innerHTML = '';
+        $('searchResultsMeta').textContent = `${matches.length} ${matches.length === 1 ? 'part' : 'parts'} found`;
+
+        if (matches.length === 0) $('searchEmptyState').style.display = 'flex';
+        else {
+          $('searchEmptyState').style.display = 'none';
+          matches.forEach(p => grid.appendChild(buildProductCard(p)));
+        }
+      }
+
+      /* =========================================================
+         12. DETAIL MODAL, CONFIRMATION, EXPORT & IMPORT
+         ========================================================= */
+      async function openProductDetail(productId) {
+        const product = state.products.find(p => p.id === productId);
+        if (!product) return;
+
+        product.lastViewedAt = Date.now();
+        await dbPut('products', product);
+
+        $('detailCategoryBadge').textContent = product.category || 'Spare Part';
+        $('detailTitle').textContent = product.name;
+
+        const compatOrder = { 'Direct Fit': 1, 'Modified Fit': 2, 'Unverified': 3, 'Incompatible': 4 };
+        const sortedCompat = [...(product.compatibilities || [])].sort(
+          (a, b) => (compatOrder[a.status] || 9) - (compatOrder[b.status] || 9)
+        );
+        const hasUnverified = sortedCompat.some(c => c.status === 'Unverified');
+
+        const compatHtml = sortedCompat.length
+          ? sortedCompat.map(c => `
+              <div class="compat-item">
+                <div class="compat-item-main">
+                  <span class="compat-item-name">${escapeHtml(c.tag)}</span>
+                  <span class="fit-badge ${statusClass(c.status)}">${statusIcon(c.status)} ${escapeHtml(c.status)}</span>
+                  ${c.note ? `<span class="compat-item-note">· ${escapeHtml(c.note)}</span>` : ''}
+                </div>
+              </div>
+            `).join('')
+          : `<p style="color:var(--text-muted);font-size:0.88rem;margin:0;">No motorcycle compatibility tags recorded yet.</p>`;
+
+        const generalTags = (product.tags || []).map(t =>
+          `<button type="button" class="tag-pill interactive detail-tag-jump" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`
+        ).join('');
+
+        $('detailBody').innerHTML = `
+          ${product.imageData
+            ? `<img class="detail-hero-img" src="${product.imageData}" alt="${escapeHtml(product.name)}" draggable="false" />`
+            : `<div class="detail-placeholder">
+                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+               </div>`
+          }
+
+          ${product.partNumber ? `
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+              <span class="product-part-no" style="font-size:0.84rem;padding:4px 10px;">Part # ${escapeHtml(product.partNumber)}</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="copyPartNoBtn">Copy Number</button>
+            </div>
+          ` : ''}
+
+          ${product.description ? `<p style="margin:0 0 18px;color:var(--text-secondary);font-size:0.94rem;white-space:pre-line;">${escapeHtml(product.description)}</p>` : ''}
+
+          <div style="margin-bottom:16px;">
+            <span class="filter-label">Motorcycle Compatibility</span>
+            <div class="compat-list">${compatHtml}</div>
+            ${hasUnverified ? `
+              <div class="unverified-notice">
+                <strong style="flex-shrink:0;">Note:</strong>
+                <span>Unverified entries are not confirmed fits. Inspect physically before fitting.</span>
+              </div>
+            ` : ''}
+          </div>
+
+          ${generalTags ? `
+            <div style="margin-bottom:10px;">
+              <span class="filter-label">Tags</span>
+              <div class="tag-chips-wrap">${generalTags}</div>
+            </div>
+          ` : ''}
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" id="detailEditBtn">Edit Part</button>
+            <button type="button" class="btn btn-secondary" id="detailExportBtn">Export Part</button>
+            <button type="button" class="btn btn-danger" id="detailDeleteBtn" style="margin-left:auto;">Delete</button>
+          </div>
+        `;
+
+        const copyBtn = $('copyPartNoBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(product.partNumber); showToast('Part number copied.'); }
+            catch { showToast('Copy blocked by browser.'); }
+          });
+        }
+
+        $('detailBody').querySelectorAll('.detail-tag-jump').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = normalizeTagKey(btn.dataset.tag);
+            closeDetailModal();
+            state.activeTagFilters.clear();
+            state.activeTagFilters.add(key);
+            switchTab('search', 'auto');
+          });
+        });
+
+        $('detailEditBtn').addEventListener('click', () => startEditProduct(product.id));
+        $('detailExportBtn').addEventListener('click', () => exportProducts([product], `motofit-${slugify(product.name)}.motofit.json`));
+        $('detailDeleteBtn').addEventListener('click', () => {
+          openConfirmModal(
+            'Delete Spare Part?',
+            `This will permanently remove "${product.name}" and its compatibility records from local storage.`,
+            'Delete Part',
+            async () => {
+              await dbDelete('products', product.id);
+              closeDetailModal();
+              await reloadCatalogue();
+              showToast('Part deleted.');
+            }
+          );
+        });
+
+        $('detailModal').classList.add('open');
+        if (state.activeTab === 'home') renderHome();
+      }
+
+      function closeDetailModal() { $('detailModal').classList.remove('open'); }
+
+      function openConfirmModal(title, message, btnText, onConfirm) {
+        $('confirmTitle').textContent = title;
+        $('confirmMessage').textContent = message;
+        $('confirmDeleteBtn').textContent = btnText || 'Confirm';
+        state.confirmAction = onConfirm;
+        $('confirmModal').classList.add('open');
+      }
+
+      function slugify(str) {
+        return String(str || 'part').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'part';
+      }
+
+      function updateExportSummary() {
+        const count = state.products.length;
+        $('exportCountLabel').textContent = `${count} ${count === 1 ? 'part' : 'parts'} ready to export`;
+      }
+
+      function buildExportPayload(products) {
+        return JSON.stringify({ app: 'MOTOFIT', schemaVersion: 1, exportedAt: new Date().toISOString(), products }, null, 2);
+      }
+
+      function exportProducts(products, filename) {
+        if (!products.length) { showToast('No parts available to export.'); return; }
+        const blob = new Blob([buildExportPayload(products)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename || `motofit-catalogue-${new Date().toISOString().slice(0, 10)}.motofit.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Export file downloaded.');
+      }
+
+      async function shareExportFile(products) {
+        if (!products.length) { showToast('No parts available to share.'); return; }
+        const fileName = `motofit-catalogue-${new Date().toISOString().slice(0, 10)}.motofit.json`;
+        const file = new File([buildExportPayload(products)], fileName, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ title: 'MOTOFIT Spare Parts Catalogue', files: [file] }); return; }
+          catch (err) { if (err && err.name === 'AbortError') return; }
+        }
+        exportProducts(products, fileName);
+      }
+
+      function sanitizeImportedProduct(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const name = typeof raw.name === 'string' ? raw.name.trim() : '';
+        if (!name) return null;
+
+        const safeImage = (typeof raw.imageData === 'string' && /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(raw.imageData))
+          ? raw.imageData : '';
+
+        const compatibilities = Array.isArray(raw.compatibilities)
+          ? raw.compatibilities
+              .filter(c => c && typeof c.tag === 'string' && c.tag.trim())
+              .map(c => ({
+                tag: resolveCanonicalTag(c.tag).label,
+                status: VALID_STATUSES.includes(c.status) ? c.status : 'Unverified',
+                note: typeof c.note === 'string' ? c.note.trim().slice(0, 180) : ''
+              }))
+          : [];
+
+        const tags = Array.isArray(raw.tags)
+          ? Array.from(new Set(raw.tags.filter(t => typeof t === 'string' && t.trim()).map(t => resolveCanonicalTag(t).label)))
+          : [];
+
+        const category = typeof raw.category === 'string' && raw.category.trim()
+          ? resolveCanonicalTag(raw.category).label : '';
+
+        return {
+          id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : generateId(),
+          name: name.slice(0, 140),
+          partNumber: typeof raw.partNumber === 'string' ? raw.partNumber.trim().slice(0, 80) : '',
+          category,
+          description: typeof raw.description === 'string' ? raw.description.trim().slice(0, 1200) : '',
+          imageData: safeImage,
+          compatibilities,
+          tags,
+          createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : Date.now(),
+          updatedAt: Date.now(),
+          lastViewedAt: null
+        };
+      }
+
+      function parseAndReviewImport(rawText) {
+        let parsed;
+        try { parsed = JSON.parse(rawText); } catch { showToast('Invalid JSON format.'); return; }
+
+        let candidates = [];
+        if (Array.isArray(parsed)) candidates = parsed;
+        else if (parsed && Array.isArray(parsed.products)) candidates = parsed.products;
+        else if (parsed && typeof parsed === 'object' && parsed.name) candidates = [parsed];
+        else { showToast('No valid MOTOFIT product records found.'); return; }
+
+        const sanitized = candidates.map(sanitizeImportedProduct).filter(Boolean);
+        if (!sanitized.length) { showToast('No valid product entries passed validation.'); return; }
+
+        const newItems = [], conflicts = [];
+        for (const incoming of sanitized) {
+          const normPN = incoming.partNumber.toLowerCase().replace(/\s+/g, '');
+          const match = state.products.find(existing =>
+            existing.id === incoming.id ||
+            (normPN && existing.partNumber && existing.partNumber.toLowerCase().replace(/\s+/g, '') === normPN) ||
+            (existing.name.toLowerCase() === incoming.name.toLowerCase() &&
+             (existing.category || '').toLowerCase() === (incoming.category || '').toLowerCase())
+          );
+          if (match) conflicts.push({ incoming, existing: match, resolution: 'skip' });
+          else newItems.push(incoming);
+        }
+
+        state.pendingImportPlan = { newItems, conflicts };
+        renderImportReviewModal();
+      }
+
+      function renderImportReviewModal() {
+        const plan = state.pendingImportPlan;
+        if (!plan) return;
+        const { newItems, conflicts } = plan;
+
+        $('importSummaryText').textContent =
+          `${newItems.length} new ${newItems.length === 1 ? 'part' : 'parts'} ready to add · ${conflicts.length} ${conflicts.length === 1 ? 'conflict' : 'conflicts'} detected`;
+
+        const body = $('importReviewBody');
+        body.innerHTML = '';
+
+        if (newItems.length > 0) {
+          const info = document.createElement('div');
+          info.className = 'compat-item';
+          info.style.marginBottom = '14px';
+          info.innerHTML = `
+            <div>
+              <strong>${newItems.length} New ${newItems.length === 1 ? 'Record' : 'Records'}</strong>
+              <div class="compat-item-note">${newItems.slice(0, 4).map(i => escapeHtml(i.name)).join(', ')}${newItems.length > 4 ? ` +${newItems.length - 4} more` : ''}</div>
+            </div>
+            <span class="fit-badge fit-direct">Ready</span>
+          `;
+          body.appendChild(info);
+        }
+
+        if (conflicts.length > 0) {
+          const heading = document.createElement('span');
+          heading.className = 'filter-label';
+          heading.textContent = 'Existing Matches (Nothing is overwritten without your choice)';
+          body.appendChild(heading);
+
+          conflicts.forEach((c, idx) => {
+            const row = document.createElement('div');
+            row.className = 'import-conflict-row';
+            row.innerHTML = `
+              <div class="import-conflict-head">
+                <div>
+                  <strong>${escapeHtml(c.incoming.name)}</strong>
+                  ${c.incoming.partNumber ? `<span class="product-part-no" style="margin-left:6px;">${escapeHtml(c.incoming.partNumber)}</span>` : ''}
+                  <div class="compat-item-note">Matches existing: "${escapeHtml(c.existing.name)}"</div>
+                </div>
+                <select class="input" data-conflict-idx="${idx}" style="width:auto;min-width:170px;padding:7px 10px;font-size:0.84rem;">
+                  <option value="skip" selected>Skip (Keep Existing)</option>
+                  <option value="copy">Import as Separate Copy</option>
+                  <option value="replace">Replace Existing</option>
+                </select>
+              </div>
+            `;
+            row.querySelector('select').addEventListener('change', (e) => { c.resolution = e.target.value; });
+            body.appendChild(row);
+          });
+        }
+
+        $('importModal').classList.add('open');
+      }
+
+      async function applyImportPlan() {
+        const plan = state.pendingImportPlan;
+        if (!plan) return;
+        let added = 0, replaced = 0;
+
+        for (const item of plan.newItems) { await dbPut('products', item); added++; }
+        for (const c of plan.conflicts) {
+          if (c.resolution === 'copy') {
+            await dbPut('products', { ...c.incoming, id: generateId(), name: `${c.incoming.name} (Imported)` });
+            added++;
+          } else if (c.resolution === 'replace') {
+            await dbPut('products', { ...c.incoming, id: c.existing.id, createdAt: c.existing.createdAt });
+            replaced++;
+          }
+        }
+
+        state.pendingImportPlan = null;
+        $('importModal').classList.remove('open');
+        $('importJsonPaste').value = '';
+        $('importFileInput').value = '';
+        await reloadCatalogue();
+        showToast(`Import complete: ${added} added, ${replaced} replaced.`);
+        switchTab('home', 'right');
+      }
+
+      /* =========================================================
+         13. NETWORK & PWA REGISTRATION
+         ========================================================= */
+      function updateNetworkBadge() {
+        const online = navigator.onLine;
+        $('networkDot').classList.toggle('offline', !online);
+        $('networkLabel').textContent = online ? 'Offline Ready' : 'Offline Mode';
+      }
+
+      async function registerPWA() {
+        if ('serviceWorker' in navigator && (location.protocol === 'http:' || location.protocol === 'https:')) {
+          try { await navigator.serviceWorker.register('./sw.js', { scope: './' }); } catch {}
+        }
+      }
+
+      /* =========================================================
+         14. BOOTSTRAP & EVENT WIRING
+         ========================================================= */
+      async function reloadCatalogue() {
+        state.products = await dbGetAll('products');
+        await rebuildTagIndex(state.products);
+        renderHome();
+        if (state.activeTab === 'search') renderSearch();
+        if (state.activeTab === 'add') {
+          renderCompatSuggestions();
+          renderGeneralTagSuggestions();
+          updateExportSummary();
+        }
+      }
+
+      async function init() {
+        initAppProtections();
+        applyPreferences();
+        initSwipeNavigation();
+        updateNetworkBadge();
+        updatePWAInstallUI();
+
+        window.addEventListener('online', updateNetworkBadge);
+        window.addEventListener('offline', updateNetworkBadge);
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          state.deferredInstallPrompt = e;
+          updatePWAInstallUI();
+        });
+        window.addEventListener('appinstalled', () => {
+          state.deferredInstallPrompt = null;
+          updatePWAInstallUI();
+          showToast('MOTOFIT installed!');
+        });
+
+        await openDB();
+        await reloadCatalogue();
+        renderCategoryChips();
+        renderCompatSuggestions();
+        renderGeneralTagSuggestions();
+
+        $('themeToggle').addEventListener('click', () => {
+          state.prefs.theme = state.prefs.theme === 'dark' ? 'light' : 'dark';
+          savePrefs(state.prefs);
+          applyPreferences();
+        });
+
+        $('headerInstallBtn').addEventListener('click', triggerPWAInstall);
+        $('optInstallBtn').addEventListener('click', triggerPWAInstall);
+        $('downloadPngIconsBtn').addEventListener('click', () => {
+          downloadPngIcon(192);
+          setTimeout(() => downloadPngIcon(512), 250);
+          showToast('Downloading 192px & 512px PNG icons.');
+        });
+
+        // Options Modal
+        $('optionsOpenBtn').addEventListener('click', () => {
+          syncOptionsModalUI();
+          $('optionsModal').classList.add('open');
+        });
+        $('closeOptionsBtn').addEventListener('click', () => $('optionsModal').classList.remove('open'));
+        $('optDoneBtn').addEventListener('click', () => $('optionsModal').classList.remove('open'));
+        $('optionsModal').addEventListener('click', (e) => { if (e.target === $('optionsModal')) $('optionsModal').classList.remove('open'); });
+
+        $('optWorkshopName').addEventListener('input', (e) => {
+          state.prefs.workshopName = e.target.value;
+          savePrefs(state.prefs);
+          applyPreferences();
+        });
+        $('optGlassModeGroup').querySelectorAll('.seg-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.prefs.glassMode = btn.dataset.glass;
+            savePrefs(state.prefs);
+            applyPreferences();
+            syncOptionsModalUI();
+          });
+        });
+        $('optSwipeToggle').addEventListener('change', (e) => { state.prefs.swipeTabs = e.target.checked; savePrefs(state.prefs); });
+        $('optFluidToggle').addEventListener('change', (e) => { state.prefs.fluidGlow = e.target.checked; savePrefs(state.prefs); applyPreferences(); });
+        $('optDefaultFitStatus').addEventListener('change', (e) => { state.prefs.defaultFitStatus = e.target.value; savePrefs(state.prefs); applyPreferences(); });
+        $('optClearAllBtn').addEventListener('click', () => {
+          openConfirmModal(
+            'Clear All Workshop Data?',
+            'This will remove every saved spare part, photo, and compatibility tag from this device. Export a backup first if needed.',
+            'Clear Everything',
+            async () => {
+              await dbClearAll();
+              $('optionsModal').classList.remove('open');
+              resetPartForm();
+              await reloadCatalogue();
+              showToast('All local catalogue data cleared.');
+            }
+          );
+        });
+
+        // Bottom Navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab, 'auto'));
+        });
+        $('brandHomeBtn').addEventListener('click', () => switchTab('home', 'auto'));
+
+        // Home shortcuts
+        $('homeStatsGrid').querySelectorAll('.stat-card').forEach(card => {
+          card.addEventListener('click', () => {
+            state.searchStatusFilter = card.dataset.jumpSearch === 'Direct Fit' ? 'Direct Fit' : 'All';
+            switchTab('search', 'auto');
+          });
+        });
+        $('emptyAddBtn').addEventListener('click', () => { switchTab('add', 'auto'); switchAddMode('manual'); });
+        $('emptyImportBtn').addEventListener('click', () => { switchTab('add', 'auto'); switchAddMode('import'); });
+        $('homeBrowseAllBtn').addEventListener('click', () => switchTab('search', 'auto'));
+
+        // Add mode switcher
+        document.querySelectorAll('.add-mode-card').forEach(card => {
+          card.addEventListener('click', () => switchAddMode(card.dataset.mode));
+        });
+
+        // Image Upload
+        $('partImageInput').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try { state.draftImageData = await compressImageFile(file); updateImagePreview(state.draftImageData); }
+          catch { showToast('Could not process that image.'); }
+        });
+        $('removeImageBtn').addEventListener('click', () => {
+          state.draftImageData = '';
+          $('partImageInput').value = '';
+          updateImagePreview('');
+        });
+
+        // Compatibility & Tag Builders
+        $('addCompatBtn').addEventListener('click', addDraftCompatibility);
+        $('compatTagInput').addEventListener('input', renderCompatSuggestions);
+        $('compatTagInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addDraftCompatibility(); } });
+
+        $('addGeneralTagBtn').addEventListener('click', addDraftGeneralTag);
+        $('generalTagInput').addEventListener('input', renderGeneralTagSuggestions);
+        $('generalTagInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addDraftGeneralTag(); } });
+
+        $('partForm').addEventListener('submit', handleSavePart);
+        $('resetFormBtn').addEventListener('click', (e) => { e.preventDefault(); resetPartForm(); });
+        $('cancelEditBtn').addEventListener('click', () => { resetPartForm(); switchTab('home', 'right'); });
+
+        // Import & Export
+        $('importFileInput').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => parseAndReviewImport(reader.result);
+          reader.readAsText(file);
+        });
+        $('parsePastedImportBtn').addEventListener('click', () => {
+          const txt = $('importJsonPaste').value.trim();
+          if (!txt) { showToast('Paste exported JSON first.'); return; }
+          parseAndReviewImport(txt);
+        });
+        $('exportAllBtn').addEventListener('click', () => exportProducts(state.products));
+        $('shareAllBtn').addEventListener('click', () => shareExportFile(state.products));
+
+        // Search
+        $('searchInput').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderSearch(); });
+        $('clearSearchBtn').addEventListener('click', () => { state.searchQuery = ''; $('searchInput').value = ''; renderSearch(); $('searchInput').focus(); });
+        $('clearAllFiltersBtn').addEventListener('click', () => { state.activeTagFilters.clear(); state.searchStatusFilter = 'All'; renderSearch(); });
+        $('searchResetBtn').addEventListener('click', () => {
+          state.searchQuery = ''; $('searchInput').value = '';
+          state.activeTagFilters.clear(); state.searchStatusFilter = 'All'; renderSearch();
+        });
+
+        // Modals
+        $('closeDetailBtn').addEventListener('click', closeDetailModal);
+        $('detailModal').addEventListener('click', (e) => { if (e.target === $('detailModal')) closeDetailModal(); });
+        $('confirmCancelBtn').addEventListener('click', () => { state.confirmAction = null; $('confirmModal').classList.remove('open'); });
+        $('confirmDeleteBtn').addEventListener('click', async () => {
+          const fn = state.confirmAction;
+          state.confirmAction = null;
+          $('confirmModal').classList.remove('open');
+          if (fn) await fn();
+        });
+        $('closeImportModalBtn').addEventListener('click', () => $('importModal').classList.remove('open'));
+        $('cancelImportBtn').addEventListener('click', () => $('importModal').classList.remove('open'));
+        $('confirmImportBtn').addEventListener('click', applyImportPlan);
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeDetailModal();
+            $('optionsModal').classList.remove('open');
+            $('confirmModal').classList.remove('open');
+            $('importModal').classList.remove('open');
+          }
+        });
+
+        registerPWA();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
