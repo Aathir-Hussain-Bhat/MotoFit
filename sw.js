@@ -1,4 +1,4 @@
-const CACHE_NAME = 'motofit-v4';
+const CACHE_NAME = 'motofit-v5';
 const ASSETS = ['./index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (event) => {
