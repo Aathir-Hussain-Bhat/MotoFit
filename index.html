@@ -7,21 +7,21 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MOTOFIT" />
-  <meta name="description" content="MOTOFIT — Find the right fit. Offline-ready motorcycle spare-parts & part number catalogue." />
+  <meta name="description" content="MOTOFIT — Find the right fit. Offline-ready motorcycle spare-parts & compatibility catalogue." />
   <title>MOTOFIT — Find the right fit.</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
   <style>
     /* =========================================================
-       MOTOFIT LIQUID GLASS DESIGN SYSTEM
-       Light: Warm Ivory & Forest Green | Dark: Obsidian & White
+       MOTOFIT LIQUID GLASS DESIGN SYSTEM (PHASE 2)
+       Light: Warm Off-White & Forest Green | Dark: Obsidian & White
        ========================================================= */
     :root {
       --bg-base: #EFEAE0;
-      --bg-elevated: rgba(255, 254, 250, 0.36);
-      --bg-glass: rgba(255, 253, 248, 0.34);
-      --bg-glass-strong: rgba(255, 253, 249, 0.58);
+      --bg-elevated: rgba(255, 254, 250, 0.38);
+      --bg-glass: rgba(255, 253, 248, 0.36);
+      --bg-glass-strong: rgba(255, 253, 249, 0.64);
       --bg-subtle: rgba(18, 43, 34, 0.06);
       --bg-subtle-hover: rgba(18, 43, 34, 0.11);
 
@@ -37,13 +37,13 @@
 
       --accent-solid: #122B22;
       --accent-solid-text: #F6F3EB;
-      --accent-soft: rgba(132, 204, 22, 0.22);
+      --accent-soft: rgba(132, 204, 22, 0.20);
       --accent-border: rgba(101, 163, 13, 0.36);
       --accent-eyebrow-text: #2A5209;
       --focus-ring: rgba(123, 191, 24, 0.35);
 
-      --border-hairline: rgba(255, 255, 255, 0.55);
-      --border-strong: rgba(17, 42, 33, 0.16);
+      --border-hairline: rgba(255, 255, 255, 0.56);
+      --border-strong: rgba(17, 42, 33, 0.17);
 
       --status-direct-bg: rgba(132, 204, 22, 0.20);
       --status-direct-text: #264F07;
@@ -85,8 +85,8 @@
     html[data-theme="dark"] {
       --bg-base: #060607;
       --bg-elevated: rgba(255, 255, 255, 0.055);
-      --bg-glass: rgba(12, 12, 14, 0.46);
-      --bg-glass-strong: rgba(20, 20, 23, 0.68);
+      --bg-glass: rgba(12, 12, 14, 0.48);
+      --bg-glass-strong: rgba(20, 20, 23, 0.72);
       --bg-subtle: rgba(255, 255, 255, 0.07);
       --bg-subtle-hover: rgba(255, 255, 255, 0.12);
 
@@ -108,7 +108,7 @@
       --border-hairline: rgba(255, 255, 255, 0.14);
       --border-strong: rgba(255, 255, 255, 0.24);
 
-      --status-direct-bg: rgba(255, 255, 255, 0.12);
+      --status-direct-bg: rgba(255, 255, 255, 0.13);
       --status-direct-text: #F4F4F6;
       --status-direct-border: rgba(255, 255, 255, 0.30);
 
@@ -133,18 +133,17 @@
       --orb-4: rgba(70, 72, 80, 0.28);
     }
 
-    /* User Glass Mode Variations */
     html[data-glass="frosted"] {
-      --bg-elevated: rgba(255, 253, 248, 0.72);
-      --bg-glass: rgba(255, 253, 248, 0.68);
-      --bg-glass-strong: rgba(255, 253, 248, 0.86);
+      --bg-elevated: rgba(255, 253, 248, 0.74);
+      --bg-glass: rgba(255, 253, 248, 0.70);
+      --bg-glass-strong: rgba(255, 253, 248, 0.88);
       --glass-blur: 16px;
       --glass-saturate: 145%;
     }
     html[data-theme="dark"][data-glass="frosted"] {
-      --bg-elevated: rgba(24, 24, 28, 0.72);
-      --bg-glass: rgba(16, 16, 19, 0.70);
-      --bg-glass-strong: rgba(22, 22, 26, 0.88);
+      --bg-elevated: rgba(24, 24, 28, 0.74);
+      --bg-glass: rgba(16, 16, 19, 0.72);
+      --bg-glass-strong: rgba(22, 22, 26, 0.90);
     }
     html[data-glass="solid"] {
       --bg-elevated: #FAF7F0;
@@ -181,34 +180,19 @@
 
     html { overscroll-behavior-y: contain; }
     body {
-      margin: 0;
-      padding: 0;
-      min-height: 100dvh;
+      margin: 0; padding: 0; min-height: 100dvh;
       font-family: var(--font-sans);
-      background-color: var(--bg-base);
-      color: var(--text-primary);
+      background-color: var(--bg-base); color: var(--text-primary);
       line-height: 1.5;
       transition: background-color 320ms ease, color 320ms ease;
-      overscroll-behavior-y: contain;
-      touch-action: pan-y;
+      overscroll-behavior-y: contain; touch-action: pan-y;
     }
-    .app-shell {
-      position: relative;
-      min-height: 100dvh;
-      overflow-x: clip;
-    }
+    .app-shell { position: relative; min-height: 100dvh; overflow-x: clip; }
 
     /* =========================================================
        MOVING LIQUID FLUID LAYER
        ========================================================= */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      transition: opacity 320ms ease;
-    }
+    .ambient-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; transition: opacity 320ms ease; }
     html[data-fluid="off"] .ambient-bg { opacity: 0.25; }
     .fluid-blob { position: absolute; filter: blur(56px); will-change: transform, border-radius; opacity: 0.95; }
     .fluid-blob-1 {
@@ -236,7 +220,6 @@
       animation: liquidFlow4 18s ease-in-out infinite alternate;
     }
     html[data-fluid="off"] .fluid-blob { animation: none !important; }
-
     @keyframes liquidFlow1 {
       0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); border-radius: 42% 58% 63% 37% / 44% 39% 61% 56%; }
       50%  { transform: translate3d(-14vw, 18vh, 0) rotate(65deg) scale(1.12); border-radius: 58% 42% 45% 55% / 52% 62% 38% 48%; }
@@ -261,23 +244,15 @@
        TOP HEADER
        ========================================================= */
     .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 40;
       backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
       -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-      background: var(--bg-glass);
-      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-glass); border-bottom: 1px solid var(--border-hairline);
       box-shadow: inset 0 -1px 0 var(--glass-inner-ring);
     }
     .header-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      max-width: 980px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
     .brand-mark {
@@ -325,32 +300,31 @@
     .install-chip-btn:active { transform: scale(0.95); }
 
     /* =========================================================
-       MAIN CONTENT & DIRECTIONAL TAB TRANSITIONS
+       MAIN CONTENT & LOADING / ERROR STATES
        ========================================================= */
     .app-main {
-      position: relative;
-      z-index: 1;
-      max-width: 980px;
-      margin: 0 auto;
+      position: relative; z-index: 1; max-width: 980px; margin: 0 auto;
       padding: 22px 18px calc(var(--nav-height) + 48px);
     }
+    .loading-banner {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 18px; border-radius: var(--radius-lg); margin-bottom: 16px;
+      font-size: 0.88rem; font-weight: 600; color: var(--text-secondary);
+    }
+    .spinner {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 2.2px solid var(--border-strong); border-top-color: var(--accent-solid);
+      animation: spin 750ms linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .tab-view { display: none; }
     .tab-view.active { display: block; animation: fadeSlideUp 280ms cubic-bezier(0.22, 1, 0.36, 1); }
     .tab-view.slide-from-right { animation: slideFromRight 320ms cubic-bezier(0.22, 1, 0.36, 1); }
     .tab-view.slide-from-left { animation: slideFromLeft 320ms cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translate3d(0, 10px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes slideFromRight {
-      from { opacity: 0; transform: translate3d(32px, 0, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    @keyframes slideFromLeft {
-      from { opacity: 0; transform: translate3d(-32px, 0, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes slideFromRight { from { opacity: 0; transform: translate3d(32px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+    @keyframes slideFromLeft { from { opacity: 0; transform: translate3d(-32px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
     .hero-block { margin-bottom: 18px; }
     .hero-eyebrow {
@@ -383,17 +357,12 @@
       box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 0 0 1px var(--glass-inner-ring), var(--shadow-soft);
     }
     .glass-card::before, .stat-card::before, .product-card::before, .pn-row-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      background: var(--glass-sheen);
-      pointer-events: none;
-      opacity: 0.72;
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      background: var(--glass-sheen); pointer-events: none; opacity: 0.72;
     }
     .glass-card { border-radius: var(--radius-xl); }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
     .stat-card {
       padding: 16px 18px; border-radius: var(--radius-lg); cursor: pointer;
       transition: transform var(--spring), border-color var(--spring); text-align: left; overflow: hidden;
@@ -403,8 +372,12 @@
     .stat-value { display: block; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; color: var(--text-primary); }
     .stat-label { display: block; margin-top: 4px; font-size: 0.77rem; font-weight: 620; color: var(--text-secondary); }
 
+    .shortcuts-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px;
+    }
+
     /* Product Cards Grid */
-    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
     .product-card {
       display: flex; flex-direction: column; border-radius: var(--radius-xl); overflow: hidden;
       cursor: pointer; transition: transform var(--spring), box-shadow var(--spring), border-color var(--spring);
@@ -423,29 +396,36 @@
       background: rgba(12, 14, 14, 0.68); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.18); color: #F7F7F8; font-size: 0.7rem; font-weight: 620;
     }
+    .card-photo-count {
+      position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: var(--radius-pill);
+      background: rgba(12, 14, 14, 0.66); color: #F7F7F8; font-size: 0.68rem; font-weight: 650;
+    }
     .product-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
     .product-card-title { margin: 0; font-size: 1rem; font-weight: 730; color: var(--text-primary); line-height: 1.28; }
+    .product-sub-meta { font-size: 0.76rem; color: var(--text-secondary); font-weight: 560; }
     .product-part-no {
-      font-family: var(--font-mono); font-size: 0.77rem; font-weight: 650; color: var(--text-primary);
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 650; color: var(--text-primary);
       background: var(--bg-subtle); border: 1px solid var(--border-hairline);
       padding: 3px 9px; border-radius: 7px; align-self: flex-start; letter-spacing: 0.02em;
+    }
+    .match-reasons-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+    .match-reason-pill {
+      font-size: 0.7rem; font-weight: 650; padding: 3px 8px; border-radius: 8px;
+      background: var(--accent-soft); color: var(--accent-eyebrow-text);
+      border: 1px solid var(--accent-border);
     }
     .card-compat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
 
     /* Part Number Directory Cards */
-    .pn-list { display: flex; flex-direction: column; gap: 11px; }
+    .pn-list { display: flex; flex-direction: column; gap: 12px; }
     .pn-row-card {
-      border-radius: var(--radius-lg);
-      padding: 15px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      border-radius: var(--radius-lg); padding: 16px;
+      display: flex; flex-direction: column; gap: 11px;
       transition: transform var(--spring), border-color var(--spring);
     }
     .pn-row-card:hover { transform: translateY(-1px); border-color: var(--border-strong); }
-    .pn-row-main { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 210px; }
+    .pn-top-flex { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .pn-row-main { display: flex; flex-direction: column; gap: 7px; flex: 1; min-width: 210px; }
     .pn-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
     .pn-company-badge {
       padding: 3px 9px; border-radius: var(--radius-pill);
@@ -458,7 +438,7 @@
       color: var(--text-secondary); font-size: 0.72rem; font-weight: 650;
     }
     .pn-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
-    .pn-part-name { font-size: 1rem; font-weight: 740; color: var(--text-primary); }
+    .pn-part-name { font-size: 1.02rem; font-weight: 740; color: var(--text-primary); }
     .pn-code-pill {
       font-family: var(--font-mono); font-size: 0.85rem; font-weight: 750;
       padding: 4px 10px; border-radius: 9px;
@@ -466,6 +446,10 @@
       border: 1px solid var(--accent-border); letter-spacing: 0.04em;
     }
     .pn-note { font-size: 0.8rem; color: var(--text-secondary); }
+    .pn-sub-section {
+      padding-top: 9px; border-top: 1px solid var(--border-hairline);
+      display: flex; flex-direction: column; gap: 6px; font-size: 0.8rem;
+    }
     .pn-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
     /* Compatibility Status Badges */
@@ -507,6 +491,7 @@
     .btn-secondary:hover { background: var(--bg-subtle-hover); border-color: var(--border-strong); }
     .btn-danger { background: var(--status-incompatible-bg); color: var(--status-incompatible-text); border-color: var(--status-incompatible-border); }
     .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 10px; }
+    .btn-xs { padding: 4px 9px; font-size: 0.74rem; border-radius: 8px; }
 
     /* Add Tab Mode Switcher */
     .add-mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
@@ -526,7 +511,7 @@
 
     /* Forms & Inputs */
     .form-card { padding: 22px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
     .form-group.full { grid-column: 1 / -1; }
     label { font-size: 0.82rem; font-weight: 680; color: var(--text-secondary); }
@@ -545,29 +530,42 @@
     }
     html[data-theme="dark"] select option { background: #141417; color: #F7F7F8; }
     .input:focus, select:focus, textarea:focus { border-color: var(--accent-solid); box-shadow: 0 0 0 3px var(--focus-ring); }
-    textarea { resize: vertical; min-height: 84px; }
+    textarea { resize: vertical; min-height: 82px; }
 
-    /* Image Uploader */
+    /* Multi-Image Uploader */
     .upload-box {
-      border: 1.5px dashed var(--border-strong); border-radius: var(--radius-lg); padding: 16px;
-      background: var(--bg-subtle); display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      border: 1.5px dashed var(--border-strong); border-radius: var(--radius-lg); padding: 14px;
+      background: var(--bg-subtle); display: flex; flex-direction: column; gap: 12px;
     }
-    .upload-preview {
-      width: 88px; height: 88px; border-radius: 14px; background: var(--bg-elevated);
-      border: 1px solid var(--border-hairline); overflow: hidden; display: grid; place-items: center;
-      flex-shrink: 0; color: var(--text-muted);
+    .gallery-strip { display: flex; flex-wrap: wrap; gap: 10px; }
+    .gallery-thumb-card {
+      position: relative; width: 88px; height: 88px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--border-strong); background: var(--bg-elevated);
     }
-    .upload-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .upload-controls { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 190px; }
+    .gallery-thumb-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-thumb-del {
+      position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border-radius: 50%;
+      border: none; background: rgba(12, 12, 14, 0.78); color: #fff; font-size: 13px;
+      cursor: pointer; display: grid; place-items: center;
+    }
+    .gallery-thumb-cover {
+      position: absolute; bottom: 4px; left: 4px; right: 4px; padding: 2px 5px;
+      border-radius: 6px; border: none; background: rgba(12, 12, 14, 0.72); color: #fff;
+      font-size: 0.65rem; font-weight: 700; text-align: center; cursor: pointer;
+    }
     .upload-hint { font-size: 0.77rem; color: var(--text-muted); }
 
-    /* Tag & Compatibility Builder */
+    /* Builder Boxes */
+    .sub-builder-box {
+      padding: 14px; border-radius: var(--radius-lg); background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+    }
     .inline-builder { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .inline-builder .input { flex: 2; min-width: 165px; }
+    .inline-builder .input { flex: 1.6; min-width: 140px; }
     .inline-builder select { flex: 1.2; min-width: 135px; }
-    .suggestions-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .suggestions-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
     .suggestion-chip {
-      padding: 5px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle);
+      padding: 5px 10px; border-radius: var(--radius-pill); background: var(--bg-elevated);
       border: 1px solid var(--border-hairline); color: var(--text-secondary);
       font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all var(--spring);
     }
@@ -579,10 +577,12 @@
       padding: 10px 12px; border-radius: var(--radius-md); background: var(--bg-elevated);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border-hairline);
     }
-    .compat-item-main { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .compat-item-name { font-weight: 680; font-size: 0.9rem; }
-    .compat-item-note { font-size: 0.78rem; color: var(--text-secondary); }
-    .remove-chip-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; border-radius: 8px; display: grid; place-items: center; }
+    .compat-item-main { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; flex: 1; }
+    .compat-item-name { font-weight: 700; font-size: 0.9rem; }
+    .compat-item-sub { font-size: 0.77rem; color: var(--text-secondary); background: var(--bg-subtle); padding: 2px 7px; border-radius: 6px; }
+    .compat-item-note { font-size: 0.78rem; color: var(--text-secondary); width: 100%; }
+    .compat-item-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .remove-chip-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px 6px; border-radius: 8px; display: grid; place-items: center; font-size: 1rem; }
     .remove-chip-btn:hover { background: var(--bg-subtle); color: var(--status-incompatible-text); }
 
     .tag-chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
@@ -596,7 +596,7 @@
     .tag-pill.interactive:hover { border-color: var(--border-strong); transform: translateY(-1px); }
     .tag-pill.active { background: var(--accent-solid); color: var(--accent-solid-text); border-color: var(--accent-solid); }
 
-    /* Search Bars (Shared by Home, Part #, and Search) */
+    /* Search Bars */
     .search-bar-wrap { position: relative; display: flex; align-items: center; margin-bottom: 16px; }
     .search-icon { position: absolute; left: 16px; color: var(--text-muted); pointer-events: none; display: grid; place-items: center; }
     .search-input {
@@ -664,18 +664,22 @@
     .modal-backdrop.open { display: flex; animation: fadeIn 180ms ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .modal-sheet {
-      width: 100%; max-width: 640px; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
+      width: 100%; max-width: 660px; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
       background: var(--bg-glass-strong); backdrop-filter: blur(28px) saturate(190%);
       -webkit-backdrop-filter: blur(28px) saturate(190%);
       border: 1px solid var(--border-strong); border-radius: var(--radius-xl);
       box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-float);
       padding: 22px; position: relative; animation: scaleIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .modal-sheet.narrow { max-width: 460px; }
+    .modal-sheet.narrow { max-width: 470px; }
     @keyframes scaleIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    .detail-hero-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--border-hairline); margin-bottom: 16px; }
-    .detail-placeholder { width: 100%; height: 170px; border-radius: var(--radius-lg); background: var(--bg-subtle); display: grid; place-items: center; margin-bottom: 16px; color: var(--text-muted); }
+    .detail-hero-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--border-hairline); margin-bottom: 10px; }
+    .detail-thumb-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+    .detail-thumb-btn { width: 58px; height: 58px; border-radius: 10px; padding: 0; overflow: hidden; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; background: var(--bg-subtle); }
+    .detail-thumb-btn.active { border-color: var(--accent-solid); }
+    .detail-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .detail-placeholder { width: 100%; height: 160px; border-radius: var(--radius-lg); background: var(--bg-subtle); display: grid; place-items: center; margin-bottom: 16px; color: var(--text-muted); }
     .unverified-notice {
       display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px;
       border-radius: var(--radius-md); background: var(--status-unverified-bg);
@@ -798,12 +802,21 @@
     </header>
 
     <main class="app-main" id="swipeRegion">
+      <div id="appLoadingBanner" class="glass-card loading-banner">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Loading workshop catalogue...</span>
+      </div>
+      <div id="appErrorBanner" class="glass-card empty-state" style="display:none;margin-bottom:18px;">
+        <h3>Local Storage Unavailable</h3>
+        <p id="appErrorMsg">IndexedDB could not be opened in this browser session.</p>
+      </div>
+
       <!-- ==================== TAB 1: HOME ==================== -->
       <section id="view-home" class="tab-view active" aria-label="Home">
         <div class="hero-block">
           <span class="hero-eyebrow" id="homeEyebrow">Workshop Parts Companion</span>
           <h1 class="hero-title" id="homeWelcomeTitle">Welcome to MOTOFIT</h1>
-          <p class="hero-subtitle">Store spare parts once, tag motorcycle fitments cleanly, and find the right fit offline in seconds.</p>
+          <p class="hero-subtitle">Store spare parts once, record exact motorcycle fitments, and find the right part number offline in seconds.</p>
         </div>
 
         <!-- Home Search Bar -->
@@ -811,7 +824,7 @@
           <span class="search-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <input type="search" id="homeSearchInput" class="search-input" placeholder="Quick search parts, part # (e.g. 36DH4174), or bike..." autocomplete="off" />
+          <input type="search" id="homeSearchInput" class="search-input" placeholder="Quick search parts, part numbers, alt codes, or bikes..." autocomplete="off" />
           <button type="button" id="homeSearchClear" class="search-clear" aria-label="Clear home search">&times;</button>
         </div>
 
@@ -839,9 +852,16 @@
               <span class="stat-label">Part Numbers</span>
             </button>
             <button class="stat-card" data-jump="search-direct">
-              <span class="stat-value" id="statDirectFits">0</span>
-              <span class="stat-label">Direct Fit Links</span>
+              <span class="stat-value" id="statFitmentRecords">0</span>
+              <span class="stat-label">Fitment Records</span>
             </button>
+          </div>
+
+          <div class="shortcuts-strip">
+            <button type="button" class="btn btn-secondary btn-sm" id="shortcutAddPartBtn">+ Add Spare Part</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="shortcutAddPnBtn">+ Add Part #</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="shortcutDirectFitsBtn">Direct Fit Parts</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="shortcutBackupBtn">Backup / Export</button>
           </div>
 
           <div id="homeEmptyState" class="glass-card empty-state" style="display:none">
@@ -851,7 +871,7 @@
               </svg>
             </div>
             <h3>Your workshop catalogue is empty</h3>
-            <p>Add a spare part manually, save company part numbers in the Part # tab, or import records from another workshop.</p>
+            <p>Add a spare part manually with photos and fitment records, save OEM part numbers in Part #, or import a backup file.</p>
             <div class="empty-actions">
               <button class="btn btn-primary" id="emptyAddBtn">Add First Part</button>
               <button class="btn btn-secondary" id="emptyPartNoBtn">Add Part #</button>
@@ -876,24 +896,24 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2: PART NUMBERS ==================== -->
+      <!-- ==================== TAB 2: PART NUMBERS DIRECTORY ==================== -->
       <section id="view-partnos" class="tab-view" aria-label="Part Numbers Directory">
         <div class="hero-block">
-          <span class="hero-eyebrow">OEM &amp; Brand Part Codes</span>
+          <span class="hero-eyebrow">OEM &amp; Cross-Reference Codes</span>
           <h1 class="hero-title">Part Numbers Directory</h1>
-          <p class="hero-subtitle">Add and find exact part numbers across Hero, Honda, Bajaj, TVS, Yamaha, and more.</p>
+          <p class="hero-subtitle">Search and store primary &amp; cross-reference part numbers across Hero, Honda, Bajaj, TVS, and link them to spare parts.</p>
         </div>
 
         <div class="search-bar-wrap">
           <span class="search-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <input type="search" id="pnSearchInput" class="search-input" placeholder="Find code (e.g. 36DH4174), part (Disc Pad), or bike (Pulsar 150)..." autocomplete="off" />
+          <input type="search" id="pnSearchInput" class="search-input" placeholder="Search code, alt code, company, part name, or motorcycle..." autocomplete="off" />
           <button type="button" id="pnSearchClear" class="search-clear" aria-label="Clear part number search">&times;</button>
         </div>
 
         <div class="filter-block">
-          <span class="filter-label">Filter by Company</span>
+          <span class="filter-label">Filter by Manufacturer / Company</span>
           <div class="tag-chips-wrap" id="pnCompanyFilters"></div>
         </div>
 
@@ -902,7 +922,7 @@
           <button type="button" class="btn btn-primary btn-sm" id="togglePnFormBtn">+ Add Part #</button>
         </div>
 
-        <!-- Add / Edit Part Number Form -->
+        <!-- Add / Edit Part Number Directory Form -->
         <form id="pnForm" class="glass-card form-card" style="display:none;margin-bottom:18px;" novalidate>
           <input type="hidden" id="pnEditingId" />
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;">
@@ -911,26 +931,62 @@
           </div>
 
           <div class="form-group">
-            <label for="pnCompany">Company / Make *</label>
+            <label for="pnCompany">Manufacturer / Company *</label>
             <input class="input" id="pnCompany" type="text" placeholder="e.g. Bajaj, Hero, Honda, TVS" required />
             <div class="suggestions-strip" id="pnCompanyQuickChips"></div>
           </div>
 
           <div class="form-grid">
             <div class="form-group">
-              <label for="pnModel">Motorcycle / Model *</label>
-              <input class="input" id="pnModel" type="text" placeholder="e.g. Pulsar 150" required />
-              <div class="suggestions-strip" id="pnModelSuggestions"></div>
-            </div>
-
-            <div class="form-group">
               <label for="pnPartName">Spare Part Name *</label>
               <input class="input" id="pnPartName" type="text" placeholder="e.g. Disc Pad" required />
             </div>
 
             <div class="form-group">
-              <label for="pnCode">Part Number *</label>
+              <label for="pnCode">Primary Part Number *</label>
               <input class="input" id="pnCode" type="text" placeholder="e.g. 36DH4174" style="font-family:var(--font-mono);" required />
+            </div>
+          </div>
+
+          <!-- Multiple Compatible Motorcycles per Part Number -->
+          <div class="form-group">
+            <label>Compatible Motorcycles (Multiple Supported) *</label>
+            <div class="sub-builder-box">
+              <div class="inline-builder">
+                <input class="input" id="pnModelInput" type="text" placeholder="Add motorcycle model (e.g. Pulsar 150)" autocomplete="off" />
+                <button type="button" class="btn btn-secondary btn-sm" id="pnAddModelBtn">+ Add Bike</button>
+              </div>
+              <div class="suggestions-strip" id="pnModelSuggestions"></div>
+              <div class="tag-chips-wrap" id="pnModelChipsList"></div>
+            </div>
+          </div>
+
+          <!-- Alternative / Cross-Reference Part Numbers -->
+          <div class="form-group">
+            <label>Alternative / Cross-Reference Part Numbers (Explicit Verification Required)</label>
+            <div class="sub-builder-box">
+              <div class="inline-builder">
+                <input class="input" id="pnCrossCodeInput" type="text" placeholder="Alt code" style="font-family:var(--font-mono);" />
+                <input class="input" id="pnCrossBrandInput" type="text" placeholder="Brand (optional)" />
+                <select id="pnCrossStatusSelect" aria-label="Cross-reference status">
+                  <option value="Unverified">Unverified</option>
+                  <option value="Direct Fit">Direct Fit</option>
+                  <option value="Modified Fit">Modified Fit</option>
+                  <option value="Incompatible">Incompatible</option>
+                </select>
+                <input class="input" id="pnCrossNoteInput" type="text" placeholder="Note" />
+                <button type="button" class="btn btn-secondary btn-sm" id="pnAddCrossBtn">+ Add Ref</button>
+              </div>
+              <div class="compat-list" id="pnCrossList"></div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pnLinkedProductSelect">Link to Existing Spare Part (Optional)</label>
+              <select id="pnLinkedProductSelect">
+                <option value="">None (Directory entry only)</option>
+              </select>
             </div>
 
             <div class="form-group">
@@ -948,8 +1004,8 @@
         <div class="pn-list" id="pnListContainer"></div>
 
         <div id="pnEmptyState" class="glass-card empty-state" style="display:none;">
-          <h3>No part numbers recorded yet</h3>
-          <p>Save company-wise part numbers like Bajaj <code>36DH4174</code> for Pulsar 150 Disc Pad so anyone in the workshop can find or copy them immediately.</p>
+          <h3>No matching part numbers</h3>
+          <p>Store OEM part numbers with multiple compatible motorcycles, cross-reference codes, and links to your spare-part cards.</p>
           <button type="button" class="btn btn-primary btn-sm" id="pnEmptyAddBtn">+ Add First Part Number</button>
         </div>
       </section>
@@ -958,7 +1014,7 @@
       <section id="view-add" class="tab-view" aria-label="Add, Import or Export">
         <div class="hero-block">
           <h1 class="hero-title" id="addViewTitle">Catalogue Actions</h1>
-          <p class="hero-subtitle">Add a spare part manually, import records from peers, or export your local catalogue.</p>
+          <p class="hero-subtitle">Add or edit spare parts, manage multiple photos &amp; motorcycle fitments, or import/export backups.</p>
         </div>
 
         <div class="add-mode-grid" role="tablist" aria-label="Add actions">
@@ -985,20 +1041,16 @@
               <button type="button" class="btn btn-secondary btn-sm" id="cancelEditBtn" style="display:none">Cancel Edit</button>
             </div>
 
+            <!-- Multiple Product Images -->
             <div class="form-group">
-              <label>Product Picture</label>
+              <label>Product Pictures (Multiple Supported)</label>
               <div class="upload-box">
-                <div class="upload-preview" id="imagePreviewBox">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <label for="partImageInput" class="btn btn-secondary btn-sm" style="cursor:pointer;margin:0;">+ Add Photos</label>
+                  <input type="file" id="partImageInput" accept="image/*" multiple style="display:none" />
+                  <span class="upload-hint">Select one or more photos (up to 8, compressed locally).</span>
                 </div>
-                <div class="upload-controls">
-                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <label for="partImageInput" class="btn btn-secondary btn-sm" style="cursor:pointer;margin:0;">Choose Photo</label>
-                    <button type="button" class="btn btn-secondary btn-sm" id="removeImageBtn" style="display:none;">Remove</button>
-                  </div>
-                  <input type="file" id="partImageInput" accept="image/*" style="display:none" />
-                  <span class="upload-hint">Compressed automatically for fast offline storage.</span>
-                </div>
+                <div class="gallery-strip" id="imageGalleryPreview"></div>
               </div>
             </div>
 
@@ -1009,13 +1061,21 @@
               </div>
 
               <div class="form-group">
-                <label for="partNumber">Part Number</label>
+                <label for="partManufacturer">Manufacturer / Brand</label>
+                <input class="input" id="partManufacturer" type="text" placeholder="e.g. Hero Genuine, Bajaj, Rolon" />
+              </div>
+
+              <div class="form-group">
+                <label for="partNumber">Primary Part Number (Optional)</label>
                 <input class="input" id="partNumber" type="text" placeholder="e.g. 36DH4174" style="font-family:var(--font-mono);" />
               </div>
 
-              <div class="form-group full">
+              <div class="form-group">
                 <label for="partCategory">Category</label>
                 <input class="input" id="partCategory" type="text" placeholder="e.g. Engine, Brakes, Electrical" />
+              </div>
+
+              <div class="form-group full" style="margin-top:-8px;">
                 <div class="suggestions-strip" id="categoryQuickChips"></div>
               </div>
 
@@ -1025,27 +1085,70 @@
               </div>
             </div>
 
+            <!-- Alternative Part Numbers -->
             <div class="form-group">
-              <label>Motorcycle Compatibility Tags &amp; Fit Status</label>
-              <div class="inline-builder">
-                <input class="input" id="compatTagInput" type="text" placeholder="Motorcycle / model (e.g. Splendor Plus)" autocomplete="off" />
-                <select id="compatStatusSelect" aria-label="Compatibility status">
-                  <option value="Unverified">Unverified</option>
-                  <option value="Direct Fit">Direct Fit</option>
-                  <option value="Modified Fit">Modified Fit</option>
-                  <option value="Incompatible">Incompatible</option>
-                </select>
-                <input class="input" id="compatNoteInput" type="text" placeholder="Optional note (e.g. BS4/BS6)" style="flex:1.2;min-width:130px;" />
-                <button type="button" class="btn btn-secondary btn-sm" id="addCompatBtn">+ Add Fit</button>
+              <label>Alternative / Cross-Reference Part Numbers (Optional — Never Assumed Interchangeable)</label>
+              <div class="sub-builder-box">
+                <div class="inline-builder">
+                  <input class="input" id="altCodeInput" type="text" placeholder="Alt part #" style="font-family:var(--font-mono);" />
+                  <input class="input" id="altBrandInput" type="text" placeholder="Brand (optional)" />
+                  <select id="altStatusSelect" aria-label="Alternative part status">
+                    <option value="Unverified">Unverified</option>
+                    <option value="Direct Fit">Direct Fit</option>
+                    <option value="Modified Fit">Modified Fit</option>
+                    <option value="Incompatible">Incompatible</option>
+                  </select>
+                  <input class="input" id="altNoteInput" type="text" placeholder="Note" />
+                  <button type="button" class="btn btn-secondary btn-sm" id="addAltCodeBtn">+ Add Alt #</button>
+                </div>
+                <div class="compat-list" id="altCodeList"></div>
               </div>
-              <div class="suggestions-strip" id="compatSuggestions"></div>
-              <div class="compat-list" id="compatList"></div>
             </div>
 
+            <!-- Structured Motorcycle Fitment Records -->
             <div class="form-group">
-              <label>Additional Search Tags (Company, Part Type, Keywords)</label>
+              <label>Motorcycle Fitment Records (Individual Fitment per Bike)</label>
+              <div class="sub-builder-box">
+                <input type="hidden" id="fitEditingIdx" value="-1" />
+                <div class="form-grid" style="gap:10px;margin-bottom:8px;">
+                  <div>
+                    <input class="input" id="fitMfgInput" type="text" placeholder="Manufacturer (e.g. Hero, Bajaj)" autocomplete="off" />
+                  </div>
+                  <div>
+                    <input class="input" id="fitModelInput" type="text" placeholder="Motorcycle model (e.g. Splendor Plus)" autocomplete="off" />
+                  </div>
+                  <div>
+                    <input class="input" id="fitVariantInput" type="text" placeholder="Variant / Gen (optional, e.g. BS6)" />
+                  </div>
+                  <div>
+                    <input class="input" id="fitYearInput" type="text" placeholder="Year range (optional, e.g. 2018-2024)" />
+                  </div>
+                  <div>
+                    <select id="fitStatusSelect" aria-label="Fitment status">
+                      <option value="Unverified">Unverified</option>
+                      <option value="Direct Fit">Direct Fit</option>
+                      <option value="Modified Fit">Modified Fit</option>
+                      <option value="Incompatible">Incompatible</option>
+                    </select>
+                  </div>
+                  <div>
+                    <input class="input" id="fitNoteInput" type="text" placeholder="Fitment / modification notes" />
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="addFitmentBtn">+ Add Fitment</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="cancelFitEditBtn" style="display:none;">Cancel Fitment Edit</button>
+                </div>
+                <div class="suggestions-strip" id="fitSuggestions"></div>
+                <div class="compat-list" id="fitmentsList"></div>
+              </div>
+            </div>
+
+            <!-- Additional Search Tags -->
+            <div class="form-group">
+              <label>Additional Searchable Tags</label>
               <div class="inline-builder">
-                <input class="input" id="generalTagInput" type="text" placeholder="e.g. Hero, Bajaj, Timing Chain" autocomplete="off" />
+                <input class="input" id="generalTagInput" type="text" placeholder="e.g. Timing Chain, Front Disc, OEM" autocomplete="off" />
                 <button type="button" class="btn btn-secondary btn-sm" id="addGeneralTagBtn">+ Add Tag</button>
               </div>
               <div class="suggestions-strip" id="generalTagSuggestions"></div>
@@ -1062,18 +1165,16 @@
         <!-- Panel 2: Import -->
         <div id="panel-import" class="add-panel">
           <div class="glass-card form-card">
-            <h2 class="section-title" style="margin-bottom:8px;">Import Shared Records</h2>
+            <h2 class="section-title" style="margin-bottom:8px;">Import Shared Records / Restore Backup</h2>
             <p style="margin:0 0 16px;color:var(--text-secondary);font-size:0.9rem;">
-              Load a <code>.motofit.json</code> or <code>.json</code> file shared by another workshop. Existing records are never silently overwritten — conflicts are reviewed first.
+              Supports current v3 backups and older v1/v2 <code>.motofit.json</code> files. All files are validated first and conflicts let you choose Skip, Merge, Copy, or Replace.
             </p>
 
             <div class="upload-box" style="margin-bottom:16px;">
-              <div class="upload-controls">
-                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-                  <label for="importFileInput" class="btn btn-primary" style="cursor:pointer;margin:0;">Select JSON File</label>
-                  <input type="file" id="importFileInput" accept=".json,.motofit.json,application/json" style="display:none" />
-                  <span class="upload-hint">Validates parts, part numbers, tags &amp; fit statuses.</span>
-                </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <label for="importFileInput" class="btn btn-primary" style="cursor:pointer;margin:0;">Select JSON File</label>
+                <input type="file" id="importFileInput" accept=".json,.motofit.json,application/json" style="display:none" />
+                <span class="upload-hint">Never overwrites existing records silently.</span>
               </div>
             </div>
 
@@ -1090,15 +1191,15 @@
         <!-- Panel 3: Export -->
         <div id="panel-export" class="add-panel">
           <div class="glass-card form-card">
-            <h2 class="section-title" style="margin-bottom:8px;">Export Catalogue</h2>
+            <h2 class="section-title" style="margin-bottom:8px;">Export Complete Catalogue</h2>
             <p style="margin:0 0 18px;color:var(--text-secondary);font-size:0.9rem;">
-              Create a portable backup file containing your spare parts, part numbers directory, images, tags, and compatibility statuses.
+              Create a portable backup file containing spare parts, multiple images, structured fitments, alternative part numbers, and your Part # directory.
             </p>
 
             <div class="compat-item" style="margin-bottom:14px;">
               <div>
                 <strong id="exportCountLabel">0 parts &amp; 0 part numbers ready</strong>
-                <div class="compat-item-note">Saved locally in IndexedDB</div>
+                <div class="compat-item-note">Stored locally in IndexedDB</div>
               </div>
               <button type="button" class="btn btn-primary" id="exportAllBtn">Download Backup</button>
             </div>
@@ -1106,7 +1207,7 @@
             <div class="compat-item">
               <div>
                 <strong>Share via System Sheet</strong>
-                <div class="compat-item-note">Send the catalogue file directly on supported browsers</div>
+                <div class="compat-item-note">Send the backup file directly on supported devices</div>
               </div>
               <button type="button" class="btn btn-secondary" id="shareAllBtn">Share File</button>
             </div>
@@ -1118,19 +1219,19 @@
       <section id="view-search" class="tab-view" aria-label="Search Catalogue">
         <div class="hero-block">
           <h1 class="hero-title">Search Parts &amp; Fitments</h1>
-          <p class="hero-subtitle">Search by product name, part number, motorcycle model, or tap tags to narrow results.</p>
+          <p class="hero-subtitle">Search by product, primary or alt part number, bike maker, model, category, or tags.</p>
         </div>
 
         <div class="search-bar-wrap">
           <span class="search-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <input type="search" id="searchInput" class="search-input" placeholder="Try 'Timing Chain', 'Splendor Plus', '36DH4174'..." autocomplete="off" />
+          <input type="search" id="searchInput" class="search-input" placeholder="Try 'Timing Chain', 'Hero', 'Splendor Plus', '36DH4174'..." autocomplete="off" />
           <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">&times;</button>
         </div>
 
         <div class="filter-block">
-          <span class="filter-label">Compatibility Status</span>
+          <span class="filter-label">Fitment Status</span>
           <div class="tag-chips-wrap" id="statusFilters"></div>
         </div>
 
@@ -1161,7 +1262,7 @@
       </section>
     </main>
 
-    <!-- Floating Clear-Glass Bottom Navigation (Home, Part #, Add, Search) -->
+    <!-- Floating Clear-Glass Bottom Navigation (4 Primary Tabs Preserved) -->
     <nav class="bottom-nav-wrap" aria-label="Primary Navigation">
       <div class="bottom-nav">
         <div class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></div>
@@ -1191,7 +1292,7 @@
       <div class="modal-top">
         <div>
           <h2 id="optionsTitle" style="margin:0;font-size:1.25rem;">Workshop &amp; App Options</h2>
-          <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.84rem;">Personalize glass clarity, gestures, and install status.</p>
+          <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.84rem;">Personalize glass clarity, gestures, and defaults.</p>
         </div>
         <button type="button" class="icon-btn" id="closeOptionsBtn" aria-label="Close options">&times;</button>
       </div>
@@ -1233,7 +1334,7 @@
       </div>
 
       <div class="form-group" style="margin-top:14px;">
-        <label for="optDefaultFitStatus">Default Fitment Status on New Tags</label>
+        <label for="optDefaultFitStatus">Default Fitment Status on New Entries</label>
         <select id="optDefaultFitStatus">
           <option value="Unverified">Unverified (Recommended)</option>
           <option value="Direct Fit">Direct Fit</option>
@@ -1267,10 +1368,66 @@
         <div>
           <span class="fit-badge fit-direct" id="detailCategoryBadge" style="margin-bottom:6px;">Category</span>
           <h2 id="detailTitle" style="margin:0;font-size:1.35rem;line-height:1.2;"></h2>
+          <div id="detailMfgSub" style="font-size:0.82rem;color:var(--text-secondary);margin-top:3px;"></div>
         </div>
         <button type="button" class="icon-btn" id="closeDetailBtn" aria-label="Close details">&times;</button>
       </div>
       <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SINGLE FITMENT QUICK EDITOR ==================== -->
+  <div class="modal-backdrop" id="fitmentModal" role="dialog" aria-modal="true" aria-labelledby="fitmentModalTitle">
+    <div class="modal-sheet narrow">
+      <div class="modal-top">
+        <div>
+          <h2 id="fitmentModalTitle" style="margin:0;font-size:1.2rem;">Edit Motorcycle Fitment</h2>
+          <p style="margin:4px 0 0;color:var(--text-secondary);font-size:0.82rem;">Update compatibility without recreating the spare part.</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeFitmentModalBtn" aria-label="Close fitment editor">&times;</button>
+      </div>
+      <form id="quickFitForm" novalidate>
+        <input type="hidden" id="qfProductId" />
+        <input type="hidden" id="qfFitmentId" />
+        <div class="form-grid" style="gap:12px;">
+          <div class="form-group" style="margin-bottom:4px;">
+            <label for="qfMfg">Manufacturer</label>
+            <input class="input" id="qfMfg" type="text" placeholder="e.g. Hero, Bajaj" />
+          </div>
+          <div class="form-group" style="margin-bottom:4px;">
+            <label for="qfModel">Motorcycle Model *</label>
+            <input class="input" id="qfModel" type="text" placeholder="e.g. Splendor Plus" required />
+          </div>
+          <div class="form-group" style="margin-bottom:4px;">
+            <label for="qfVariant">Variant / Generation</label>
+            <input class="input" id="qfVariant" type="text" placeholder="e.g. BS6, Twin Disc" />
+          </div>
+          <div class="form-group" style="margin-bottom:4px;">
+            <label for="qfYear">Year Range</label>
+            <input class="input" id="qfYear" type="text" placeholder="e.g. 2019-2024" />
+          </div>
+          <div class="form-group full" style="margin-bottom:4px;">
+            <label for="qfStatus">Fitment Status</label>
+            <select id="qfStatus">
+              <option value="Unverified">Unverified</option>
+              <option value="Direct Fit">Direct Fit</option>
+              <option value="Modified Fit">Modified Fit</option>
+              <option value="Incompatible">Incompatible</option>
+            </select>
+          </div>
+          <div class="form-group full" style="margin-bottom:4px;">
+            <label for="qfNotes">Notes / Modification Instructions</label>
+            <textarea id="qfNotes" placeholder="Spacer needed, washer adjustment, or confirmed bolt-on..."></textarea>
+          </div>
+        </div>
+        <div class="modal-actions" style="justify-content:space-between;">
+          <button type="button" class="btn btn-danger btn-sm" id="qfDeleteBtn" style="display:none;">Remove Fit</button>
+          <div style="display:flex;gap:8px;margin-left:auto;">
+            <button type="button" class="btn btn-secondary btn-sm" id="qfCancelBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm">Save Fitment</button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1315,15 +1472,12 @@
          ========================================================= */
       function initAppProtections() {
         document.addEventListener('contextmenu', (e) => e.preventDefault(), { passive: false });
-
         ['gesturestart', 'gesturechange', 'gestureend'].forEach(evt => {
           document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
         });
-
         document.addEventListener('touchmove', (e) => {
           if (e.touches && e.touches.length > 1) e.preventDefault();
         }, { passive: false });
-
         let lastTouchEnd = 0;
         document.addEventListener('touchend', (e) => {
           const now = Date.now();
@@ -1333,11 +1487,7 @@
           }
           lastTouchEnd = now;
         }, { passive: false });
-
-        document.addEventListener('wheel', (e) => {
-          if (e.ctrlKey || e.metaKey) e.preventDefault();
-        }, { passive: false });
-
+        document.addEventListener('wheel', (e) => { if (e.ctrlKey || e.metaKey) e.preventDefault(); }, { passive: false });
         document.addEventListener('keydown', (e) => {
           const k = (e.key || '').toLowerCase();
           if (k === 'f5') { e.preventDefault(); return; }
@@ -1346,7 +1496,7 @@
       }
 
       /* =========================================================
-         2. CANONICAL COMPANIES, TAGS & MODELS DICTIONARY
+         2. CANONICAL COMPANIES, MODELS & TAG NORMALIZATION
          ========================================================= */
       const CANONICAL_COMPANIES = [
         'Hero', 'Honda', 'Bajaj', 'TVS', 'Royal Enfield', 'Yamaha', 'Suzuki', 'KTM', 'Kawasaki'
@@ -1357,15 +1507,30 @@
         'Filters', 'Cables', 'Lighting', 'Body & Frame', 'Wheels & Tyres', 'Fuel System'
       ];
 
-      const CANONICAL_TAGS = [
-        ...CANONICAL_COMPANIES,
+      const MODEL_TO_MANUFACTURER = {
+        'splendor plus': 'Hero', 'hf deluxe': 'Hero', 'passion pro': 'Hero', 'glamour': 'Hero', 'xpulse 200': 'Hero',
+        'activa 6g': 'Honda', 'shine 125': 'Honda', 'sp 125': 'Honda', 'unicorn 160': 'Honda', 'hornet 2.0': 'Honda',
+        'pulsar 150': 'Bajaj', 'pulsar ns200': 'Bajaj', 'platina 100': 'Bajaj', 'ct 100': 'Bajaj', 'dominar 400': 'Bajaj',
+        'apache rtr 160': 'TVS', 'apache rtr 200': 'TVS', 'jupiter 110': 'TVS', 'raider 125': 'TVS', 'xl100': 'TVS',
+        'classic 350': 'Royal Enfield', 'bullet 350': 'Royal Enfield', 'himalayan': 'Royal Enfield', 'hunter 350': 'Royal Enfield', 'meteor 350': 'Royal Enfield',
+        'fz s v3': 'Yamaha', 'r15 v4': 'Yamaha', 'mt 15': 'Yamaha', 'rayzr 125': 'Yamaha',
+        'access 125': 'Suzuki', 'gixxer 155': 'Suzuki',
+        'duke 200': 'KTM', 'duke 390': 'KTM'
+      };
+
+      const CANONICAL_MODELS = [
         'Splendor Plus', 'HF Deluxe', 'Passion Pro', 'Glamour', 'Xpulse 200',
         'Activa 6G', 'Shine 125', 'SP 125', 'Unicorn 160', 'Hornet 2.0',
         'Pulsar 150', 'Pulsar NS200', 'Platina 100', 'CT 100', 'Dominar 400',
         'Apache RTR 160', 'Apache RTR 200', 'Jupiter 110', 'Raider 125', 'XL100',
         'Classic 350', 'Bullet 350', 'Himalayan', 'Hunter 350', 'Meteor 350',
         'FZ-S V3', 'R15 V4', 'MT-15', 'RayZR 125',
-        'Access 125', 'Gixxer 155', 'Duke 200', 'Duke 390',
+        'Access 125', 'Gixxer 155', 'Duke 200', 'Duke 390'
+      ];
+
+      const CANONICAL_TAGS = [
+        ...CANONICAL_COMPANIES,
+        ...CANONICAL_MODELS,
         'Timing Chain', 'Disc Pad', 'Clutch Plate', 'Brake Pad', 'Brake Shoe', 'Air Filter',
         'Oil Filter', 'Spark Plug', 'Chain Sprocket Kit', 'Clutch Cable', 'Throttle Cable',
         'Headlight Bulb', 'Rectifier Regulator', 'Stator Coil', 'Wheel Bearing', 'Fork Oil Seal'
@@ -1407,9 +1572,7 @@
             return { ...DEFAULT_PREFS, theme: legacyTheme === 'dark' ? 'dark' : 'light' };
           }
           return { ...DEFAULT_PREFS, ...JSON.parse(raw) };
-        } catch {
-          return { ...DEFAULT_PREFS };
-        }
+        } catch { return { ...DEFAULT_PREFS }; }
       }
 
       function savePrefs(prefs) {
@@ -1420,13 +1583,16 @@
       }
 
       /* =========================================================
-         4. TAG NORMALIZATION & FUZZY MATCHING
+         4. TAG NORMALIZATION & FITMENT KEY DEDUPLICATION
          ========================================================= */
       function normalizeTagKey(raw) {
-        return String(raw || '')
-          .trim().toLowerCase()
+        return String(raw || '').trim().toLowerCase()
           .replace(/&/g, ' and ').replace(/\+/g, ' plus ')
           .replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function normalizeCode(raw) {
+        return String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
       }
 
       function titleCaseTag(raw) {
@@ -1474,11 +1640,31 @@
         return { key, label: titleCaseTag(cleaned) };
       }
 
+      function inferManufacturerForModel(modelLabel) {
+        const key = normalizeTagKey(modelLabel);
+        return MODEL_TO_MANUFACTURER[key] || '';
+      }
+
+      function fitmentCompositeKey(f) {
+        return [
+          normalizeTagKey(f.manufacturer || ''),
+          normalizeTagKey(f.model || ''),
+          normalizeTagKey(f.variant || ''),
+          normalizeTagKey(f.yearRange || '')
+        ].join('|');
+      }
+
+      function formatFitmentLabel(f) {
+        const base = [f.manufacturer, f.model].filter(Boolean).join(' ');
+        const extra = [f.variant, f.yearRange].filter(Boolean).join(' · ');
+        return extra ? `${base} (${extra})` : base;
+      }
+
       /* =========================================================
-         5. INDEXEDDB STORAGE LAYER (v2 adds partNumbers store)
+         5. INDEXEDDB STORAGE & SAFE MIGRATION (v1/v2 -> v3)
          ========================================================= */
       const DB_NAME = 'motofit_catalogue_db';
-      const DB_VERSION = 2;
+      const DB_VERSION = 3;
       let dbInstance = null;
 
       function openDB() {
@@ -1487,22 +1673,34 @@
           const req = indexedDB.open(DB_NAME, DB_VERSION);
           req.onupgradeneeded = (e) => {
             const db = e.target.result;
+            const tx = e.target.transaction;
+
+            let pStore;
             if (!db.objectStoreNames.contains('products')) {
-              const pStore = db.createObjectStore('products', { keyPath: 'id' });
-              pStore.createIndex('createdAt', 'createdAt');
-              pStore.createIndex('lastViewedAt', 'lastViewedAt');
+              pStore = db.createObjectStore('products', { keyPath: 'id' });
+            } else {
+              pStore = tx.objectStore('products');
             }
+            if (!pStore.indexNames.contains('createdAt')) pStore.createIndex('createdAt', 'createdAt');
+            if (!pStore.indexNames.contains('lastViewedAt')) pStore.createIndex('lastViewedAt', 'lastViewedAt');
+            if (!pStore.indexNames.contains('partNumber')) pStore.createIndex('partNumber', 'partNumber');
+            if (!pStore.indexNames.contains('category')) pStore.createIndex('category', 'category');
+
             if (!db.objectStoreNames.contains('tags')) {
               db.createObjectStore('tags', { keyPath: 'key' });
             }
+
+            let pnStore;
             if (!db.objectStoreNames.contains('partNumbers')) {
-              const pnStore = db.createObjectStore('partNumbers', { keyPath: 'id' });
-              pnStore.createIndex('company', 'company');
-              pnStore.createIndex('partNumber', 'partNumber');
+              pnStore = db.createObjectStore('partNumbers', { keyPath: 'id' });
+            } else {
+              pnStore = tx.objectStore('partNumbers');
             }
+            if (!pnStore.indexNames.contains('company')) pnStore.createIndex('company', 'company');
+            if (!pnStore.indexNames.contains('partNumber')) pnStore.createIndex('partNumber', 'partNumber');
           };
           req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
-          req.onerror = () => reject(req.error);
+          req.onerror = () => reject(req.error || new Error('IndexedDB failed to open'));
         });
       }
 
@@ -1522,7 +1720,7 @@
           const tx = db.transaction(storeName, 'readwrite');
           tx.objectStore(storeName).put(item);
           tx.oncomplete = () => resolve(item);
-          tx.onerror = () => reject(tx.error);
+          tx.onerror = () => reject(tx.error || new Error('Storage write failed'));
         });
       }
 
@@ -1548,30 +1746,184 @@
         });
       }
 
-      async function rebuildTagIndex(products, partNumbers) {
-        const map = new Map();
+      function normalizeProductSchema(raw) {
+        let changed = false;
+        const images = Array.isArray(raw.images)
+          ? raw.images.filter(x => typeof x === 'string' && x)
+          : (raw.imageData ? [raw.imageData] : []);
+        if (!Array.isArray(raw.images)) changed = true;
+
+        let fitments = [];
+        if (Array.isArray(raw.fitments)) {
+          fitments = raw.fitments.map(f => ({
+            id: f.id || generateId(),
+            manufacturer: (f.manufacturer || '').trim(),
+            model: (f.model || '').trim(),
+            variant: (f.variant || '').trim(),
+            yearRange: (f.yearRange || '').trim(),
+            status: VALID_STATUSES.includes(f.status) ? f.status : 'Unverified',
+            notes: (f.notes || '').trim()
+          })).filter(f => f.model || f.manufacturer);
+        } else if (Array.isArray(raw.compatibilities)) {
+          changed = true;
+          fitments = raw.compatibilities.filter(c => c && c.tag).map(c => {
+            const label = resolveCanonicalTag(c.tag)?.label || c.tag;
+            let mfg = '';
+            let model = label;
+            for (const comp of CANONICAL_COMPANIES) {
+              if (label.toLowerCase().startsWith(comp.toLowerCase() + ' ')) {
+                mfg = comp;
+                model = label.slice(comp.length + 1).trim();
+                break;
+              }
+            }
+            if (!mfg) mfg = inferManufacturerForModel(model);
+            return {
+              id: generateId(),
+              manufacturer: mfg,
+              model,
+              variant: '',
+              yearRange: '',
+              status: VALID_STATUSES.includes(c.status) ? c.status : 'Unverified',
+              notes: (c.note || '').trim()
+            };
+          });
+        } else {
+          changed = true;
+        }
+
+        const altPartNumbers = Array.isArray(raw.altPartNumbers)
+          ? raw.altPartNumbers.filter(a => a && a.code).map(a => ({
+              code: normalizeCode(a.code),
+              brand: (a.brand || '').trim(),
+              status: VALID_STATUSES.includes(a.status) ? a.status : 'Unverified',
+              note: (a.note || '').trim()
+            }))
+          : [];
+        if (!Array.isArray(raw.altPartNumbers)) changed = true;
+
+        const normalized = {
+          id: raw.id || generateId(),
+          name: (raw.name || '').trim(),
+          manufacturer: (raw.manufacturer || '').trim(),
+          partNumber: normalizeCode(raw.partNumber || ''),
+          altPartNumbers,
+          category: (raw.category || '').trim(),
+          description: (raw.description || '').trim(),
+          images,
+          fitments,
+          tags: Array.isArray(raw.tags) ? raw.tags : [],
+          createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : Date.now(),
+          updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : Date.now(),
+          lastViewedAt: raw.lastViewedAt || null,
+          schemaVersion: 3
+        };
+        if (raw.schemaVersion !== 3) changed = true;
+        return { normalized, changed };
+      }
+
+      function normalizePartNumberSchema(raw) {
+        let changed = false;
+        const motorcycles = Array.isArray(raw.motorcycles)
+          ? raw.motorcycles.filter(Boolean)
+          : (raw.model ? [raw.model] : []);
+        if (!Array.isArray(raw.motorcycles)) changed = true;
+
+        const crossRefs = Array.isArray(raw.crossRefs)
+          ? raw.crossRefs.filter(c => c && c.code).map(c => ({
+              code: normalizeCode(c.code),
+              company: (c.company || '').trim(),
+              status: VALID_STATUSES.includes(c.status) ? c.status : 'Unverified',
+              note: (c.note || '').trim()
+            }))
+          : [];
+        if (!Array.isArray(raw.crossRefs)) changed = true;
+
+        const normalized = {
+          id: raw.id || generateId(),
+          company: (raw.company || 'General').trim(),
+          partName: (raw.partName || '').trim(),
+          partNumber: normalizeCode(raw.partNumber || ''),
+          motorcycles,
+          crossRefs,
+          linkedProductId: raw.linkedProductId || null,
+          note: (raw.note || '').trim(),
+          createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : Date.now(),
+          updatedAt: typeof raw.updatedAt === 'number' ? raw.updatedAt : Date.now(),
+          schemaVersion: 3
+        };
+        if (raw.schemaVersion !== 3) changed = true;
+        return { normalized, changed };
+      }
+
+      async function migrateLegacyRecordsIfNeeded() {
+        const rawProducts = await dbGetAll('products');
+        const rawPNs = await dbGetAll('partNumbers');
+
+        for (const p of rawProducts) {
+          const { normalized, changed } = normalizeProductSchema(p);
+          if (changed) await dbPut('products', normalized);
+        }
+        for (const pn of rawPNs) {
+          const { normalized, changed } = normalizePartNumberSchema(pn);
+          if (changed) await dbPut('partNumbers', normalized);
+        }
+      }
+
+      async function rebuildTagAndSearchIndexes(products, partNumbers) {
+        const tagMap = new Map();
         const touch = (label) => {
           const res = resolveCanonicalTag(label);
           if (!res) return;
-          const prev = map.get(res.key);
-          map.set(res.key, { key: res.key, label: res.label, count: (prev ? prev.count : 0) + 1 });
+          const prev = tagMap.get(res.key);
+          tagMap.set(res.key, { key: res.key, label: res.label, count: (prev ? prev.count : 0) + 1 });
         };
+
+        const searchIdx = new Map();
+
         for (const p of products) {
-          if (p.category) touch(p.category);
-          for (const t of (p.tags || [])) touch(t);
-          for (const c of (p.compatibilities || [])) touch(c.tag);
+          const pTags = new Map();
+          const addProdTag = (raw) => {
+            const res = resolveCanonicalTag(raw);
+            if (!res) return;
+            pTags.set(res.key, res.label);
+            touch(res.label);
+          };
+
+          if (p.category) addProdTag(p.category);
+          if (p.manufacturer) addProdTag(p.manufacturer);
+          (p.tags || []).forEach(addProdTag);
+          (p.fitments || []).forEach(f => {
+            if (f.manufacturer) addProdTag(f.manufacturer);
+            if (f.model) addProdTag(f.model);
+          });
+
+          searchIdx.set(p.id, {
+            nameL: (p.name || '').toLowerCase(),
+            mfgL: (p.manufacturer || '').toLowerCase(),
+            pnL: (p.partNumber || '').toLowerCase(),
+            catL: (p.category || '').toLowerCase(),
+            descL: (p.description || '').toLowerCase(),
+            altCodes: (p.altPartNumbers || []).map(a => ({ codeL: a.code.toLowerCase(), brandL: (a.brand || '').toLowerCase(), status: a.status, code: a.code })),
+            tagList: Array.from(pTags.entries()).map(([key, label]) => ({ key, label })),
+            tagKeys: new Set(pTags.keys())
+          });
         }
+
         for (const pn of partNumbers) {
           if (pn.company) touch(pn.company);
-          if (pn.model) touch(pn.model);
+          (pn.motorcycles || []).forEach(touch);
         }
-        state.savedTags = map;
+
+        state.savedTags = tagMap;
+        state.searchIndex = searchIdx;
+
         const db = await openDB();
         await new Promise((resolve, reject) => {
           const tx = db.transaction('tags', 'readwrite');
           const store = tx.objectStore('tags');
           store.clear();
-          for (const entry of map.values()) store.put(entry);
+          for (const entry of tagMap.values()) store.put(entry);
           tx.oncomplete = resolve;
           tx.onerror = () => reject(tx.error);
         });
@@ -1585,11 +1937,15 @@
         products: [],
         partNumbers: [],
         savedTags: new Map(),
+        searchIndex: new Map(),
         activeTab: 'home',
         addMode: 'manual',
-        draftImageData: '',
-        draftCompatibilities: [],
+        draftImages: [],
+        draftAltCodes: [],
+        draftFitments: [],
         draftGeneralTags: [],
+        pnDraftModels: [],
+        pnDraftCrossRefs: [],
         homeSearchQuery: '',
         pnSearchQuery: '',
         pnCompanyFilter: 'All',
@@ -1624,16 +1980,12 @@
           el.style.transform = 'translateY(-6px)';
           el.style.transition = 'all 220ms ease';
           setTimeout(() => el.remove(), 230);
-        }, 2500);
+        }, 2600);
       }
 
       async function copyText(text, label = 'Copied') {
-        try {
-          await navigator.clipboard.writeText(text);
-          showToast(`${label}: ${text}`);
-        } catch {
-          showToast('Copy blocked by browser.');
-        }
+        try { await navigator.clipboard.writeText(text); showToast(`${label}: ${text}`); }
+        catch { showToast('Copy blocked by browser.'); }
       }
 
       function statusClass(status) {
@@ -1669,28 +2021,15 @@
                 else { width = Math.round((width * maxSide) / height); height = maxSide; }
               }
               const canvas = document.createElement('canvas');
-              canvas.width = width;
-              canvas.height = height;
+              canvas.width = width; canvas.height = height;
               canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-              const webp = canvas.toDataURL('image/webp', 0.82);
-              resolve(webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', 0.82));
+              const webp = canvas.toDataURL('image/webp', 0.80);
+              resolve(webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', 0.80));
             };
             img.src = reader.result;
           };
           reader.readAsDataURL(file);
         });
-      }
-
-      function getAllProductTags(product) {
-        const set = new Map();
-        const add = (t) => {
-          const res = resolveCanonicalTag(t);
-          if (res) set.set(res.key, res.label);
-        };
-        if (product.category) add(product.category);
-        (product.tags || []).forEach(add);
-        (product.compatibilities || []).forEach(c => add(c.tag));
-        return Array.from(set.entries()).map(([key, label]) => ({ key, label }));
       }
 
       /* =========================================================
@@ -1712,7 +2051,7 @@
         $('homeWelcomeTitle').textContent = customName ? `Welcome, ${customName}` : 'Welcome to MOTOFIT';
         $('homeEyebrow').textContent = customName ? 'MOTOFIT Workshop Companion' : 'Workshop Parts Companion';
         if (!$('editingId').value) {
-          $('compatStatusSelect').value = VALID_STATUSES.includes(p.defaultFitStatus) ? p.defaultFitStatus : 'Unverified';
+          $('fitStatusSelect').value = VALID_STATUSES.includes(p.defaultFitStatus) ? p.defaultFitStatus : 'Unverified';
         }
       }
 
@@ -1738,17 +2077,13 @@
         if (direction === 'right' || (direction === 'auto' && nextIdx < prevIdx)) dirClass = 'slide-from-left';
 
         state.activeTab = tab;
-        document.querySelectorAll('.tab-view').forEach(v => {
-          v.classList.remove('active', 'slide-from-right', 'slide-from-left');
-        });
+        document.querySelectorAll('.tab-view').forEach(v => v.classList.remove('active', 'slide-from-right', 'slide-from-left'));
 
         const nextView = $(`view-${tab}`);
         nextView.classList.add('active');
         if (dirClass) nextView.classList.add(dirClass);
 
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.tab === tab);
-        });
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
         $('navPillIndicator').style.transform = `translateX(calc(${nextIdx * 100}% + ${nextIdx * 6}px))`;
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1769,19 +2104,14 @@
       function initSwipeNavigation() {
         let startX = 0, startY = 0, startTime = 0, tracking = false;
         const region = $('swipeRegion');
-
-        const isBlockedTarget = (el) => el && el.closest('input, textarea, select, .modal-backdrop.open');
+        const isBlockedTarget = (el) => el && el.closest('input, textarea, select, .detail-thumb-row, .modal-backdrop.open');
         const anyModalOpen = () => !!document.querySelector('.modal-backdrop.open');
 
         region.addEventListener('touchstart', (e) => {
           if (!state.prefs.swipeTabs || e.touches.length !== 1 || anyModalOpen() || isBlockedTarget(e.target)) {
-            tracking = false;
-            return;
+            tracking = false; return;
           }
-          startX = e.touches[0].clientX;
-          startY = e.touches[0].clientY;
-          startTime = Date.now();
-          tracking = true;
+          startX = e.touches[0].clientX; startY = e.touches[0].clientY; startTime = Date.now(); tracking = true;
         }, { passive: true });
 
         region.addEventListener('touchend', (e) => {
@@ -1792,7 +2122,6 @@
           const dx = touch.clientX - startX;
           const dy = touch.clientY - startY;
           const dt = Date.now() - startTime;
-
           if (dt < 650 && Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.7) {
             const idx = TAB_ORDER.indexOf(state.activeTab);
             if (dx < 0 && idx < TAB_ORDER.length - 1) switchTab(TAB_ORDER[idx + 1], 'left');
@@ -1815,12 +2144,10 @@
 
         if (isStandaloneMode()) {
           headerBtn.style.display = 'none';
-          optBtn.textContent = 'Installed';
-          optBtn.disabled = true;
+          optBtn.textContent = 'Installed'; optBtn.disabled = true;
           desc.textContent = 'Running as installed app';
           return;
         }
-
         optBtn.disabled = false;
         if (state.deferredInstallPrompt) {
           headerBtn.style.display = 'inline-flex';
@@ -1877,63 +2204,96 @@
       /* =========================================================
          9. RENDERING: PRODUCT CARDS, HOME & HOME QUICK SEARCH
          ========================================================= */
-      function buildProductCard(product) {
+      function buildProductCard(product, matchReasons = []) {
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'product-card';
         card.addEventListener('click', () => openProductDetail(product.id));
 
-        const compatList = product.compatibilities || [];
-        const directCount = compatList.filter(c => c.status === 'Direct Fit').length;
-        const modCount = compatList.filter(c => c.status === 'Modified Fit').length;
-        const unverifiedCount = compatList.filter(c => c.status === 'Unverified').length;
-        const incompatCount = compatList.filter(c => c.status === 'Incompatible').length;
+        const fitments = product.fitments || [];
+        const directCount = fitments.filter(f => f.status === 'Direct Fit').length;
+        const modCount = fitments.filter(f => f.status === 'Modified Fit').length;
+        const unverifiedCount = fitments.filter(f => f.status === 'Unverified').length;
+        const incompatCount = fitments.filter(f => f.status === 'Incompatible').length;
 
         const badgesHtml = [];
         if (directCount) badgesHtml.push(`<span class="fit-badge fit-direct">✓ ${directCount} Direct Fit</span>`);
         if (modCount) badgesHtml.push(`<span class="fit-badge fit-modified">~ ${modCount} Modified</span>`);
         if (unverifiedCount) badgesHtml.push(`<span class="fit-badge fit-unverified">? ${unverifiedCount} Unverified</span>`);
         if (incompatCount) badgesHtml.push(`<span class="fit-badge fit-incompatible">✕ ${incompatCount} Incompatible</span>`);
-        if (!badgesHtml.length) badgesHtml.push(`<span class="fit-badge fit-unverified">No bike tags yet</span>`);
+        if (!badgesHtml.length) badgesHtml.push(`<span class="fit-badge fit-unverified">No fitments yet</span>`);
 
-        const thumbHtml = product.imageData
-          ? `<img class="product-thumb" src="${product.imageData}" alt="${escapeHtml(product.name)}" draggable="false" loading="lazy" />`
+        const imgs = product.images || [];
+        const thumbHtml = imgs[0]
+          ? `<img class="product-thumb" src="${imgs[0]}" alt="${escapeHtml(product.name)}" draggable="false" loading="lazy" />`
           : `<div class="product-placeholder">
                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
                <span>No Photo</span>
              </div>`;
 
+        const reasonsHtml = matchReasons.length
+          ? `<div class="match-reasons-row">${matchReasons.slice(0, 3).map(r => `<span class="match-reason-pill">${escapeHtml(r)}</span>`).join('')}</div>`
+          : '';
+
         card.innerHTML = `
           <div class="product-thumb-wrap">
             ${thumbHtml}
             ${product.category ? `<span class="card-category-pill">${escapeHtml(product.category)}</span>` : ''}
+            ${imgs.length > 1 ? `<span class="card-photo-count">${imgs.length} photos</span>` : ''}
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">${escapeHtml(product.name)}</h3>
+            ${product.manufacturer ? `<span class="product-sub-meta">${escapeHtml(product.manufacturer)}</span>` : ''}
             ${product.partNumber ? `<span class="product-part-no">${escapeHtml(product.partNumber)}</span>` : ''}
+            ${reasonsHtml}
             <div class="card-compat-row">${badgesHtml.slice(0, 3).join('')}</div>
           </div>
         `;
         return card;
       }
 
+      function findLinkedOrMatchingProductsForPN(pnEntry) {
+        const matches = [];
+        const seen = new Set();
+        if (pnEntry.linkedProductId) {
+          const direct = state.products.find(p => p.id === pnEntry.linkedProductId);
+          if (direct) { matches.push({ product: direct, reason: 'Linked Product' }); seen.add(direct.id); }
+        }
+        const codeNorm = normalizeCode(pnEntry.partNumber);
+        const crossCodes = new Set((pnEntry.crossRefs || []).map(c => normalizeCode(c.code)));
+        for (const p of state.products) {
+          if (seen.has(p.id)) continue;
+          if (codeNorm && normalizeCode(p.partNumber) === codeNorm) {
+            matches.push({ product: p, reason: 'Exact Part #' }); seen.add(p.id); continue;
+          }
+          if (codeNorm && (p.altPartNumbers || []).some(a => normalizeCode(a.code) === codeNorm)) {
+            matches.push({ product: p, reason: 'Matched Alt #' }); seen.add(p.id); continue;
+          }
+          if (p.partNumber && crossCodes.has(normalizeCode(p.partNumber))) {
+            matches.push({ product: p, reason: 'Cross-Ref Match' }); seen.add(p.id);
+          }
+        }
+        return matches;
+      }
+
       function getUnifiedPartNumbers() {
         const list = state.partNumbers.map(pn => ({ ...pn, source: 'directory' }));
-        // Also surface catalogue spare parts that carry a part number
         for (const p of state.products) {
           if (!p.partNumber) continue;
-          const normCode = p.partNumber.trim().toLowerCase();
-          const alreadyListed = list.some(item => item.partNumber.trim().toLowerCase() === normCode);
-          if (!alreadyListed) {
-            const firstBike = (p.compatibilities && p.compatibilities[0] && p.compatibilities[0].tag) || p.category || 'General';
-            const companyGuess = (p.tags || []).find(t => CANONICAL_COMPANIES.some(c => normalizeTagKey(c) === normalizeTagKey(t))) || 'Catalogue';
+          const normCode = normalizeCode(p.partNumber);
+          const already = list.some(item => normalizeCode(item.partNumber) === normCode);
+          if (!already) {
+            const bikes = (p.fitments || []).filter(f => f.status !== 'Incompatible').map(f => formatFitmentLabel(f));
+            const company = p.manufacturer || (p.fitments && p.fitments[0] && p.fitments[0].manufacturer) || 'Catalogue';
             list.push({
               id: p.id,
               source: 'catalogue',
-              company: companyGuess,
-              model: firstBike,
+              company,
               partName: p.name,
               partNumber: p.partNumber,
+              motorcycles: bikes.slice(0, 6),
+              crossRefs: p.altPartNumbers || [],
+              linkedProductId: p.id,
               note: p.category || '',
               createdAt: p.createdAt || 0
             });
@@ -1946,32 +2306,80 @@
         const card = document.createElement('div');
         card.className = 'pn-row-card';
         const isDir = entry.source === 'directory';
+        const linkedMatches = isDir
+          ? findLinkedOrMatchingProductsForPN(entry)
+          : (() => {
+              const p = state.products.find(x => x.id === entry.id);
+              return p ? [{ product: p, reason: 'Catalogue Card' }] : [];
+            })();
+
+        const bikesHtml = (entry.motorcycles || []).map(m => `<span class="pn-model-badge">${escapeHtml(m)}</span>`).join('');
+
+        const crossHtml = (entry.crossRefs || []).length
+          ? `<div class="pn-sub-section">
+               <span class="filter-label" style="margin:0;">Alternative / Cross-References</span>
+               <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                 ${entry.crossRefs.map(c => `
+                   <span class="fit-badge ${statusClass(c.status)}" title="${escapeHtml(c.note || c.status)}">
+                     <span style="font-family:var(--font-mono);font-weight:750;">${escapeHtml(c.code)}</span>
+                     ${c.company ? `<span>· ${escapeHtml(c.company)}</span>` : ''}
+                     <span>(${statusIcon(c.status)} ${escapeHtml(c.status)})</span>
+                   </span>
+                 `).join('')}
+               </div>
+             </div>`
+          : '';
+
+        const linkedHtml = linkedMatches.length
+          ? `<div class="pn-sub-section">
+               <span class="filter-label" style="margin:0;">Matching Spare Parts &amp; Compatibility</span>
+               <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+                 ${linkedMatches.map(m => {
+                   const directCount = (m.product.fitments || []).filter(f => f.status === 'Direct Fit').length;
+                   const unvCount = (m.product.fitments || []).filter(f => f.status === 'Unverified').length;
+                   return `<button type="button" class="btn btn-secondary btn-xs pn-view-linked-btn" data-prod-id="${escapeHtml(m.product.id)}">
+                     <span>${escapeHtml(m.product.name)}</span>
+                     <span style="opacity:0.75;">(${directCount} Direct, ${unvCount} Unverified)</span>
+                   </button>`;
+                 }).join('')}
+               </div>
+             </div>`
+          : '';
+
         card.innerHTML = `
-          <div class="pn-row-main">
-            <div class="pn-meta-row">
-              <span class="pn-company-badge">${escapeHtml(entry.company || 'General')}</span>
-              ${entry.model ? `<span class="pn-model-badge">${escapeHtml(entry.model)}</span>` : ''}
-              ${!isDir ? `<span class="fit-badge fit-direct">In Catalogue</span>` : ''}
+          <div class="pn-top-flex">
+            <div class="pn-row-main">
+              <div class="pn-meta-row">
+                <span class="pn-company-badge">${escapeHtml(entry.company || 'General')}</span>
+                ${bikesHtml}
+                ${!isDir ? `<span class="fit-badge fit-direct">From Spare Part</span>` : ''}
+              </div>
+              <div class="pn-title-line">
+                <span class="pn-part-name">${escapeHtml(entry.partName)}</span>
+                <span class="pn-code-pill">${escapeHtml(entry.partNumber)}</span>
+              </div>
+              ${entry.note ? `<div class="pn-note">${escapeHtml(entry.note)}</div>` : ''}
             </div>
-            <div class="pn-title-line">
-              <span class="pn-part-name">${escapeHtml(entry.partName)}</span>
-              <span class="pn-code-pill">${escapeHtml(entry.partNumber)}</span>
+            <div class="pn-actions">
+              <button type="button" class="btn btn-secondary btn-sm pn-copy-btn">Copy #</button>
+              ${isDir ? `
+                <button type="button" class="btn btn-secondary btn-sm pn-promote-btn">+ Full Part</button>
+                <button type="button" class="btn btn-secondary btn-sm pn-edit-btn">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm pn-del-btn">Delete</button>
+              ` : `
+                <button type="button" class="btn btn-primary btn-sm pn-open-part-btn">View Part</button>
+              `}
             </div>
-            ${entry.note ? `<div class="pn-note">${escapeHtml(entry.note)}</div>` : ''}
           </div>
-          <div class="pn-actions">
-            <button type="button" class="btn btn-secondary btn-sm pn-copy-btn">Copy #</button>
-            ${isDir ? `
-              <button type="button" class="btn btn-secondary btn-sm pn-promote-btn" title="Create full spare part card with photo &amp; tags">+ Full Part</button>
-              <button type="button" class="btn btn-secondary btn-sm pn-edit-btn">Edit</button>
-              <button type="button" class="btn btn-danger btn-sm pn-del-btn">Delete</button>
-            ` : `
-              <button type="button" class="btn btn-primary btn-sm pn-open-part-btn">View Part</button>
-            `}
-          </div>
+          ${crossHtml}
+          ${linkedHtml}
         `;
 
         card.querySelector('.pn-copy-btn').addEventListener('click', () => copyText(entry.partNumber, 'Part number copied'));
+        card.querySelectorAll('.pn-view-linked-btn').forEach(btn => {
+          btn.addEventListener('click', () => openProductDetail(btn.dataset.prodId));
+        });
+
         if (isDir) {
           card.querySelector('.pn-promote-btn').addEventListener('click', () => promotePartNumberToFullPart(entry));
           card.querySelector('.pn-edit-btn').addEventListener('click', () => startEditPartNumber(entry.id));
@@ -1996,42 +2404,41 @@
       function renderHomeQuickSearch() {
         const q = state.homeSearchQuery.trim();
         $('homeSearchClear').classList.toggle('visible', q.length > 0);
-
         if (!q) {
           $('homeQuickResultsSection').style.display = 'none';
           $('homeDefaultContent').style.display = 'block';
           return;
         }
-
         $('homeDefaultContent').style.display = 'none';
         $('homeQuickResultsSection').style.display = 'block';
 
         const qL = q.toLowerCase();
         const qNorm = normalizeTagKey(q);
-
-        const matchedParts = state.products.filter(p => {
-          const tags = getAllProductTags(p);
-          return (p.name || '').toLowerCase().includes(qL) ||
-            (p.partNumber || '').toLowerCase().includes(qL) ||
-            (p.category || '').toLowerCase().includes(qL) ||
-            (p.description || '').toLowerCase().includes(qL) ||
-            tags.some(t => t.key.includes(qNorm));
-        }).slice(0, 4);
+        const matchedParts = [];
+        for (const p of state.products) {
+          const idx = state.searchIndex.get(p.id);
+          if (!idx) continue;
+          const reasons = [];
+          if (idx.pnL.includes(qL)) reasons.push(`Part # ${p.partNumber}`);
+          else if (idx.altCodes.some(a => a.codeL.includes(qL))) reasons.push('Alt Part #');
+          if (idx.nameL.includes(qL)) reasons.push('Name');
+          if (idx.mfgL.includes(qL)) reasons.push('Manufacturer');
+          if (idx.tagList.some(t => t.key.includes(qNorm))) reasons.push('Tag / Bike');
+          if (reasons.length) matchedParts.push({ p, reasons });
+        }
 
         const matchedPNs = getUnifiedPartNumbers().filter(pn =>
           (pn.partNumber || '').toLowerCase().includes(qL) ||
           (pn.partName || '').toLowerCase().includes(qL) ||
           (pn.company || '').toLowerCase().includes(qL) ||
-          (pn.model || '').toLowerCase().includes(qL) ||
-          (pn.note || '').toLowerCase().includes(qL)
+          (pn.motorcycles || []).some(m => m.toLowerCase().includes(qL)) ||
+          (pn.crossRefs || []).some(c => c.code.toLowerCase().includes(qL))
         ).slice(0, 6);
 
         const partsGrid = $('homeQuickPartsGrid');
         const pnList = $('homeQuickPnList');
-        partsGrid.innerHTML = '';
-        pnList.innerHTML = '';
-
-        matchedParts.forEach(p => partsGrid.appendChild(buildProductCard(p)));
+        partsGrid.innerHTML = ''; pnList.innerHTML = '';
+        matchedParts.slice(0, 4).forEach(x => partsGrid.appendChild(buildProductCard(x.p, x.reasons)));
         matchedPNs.forEach(pn => pnList.appendChild(buildPartNumberCard(pn)));
 
         const total = matchedParts.length + matchedPNs.length;
@@ -2042,11 +2449,11 @@
       function renderHome() {
         const products = state.products;
         const unifiedPNs = getUnifiedPartNumbers();
+        const totalFitments = products.reduce((sum, p) => sum + (p.fitments || []).length, 0);
 
         $('statTotalParts').textContent = products.length;
         $('statPartNumbers').textContent = unifiedPNs.length;
-        const directTotal = products.reduce((sum, p) => sum + (p.compatibilities || []).filter(c => c.status === 'Direct Fit').length, 0);
-        $('statDirectFits').textContent = directTotal;
+        $('statFitmentRecords').textContent = totalFitments;
 
         renderHomeQuickSearch();
 
@@ -2056,7 +2463,6 @@
           $('recentlyViewedSection').style.display = 'none';
           return;
         }
-
         $('homeEmptyState').style.display = 'none';
 
         const added = [...products].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 6);
@@ -2077,7 +2483,7 @@
       }
 
       /* =========================================================
-         10. PART NUMBERS TAB LOGIC
+         10. PART NUMBERS TAB LOGIC (v3 Multi-Bike + Cross-Refs + Links)
          ========================================================= */
       function renderPnFormChips() {
         const cWrap = $('pnCompanyQuickChips');
@@ -2090,36 +2496,126 @@
           btn.addEventListener('click', () => { $('pnCompany').value = comp; });
           cWrap.appendChild(btn);
         });
-
         renderPnModelSuggestions();
+        populateLinkedProductDropdown();
+      }
+
+      function populateLinkedProductDropdown(selectedId = '') {
+        const sel = $('pnLinkedProductSelect');
+        sel.innerHTML = '<option value="">None (Directory entry only)</option>';
+        [...state.products].sort((a, b) => a.name.localeCompare(b.name)).forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.id;
+          opt.textContent = p.partNumber ? `${p.name} (${p.partNumber})` : p.name;
+          if (p.id === selectedId) opt.selected = true;
+          sel.appendChild(opt);
+        });
       }
 
       function renderPnModelSuggestions() {
-        const input = $('pnModel').value;
-        const list = getTagSuggestions(input, new Set(CANONICAL_COMPANIES.map(normalizeTagKey)));
+        const input = $('pnModelInput').value;
+        const exclude = new Set(state.pnDraftModels.map(normalizeTagKey));
+        CANONICAL_COMPANIES.forEach(c => exclude.add(normalizeTagKey(c)));
+        const list = getTagSuggestions(input, exclude);
         const wrap = $('pnModelSuggestions');
         wrap.innerHTML = '';
         list.slice(0, 6).forEach(item => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'suggestion-chip';
-          btn.textContent = item.label;
-          btn.addEventListener('click', () => { $('pnModel').value = item.label; });
+          btn.textContent = `+ ${item.label}`;
+          btn.addEventListener('click', () => { $('pnModelInput').value = item.label; addPnDraftModel(); });
           wrap.appendChild(btn);
+        });
+      }
+
+      function addPnDraftModel() {
+        const resolved = resolveCanonicalTag($('pnModelInput').value);
+        if (!resolved) return;
+        if (!state.pnDraftModels.some(m => normalizeTagKey(m) === resolved.key)) {
+          state.pnDraftModels.push(resolved.label);
+        }
+        $('pnModelInput').value = '';
+        renderPnDraftModels();
+        renderPnModelSuggestions();
+      }
+
+      function renderPnDraftModels() {
+        const wrap = $('pnModelChipsList');
+        wrap.innerHTML = '';
+        state.pnDraftModels.forEach((m, idx) => {
+          const pill = document.createElement('span');
+          pill.className = 'tag-pill';
+          pill.innerHTML = `<span>${escapeHtml(m)}</span><button type="button" class="remove-chip-btn" aria-label="Remove">&times;</button>`;
+          pill.querySelector('.remove-chip-btn').addEventListener('click', () => {
+            state.pnDraftModels.splice(idx, 1);
+            renderPnDraftModels();
+            renderPnModelSuggestions();
+          });
+          wrap.appendChild(pill);
+        });
+      }
+
+      function addPnDraftCrossRef() {
+        const code = normalizeCode($('pnCrossCodeInput').value);
+        if (!code) { showToast('Enter an alternative / cross-reference code.'); return; }
+        const brandRaw = $('pnCrossBrandInput').value.trim();
+        const company = brandRaw ? resolveCanonicalTag(brandRaw).label : '';
+        const status = $('pnCrossStatusSelect').value;
+        const note = $('pnCrossNoteInput').value.trim();
+
+        const idx = state.pnDraftCrossRefs.findIndex(c => c.code === code && normalizeTagKey(c.company) === normalizeTagKey(company));
+        const item = { code, company, status: VALID_STATUSES.includes(status) ? status : 'Unverified', note };
+        if (idx >= 0) state.pnDraftCrossRefs[idx] = item;
+        else state.pnDraftCrossRefs.push(item);
+
+        $('pnCrossCodeInput').value = ''; $('pnCrossBrandInput').value = ''; $('pnCrossNoteInput').value = '';
+        $('pnCrossStatusSelect').value = 'Unverified';
+        renderPnDraftCrossRefs();
+      }
+
+      function renderPnDraftCrossRefs() {
+        const wrap = $('pnCrossList');
+        wrap.innerHTML = '';
+        state.pnDraftCrossRefs.forEach((c, idx) => {
+          const row = document.createElement('div');
+          row.className = 'compat-item';
+          row.innerHTML = `
+            <div class="compat-item-main">
+              <span class="product-part-no">${escapeHtml(c.code)}</span>
+              ${c.company ? `<span class="compat-item-sub">${escapeHtml(c.company)}</span>` : ''}
+              <span class="fit-badge ${statusClass(c.status)}">${statusIcon(c.status)} ${escapeHtml(c.status)}</span>
+              ${c.note ? `<span class="compat-item-note">${escapeHtml(c.note)}</span>` : ''}
+            </div>
+            <button type="button" class="remove-chip-btn" aria-label="Remove">&times;</button>
+          `;
+          row.querySelector('.remove-chip-btn').addEventListener('click', () => {
+            state.pnDraftCrossRefs.splice(idx, 1);
+            renderPnDraftCrossRefs();
+          });
+          wrap.appendChild(row);
         });
       }
 
       function openPnForm(show = true) {
         $('pnForm').style.display = show ? 'block' : 'none';
         $('togglePnFormBtn').textContent = show ? 'Hide Form' : '+ Add Part #';
+        if (show) populateLinkedProductDropdown($('pnLinkedProductSelect').value);
       }
 
       function resetPnForm() {
         $('pnForm').reset();
         $('pnEditingId').value = '';
+        state.pnDraftModels = [];
+        state.pnDraftCrossRefs = [];
         $('pnFormTitle').textContent = 'Add Part Number';
         $('pnSaveBtn').textContent = 'Save Part Number';
         $('pnCancelEditBtn').style.display = 'none';
+        $('pnCrossStatusSelect').value = 'Unverified';
+        renderPnDraftModels();
+        renderPnDraftCrossRefs();
+        renderPnModelSuggestions();
+        populateLinkedProductDropdown('');
       }
 
       function startEditPartNumber(id) {
@@ -2128,13 +2624,18 @@
         openPnForm(true);
         $('pnEditingId').value = entry.id;
         $('pnCompany').value = entry.company || '';
-        $('pnModel').value = entry.model || '';
         $('pnPartName').value = entry.partName || '';
         $('pnCode').value = entry.partNumber || '';
         $('pnNote').value = entry.note || '';
+        state.pnDraftModels = [...(entry.motorcycles || [])];
+        state.pnDraftCrossRefs = (entry.crossRefs || []).map(c => ({ ...c }));
         $('pnFormTitle').textContent = `Edit Part # (${entry.partNumber})`;
         $('pnSaveBtn').textContent = 'Update Part Number';
         $('pnCancelEditBtn').style.display = 'inline-flex';
+        renderPnDraftModels();
+        renderPnDraftCrossRefs();
+        renderPnModelSuggestions();
+        populateLinkedProductDropdown(entry.linkedProductId || '');
         window.scrollTo({ top: 180, behavior: 'smooth' });
       }
 
@@ -2143,50 +2644,57 @@
         switchAddMode('manual');
         resetPartForm();
         $('partName').value = entry.partName || '';
+        $('partManufacturer').value = entry.company || '';
         $('partNumber').value = entry.partNumber || '';
         $('partDescription').value = entry.note || '';
-        if (entry.model) {
-          state.draftCompatibilities = [{
-            tag: resolveCanonicalTag(entry.model).label,
-            status: state.prefs.defaultFitStatus || 'Unverified',
-            note: entry.note || ''
-          }];
-        }
-        if (entry.company) {
-          state.draftGeneralTags = [resolveCanonicalTag(entry.company).label];
-        }
-        renderDraftCompatibilities();
+        state.draftAltCodes = (entry.crossRefs || []).map(c => ({
+          code: c.code, brand: c.company || '', status: c.status || 'Unverified', note: c.note || ''
+        }));
+        state.draftFitments = (entry.motorcycles || []).map(m => ({
+          id: generateId(),
+          manufacturer: entry.company || inferManufacturerForModel(m),
+          model: resolveCanonicalTag(m).label,
+          variant: '',
+          yearRange: '',
+          status: state.prefs.defaultFitStatus || 'Unverified',
+          notes: entry.note || ''
+        }));
+        if (entry.company) state.draftGeneralTags = [resolveCanonicalTag(entry.company).label];
+        renderDraftAltCodes();
+        renderDraftFitments();
         renderDraftGeneralTags();
-        renderCompatSuggestions();
+        renderFitSuggestions();
         renderGeneralTagSuggestions();
-        showToast('Pre-filled from Part # directory. Add photo & save!');
+        showToast('Pre-filled from Part # directory. Add photos & save!');
       }
 
       async function handleSavePartNumber(e) {
         e.preventDefault();
         const rawCompany = $('pnCompany').value.trim();
-        const rawModel = $('pnModel').value.trim();
         const partName = $('pnPartName').value.trim();
-        const partNumber = $('pnCode').value.trim().toUpperCase();
+        const partNumber = normalizeCode($('pnCode').value);
         const note = $('pnNote').value.trim();
+        const linkedProductId = $('pnLinkedProductSelect').value || null;
 
-        if (!rawCompany || !rawModel || !partName || !partNumber) {
-          showToast('Fill in Company, Model, Part Name, and Part Number.');
+        // If user typed a motorcycle in input without clicking + Add Bike, capture it cleanly
+        if ($('pnModelInput').value.trim()) addPnDraftModel();
+
+        if (!rawCompany || !partName || !partNumber || !state.pnDraftModels.length) {
+          showToast('Fill Company, Part Name, Part Number, and at least one Motorcycle.');
           return;
         }
 
         const company = resolveCanonicalTag(rawCompany).label;
-        const model = resolveCanonicalTag(rawModel).label;
         const editingId = $('pnEditingId').value;
 
         if (!editingId) {
           const dup = state.partNumbers.find(x =>
-            x.partNumber.trim().toLowerCase() === partNumber.toLowerCase() &&
-            normalizeTagKey(x.company) === normalizeTagKey(company) &&
-            normalizeTagKey(x.model) === normalizeTagKey(model)
+            normalizeCode(x.partNumber) === partNumber &&
+            normalizeTagKey(x.company) === normalizeTagKey(company)
           );
           if (dup) {
-            showToast(`"${partNumber}" for ${company} ${model} already exists.`);
+            showToast(`"${partNumber}" for ${company} already exists. Opening for edit.`);
+            startEditPartNumber(dup.id);
             return;
           }
         }
@@ -2195,26 +2703,32 @@
         const record = {
           id: editingId || generateId(),
           company,
-          model,
           partName: titleCaseTag(partName),
           partNumber,
+          motorcycles: [...state.pnDraftModels],
+          crossRefs: state.pnDraftCrossRefs.map(c => ({ ...c })),
+          linkedProductId,
           note,
           createdAt: existing ? existing.createdAt : Date.now(),
-          updatedAt: Date.now()
+          updatedAt: Date.now(),
+          schemaVersion: 3
         };
 
-        await dbPut('partNumbers', record);
-        await reloadCatalogue();
-        resetPnForm();
-        openPnForm(false);
-        showToast(editingId ? 'Part number updated.' : 'Part number saved.');
+        try {
+          await dbPut('partNumbers', record);
+          await reloadCatalogue();
+          resetPnForm();
+          openPnForm(false);
+          showToast(editingId ? 'Part number updated.' : 'Part number saved.');
+        } catch (err) {
+          showToast('Error saving part number: ' + (err.message || 'Storage error'));
+        }
       }
 
       function renderPartNumbersTab() {
         const unified = getUnifiedPartNumbers();
         $('pnSearchClear').classList.toggle('visible', state.pnSearchQuery.length > 0);
 
-        // Company Filter Chips (canonical + any custom saved companies)
         const companySet = new Map();
         companySet.set('All', 'All Companies');
         CANONICAL_COMPANIES.forEach(c => companySet.set(normalizeTagKey(c), c));
@@ -2243,7 +2757,8 @@
           return (item.partNumber || '').toLowerCase().includes(q) ||
             (item.partName || '').toLowerCase().includes(q) ||
             (item.company || '').toLowerCase().includes(q) ||
-            (item.model || '').toLowerCase().includes(q) ||
+            (item.motorcycles || []).some(m => m.toLowerCase().includes(q)) ||
+            (item.crossRefs || []).some(c => c.code.toLowerCase().includes(q) || (c.company || '').toLowerCase().includes(q)) ||
             (item.note || '').toLowerCase().includes(q);
         });
 
@@ -2251,16 +2766,15 @@
         const listEl = $('pnListContainer');
         listEl.innerHTML = '';
 
-        if (filtered.length === 0) {
-          $('pnEmptyState').style.display = 'flex';
-        } else {
+        if (filtered.length === 0) $('pnEmptyState').style.display = 'flex';
+        else {
           $('pnEmptyState').style.display = 'none';
           filtered.forEach(entry => listEl.appendChild(buildPartNumberCard(entry)));
         }
       }
 
       /* =========================================================
-         11. ADD / EDIT SPARE PART FORM
+         11. ADD / EDIT SPARE PART FORM (MULTI-IMAGE, ALT #, FITMENTS)
          ========================================================= */
       function renderCategoryChips() {
         const wrap = $('categoryQuickChips');
@@ -2272,6 +2786,72 @@
           chip.textContent = cat;
           chip.addEventListener('click', () => { $('partCategory').value = cat; });
           wrap.appendChild(chip);
+        });
+      }
+
+      function renderDraftImages() {
+        const wrap = $('imageGalleryPreview');
+        wrap.innerHTML = '';
+        state.draftImages.forEach((src, idx) => {
+          const card = document.createElement('div');
+          card.className = 'gallery-thumb-card';
+          card.innerHTML = `
+            <img src="${src}" alt="Product photo ${idx + 1}" draggable="false" />
+            <button type="button" class="gallery-thumb-del" aria-label="Remove photo">&times;</button>
+            <button type="button" class="gallery-thumb-cover">${idx === 0 ? 'Cover' : 'Set Cover'}</button>
+          `;
+          card.querySelector('.gallery-thumb-del').addEventListener('click', () => {
+            state.draftImages.splice(idx, 1);
+            renderDraftImages();
+          });
+          card.querySelector('.gallery-thumb-cover').addEventListener('click', () => {
+            if (idx === 0) return;
+            const [picked] = state.draftImages.splice(idx, 1);
+            state.draftImages.unshift(picked);
+            renderDraftImages();
+          });
+          wrap.appendChild(card);
+        });
+      }
+
+      function addDraftAltCode() {
+        const code = normalizeCode($('altCodeInput').value);
+        if (!code) { showToast('Enter an alternative part number first.'); return; }
+        const brandRaw = $('altBrandInput').value.trim();
+        const brand = brandRaw ? resolveCanonicalTag(brandRaw).label : '';
+        const status = $('altStatusSelect').value;
+        const note = $('altNoteInput').value.trim();
+
+        const idx = state.draftAltCodes.findIndex(a => a.code === code && normalizeTagKey(a.brand) === normalizeTagKey(brand));
+        const item = { code, brand, status: VALID_STATUSES.includes(status) ? status : 'Unverified', note };
+        if (idx >= 0) state.draftAltCodes[idx] = item;
+        else state.draftAltCodes.push(item);
+
+        $('altCodeInput').value = ''; $('altBrandInput').value = ''; $('altNoteInput').value = '';
+        $('altStatusSelect').value = 'Unverified';
+        renderDraftAltCodes();
+      }
+
+      function renderDraftAltCodes() {
+        const wrap = $('altCodeList');
+        wrap.innerHTML = '';
+        state.draftAltCodes.forEach((a, idx) => {
+          const row = document.createElement('div');
+          row.className = 'compat-item';
+          row.innerHTML = `
+            <div class="compat-item-main">
+              <span class="product-part-no">${escapeHtml(a.code)}</span>
+              ${a.brand ? `<span class="compat-item-sub">${escapeHtml(a.brand)}</span>` : ''}
+              <span class="fit-badge ${statusClass(a.status)}">${statusIcon(a.status)} ${escapeHtml(a.status)}</span>
+              ${a.note ? `<span class="compat-item-note">${escapeHtml(a.note)}</span>` : ''}
+            </div>
+            <button type="button" class="remove-chip-btn" aria-label="Remove alt code">&times;</button>
+          `;
+          row.querySelector('.remove-chip-btn').addEventListener('click', () => {
+            state.draftAltCodes.splice(idx, 1);
+            renderDraftAltCodes();
+          });
+          wrap.appendChild(row);
         });
       }
 
@@ -2291,19 +2871,112 @@
         return results.slice(0, 8);
       }
 
-      function renderCompatSuggestions() {
-        const input = $('compatTagInput').value;
-        const existing = new Set(state.draftCompatibilities.map(c => normalizeTagKey(c.tag)));
-        const list = getTagSuggestions(input, existing);
-        const wrap = $('compatSuggestions');
+      function renderFitSuggestions() {
+        const input = $('fitModelInput').value;
+        const exclude = new Set(CANONICAL_COMPANIES.map(normalizeTagKey));
+        const list = getTagSuggestions(input, exclude).filter(item =>
+          CANONICAL_MODELS.some(m => normalizeTagKey(m) === item.key) || !input.trim()
+        );
+        const wrap = $('fitSuggestions');
         wrap.innerHTML = '';
-        list.forEach(item => {
+        list.slice(0, 6).forEach(item => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'suggestion-chip';
-          btn.textContent = `+ ${item.label}`;
-          btn.addEventListener('click', () => { $('compatTagInput').value = item.label; addDraftCompatibility(); });
+          const inferredMfg = inferManufacturerForModel(item.label);
+          btn.textContent = inferredMfg ? `+ ${inferredMfg} ${item.label}` : `+ ${item.label}`;
+          btn.addEventListener('click', () => {
+            $('fitModelInput').value = item.label;
+            if (inferredMfg && !$('fitMfgInput').value.trim()) $('fitMfgInput').value = inferredMfg;
+          });
           wrap.appendChild(btn);
+        });
+      }
+
+      function clearFitmentBuilder() {
+        $('fitEditingIdx').value = '-1';
+        $('fitMfgInput').value = '';
+        $('fitModelInput').value = '';
+        $('fitVariantInput').value = '';
+        $('fitYearInput').value = '';
+        $('fitNoteInput').value = '';
+        $('fitStatusSelect').value = VALID_STATUSES.includes(state.prefs.defaultFitStatus) ? state.prefs.defaultFitStatus : 'Unverified';
+        $('addFitmentBtn').textContent = '+ Add Fitment';
+        $('cancelFitEditBtn').style.display = 'none';
+      }
+
+      function addOrUpdateDraftFitment() {
+        const rawMfg = $('fitMfgInput').value.trim();
+        const rawModel = $('fitModelInput').value.trim();
+        if (!rawModel && !rawMfg) { showToast('Enter a motorcycle model first.'); return; }
+
+        const model = rawModel ? resolveCanonicalTag(rawModel).label : '';
+        let manufacturer = rawMfg ? resolveCanonicalTag(rawMfg).label : '';
+        if (!manufacturer && model) manufacturer = inferManufacturerForModel(model);
+
+        const variant = $('fitVariantInput').value.trim();
+        const yearRange = $('fitYearInput').value.trim();
+        const status = VALID_STATUSES.includes($('fitStatusSelect').value) ? $('fitStatusSelect').value : 'Unverified';
+        const notes = $('fitNoteInput').value.trim();
+
+        const editIdx = parseInt($('fitEditingIdx').value, 10);
+        const entry = {
+          id: editIdx >= 0 && state.draftFitments[editIdx] ? state.draftFitments[editIdx].id : generateId(),
+          manufacturer, model, variant, yearRange, status, notes
+        };
+
+        const compKey = fitmentCompositeKey(entry);
+        const dupIdx = state.draftFitments.findIndex((f, i) => i !== editIdx && fitmentCompositeKey(f) === compKey);
+        if (dupIdx >= 0) {
+          state.draftFitments[dupIdx] = { ...entry, id: state.draftFitments[dupIdx].id };
+          showToast(`Updated existing fitment for "${formatFitmentLabel(entry)}".`);
+        } else if (editIdx >= 0) {
+          state.draftFitments[editIdx] = entry;
+          showToast('Fitment updated.');
+        } else {
+          state.draftFitments.push(entry);
+        }
+
+        clearFitmentBuilder();
+        renderDraftFitments();
+      }
+
+      function renderDraftFitments() {
+        const wrap = $('fitmentsList');
+        wrap.innerHTML = '';
+        state.draftFitments.forEach((f, idx) => {
+          const row = document.createElement('div');
+          row.className = 'compat-item';
+          row.innerHTML = `
+            <div class="compat-item-main">
+              <span class="compat-item-name">${escapeHtml([f.manufacturer, f.model].filter(Boolean).join(' '))}</span>
+              ${f.variant ? `<span class="compat-item-sub">${escapeHtml(f.variant)}</span>` : ''}
+              ${f.yearRange ? `<span class="compat-item-sub">${escapeHtml(f.yearRange)}</span>` : ''}
+              <span class="fit-badge ${statusClass(f.status)}">${statusIcon(f.status)} ${escapeHtml(f.status)}</span>
+              ${f.notes ? `<span class="compat-item-note">${escapeHtml(f.notes)}</span>` : ''}
+            </div>
+            <div class="compat-item-actions">
+              <button type="button" class="btn btn-secondary btn-xs fit-edit-row-btn">Edit</button>
+              <button type="button" class="remove-chip-btn" aria-label="Remove fitment">&times;</button>
+            </div>
+          `;
+          row.querySelector('.fit-edit-row-btn').addEventListener('click', () => {
+            $('fitEditingIdx').value = String(idx);
+            $('fitMfgInput').value = f.manufacturer || '';
+            $('fitModelInput').value = f.model || '';
+            $('fitVariantInput').value = f.variant || '';
+            $('fitYearInput').value = f.yearRange || '';
+            $('fitStatusSelect').value = f.status || 'Unverified';
+            $('fitNoteInput').value = f.notes || '';
+            $('addFitmentBtn').textContent = 'Update Fitment';
+            $('cancelFitEditBtn').style.display = 'inline-flex';
+          });
+          row.querySelector('.remove-chip-btn').addEventListener('click', () => {
+            state.draftFitments.splice(idx, 1);
+            if (parseInt($('fitEditingIdx').value, 10) === idx) clearFitmentBuilder();
+            renderDraftFitments();
+          });
+          wrap.appendChild(row);
         });
       }
 
@@ -2323,49 +2996,8 @@
         });
       }
 
-      function addDraftCompatibility() {
-        const raw = $('compatTagInput').value;
-        const resolved = resolveCanonicalTag(raw);
-        if (!resolved) { showToast('Enter a motorcycle or fitment tag first.'); return; }
-        const status = $('compatStatusSelect').value;
-        const note = $('compatNoteInput').value.trim();
-
-        const idx = state.draftCompatibilities.findIndex(c => normalizeTagKey(c.tag) === resolved.key);
-        if (idx >= 0) { state.draftCompatibilities[idx] = { tag: resolved.label, status, note }; showToast(`Updated "${resolved.label}" (${status})`); }
-        else state.draftCompatibilities.push({ tag: resolved.label, status, note });
-
-        $('compatTagInput').value = '';
-        $('compatNoteInput').value = '';
-        renderDraftCompatibilities();
-        renderCompatSuggestions();
-      }
-
-      function renderDraftCompatibilities() {
-        const wrap = $('compatList');
-        wrap.innerHTML = '';
-        state.draftCompatibilities.forEach((item, index) => {
-          const row = document.createElement('div');
-          row.className = 'compat-item';
-          row.innerHTML = `
-            <div class="compat-item-main">
-              <span class="compat-item-name">${escapeHtml(item.tag)}</span>
-              <span class="fit-badge ${statusClass(item.status)}">${statusIcon(item.status)} ${escapeHtml(item.status)}</span>
-              ${item.note ? `<span class="compat-item-note">· ${escapeHtml(item.note)}</span>` : ''}
-            </div>
-            <button type="button" class="remove-chip-btn" aria-label="Remove ${escapeHtml(item.tag)}">&times;</button>
-          `;
-          row.querySelector('.remove-chip-btn').addEventListener('click', () => {
-            state.draftCompatibilities.splice(index, 1);
-            renderDraftCompatibilities();
-            renderCompatSuggestions();
-          });
-          wrap.appendChild(row);
-        });
-      }
-
       function addDraftGeneralTag() {
-        const raw = $('generalTagInput').value;
-        const resolved = resolveCanonicalTag(raw);
+        const resolved = resolveCanonicalTag($('generalTagInput').value);
         if (!resolved) return;
         if (!state.draftGeneralTags.some(t => normalizeTagKey(t) === resolved.key)) state.draftGeneralTags.push(resolved.label);
         $('generalTagInput').value = '';
@@ -2392,54 +3024,49 @@
       function resetPartForm() {
         $('partForm').reset();
         $('editingId').value = '';
-        state.draftImageData = '';
-        state.draftCompatibilities = [];
+        state.draftImages = [];
+        state.draftAltCodes = [];
+        state.draftFitments = [];
         state.draftGeneralTags = [];
         $('formModeHeading').textContent = 'Add Spare Part';
         $('savePartBtn').textContent = 'Save Part';
         $('cancelEditBtn').style.display = 'none';
-        $('compatStatusSelect').value = VALID_STATUSES.includes(state.prefs.defaultFitStatus) ? state.prefs.defaultFitStatus : 'Unverified';
-        updateImagePreview('');
-        renderDraftCompatibilities();
+        clearFitmentBuilder();
+        renderDraftImages();
+        renderDraftAltCodes();
+        renderDraftFitments();
         renderDraftGeneralTags();
-        renderCompatSuggestions();
+        renderFitSuggestions();
         renderGeneralTagSuggestions();
       }
 
-      function updateImagePreview(dataUrl) {
-        const box = $('imagePreviewBox');
-        if (dataUrl) {
-          box.innerHTML = `<img src="${dataUrl}" alt="Selected part preview" draggable="false" />`;
-          $('removeImageBtn').style.display = 'inline-flex';
-        } else {
-          box.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
-          $('removeImageBtn').style.display = 'none';
-        }
-      }
-
-      function startEditProduct(productId) {
+      function startEditProduct(productId, asDuplicate = false) {
         const product = state.products.find(p => p.id === productId);
         if (!product) return;
         closeDetailModal();
         switchTab('add', 'auto');
         switchAddMode('manual');
 
-        $('editingId').value = product.id;
-        $('partName').value = product.name || '';
-        $('partNumber').value = product.partNumber || '';
+        $('editingId').value = asDuplicate ? '' : product.id;
+        $('partName').value = asDuplicate ? `${product.name} (Copy)` : (product.name || '');
+        $('partManufacturer').value = product.manufacturer || '';
+        $('partNumber').value = asDuplicate ? '' : (product.partNumber || '');
         $('partCategory').value = product.category || '';
         $('partDescription').value = product.description || '';
-        state.draftImageData = product.imageData || '';
-        state.draftCompatibilities = (product.compatibilities || []).map(c => ({ ...c }));
+        state.draftImages = [...(product.images || [])];
+        state.draftAltCodes = (product.altPartNumbers || []).map(a => ({ ...a }));
+        state.draftFitments = (product.fitments || []).map(f => ({ ...f, id: asDuplicate ? generateId() : f.id }));
         state.draftGeneralTags = [...(product.tags || [])];
 
-        $('formModeHeading').textContent = `Edit: ${product.name}`;
-        $('savePartBtn').textContent = 'Update Part';
+        $('formModeHeading').textContent = asDuplicate ? `Duplicate: ${product.name}` : `Edit: ${product.name}`;
+        $('savePartBtn').textContent = asDuplicate ? 'Save Duplicate' : 'Update Part';
         $('cancelEditBtn').style.display = 'inline-flex';
-        updateImagePreview(state.draftImageData);
-        renderDraftCompatibilities();
+        clearFitmentBuilder();
+        renderDraftImages();
+        renderDraftAltCodes();
+        renderDraftFitments();
         renderDraftGeneralTags();
-        renderCompatSuggestions();
+        renderFitSuggestions();
         renderGeneralTagSuggestions();
       }
 
@@ -2448,17 +3075,21 @@
         const name = $('partName').value.trim();
         if (!name) { showToast('Please enter a product name.'); $('partName').focus(); return; }
 
+        // Capture pending typed-but-unadded model or alt code safely? Keep explicit, except validate fitEditing
         const editingId = $('editingId').value;
-        const partNumber = $('partNumber').value.trim().toUpperCase();
+        const partNumber = normalizeCode($('partNumber').value);
+        const rawMfg = $('partManufacturer').value.trim();
+        const manufacturer = rawMfg ? resolveCanonicalTag(rawMfg).label : '';
         const rawCategory = $('partCategory').value.trim();
         const categoryResolved = rawCategory ? resolveCanonicalTag(rawCategory).label : '';
         const description = $('partDescription').value.trim();
 
         if (!editingId) {
-          const normPartNo = partNumber.toLowerCase().replace(/\s+/g, '');
           const duplicate = state.products.find(p => {
-            if (normPartNo && p.partNumber && p.partNumber.toLowerCase().replace(/\s+/g, '') === normPartNo) return true;
-            return p.name.toLowerCase() === name.toLowerCase() && (p.category || '').toLowerCase() === categoryResolved.toLowerCase();
+            if (partNumber && p.partNumber && normalizeCode(p.partNumber) === partNumber) return true;
+            return p.name.toLowerCase() === name.toLowerCase() &&
+              (p.category || '').toLowerCase() === categoryResolved.toLowerCase() &&
+              (p.manufacturer || '').toLowerCase() === manufacturer.toLowerCase();
           });
           if (duplicate) {
             showToast(`"${duplicate.name}" already exists. Opening record.`);
@@ -2472,30 +3103,33 @@
         const record = {
           id: editingId || generateId(),
           name,
+          manufacturer,
           partNumber,
+          altPartNumbers: state.draftAltCodes.map(a => ({ ...a })),
           category: categoryResolved,
           description,
-          imageData: state.draftImageData,
-          compatibilities: state.draftCompatibilities.map(c => ({
-            tag: resolveCanonicalTag(c.tag).label,
-            status: VALID_STATUSES.includes(c.status) ? c.status : 'Unverified',
-            note: (c.note || '').trim()
-          })),
+          images: [...state.draftImages],
+          fitments: state.draftFitments.map(f => ({ ...f })),
           tags: state.draftGeneralTags.map(t => resolveCanonicalTag(t).label),
           createdAt: existing ? existing.createdAt : now,
           updatedAt: now,
-          lastViewedAt: existing ? existing.lastViewedAt : null
+          lastViewedAt: existing ? existing.lastViewedAt : null,
+          schemaVersion: 3
         };
 
-        await dbPut('products', record);
-        await reloadCatalogue();
-        resetPartForm();
-        showToast(editingId ? 'Spare part updated.' : 'Spare part saved.');
-        switchTab('home', 'right');
+        try {
+          await dbPut('products', record);
+          await reloadCatalogue();
+          resetPartForm();
+          showToast(editingId ? 'Spare part updated.' : 'Spare part saved.');
+          switchTab('home', 'right');
+        } catch (err) {
+          showToast('Could not save product: ' + (err.message || 'Storage quota exceeded'));
+        }
       }
 
       /* =========================================================
-         12. SEARCH TAB FILTERING
+         12. SEARCH TAB (PRE-INDEXED + MATCH EXPLANATION)
          ========================================================= */
       function renderStatusFilterChips() {
         const wrap = $('statusFilters');
@@ -2519,48 +3153,84 @@
 
         const scored = [];
         for (const p of state.products) {
-          const allTags = getAllProductTags(p);
-          const allTagKeys = new Set(allTags.map(t => t.key));
+          const idx = state.searchIndex.get(p.id);
+          if (!idx) continue;
 
           let hasAllTags = true;
-          for (const reqKey of activeTagKeys) if (!allTagKeys.has(reqKey)) { hasAllTags = false; break; }
+          for (const reqKey of activeTagKeys) {
+            if (!idx.tagKeys.has(reqKey)) { hasAllTags = false; break; }
+          }
           if (!hasAllTags) continue;
 
-          if (statusFilter !== 'All' && !(p.compatibilities || []).some(c => c.status === statusFilter)) continue;
+          const reasons = [];
+          if (statusFilter !== 'All') {
+            const matchingFits = (p.fitments || []).filter(f => f.status === statusFilter);
+            if (!matchingFits.length) continue;
+            reasons.push(`${matchingFits.length} ${statusFilter}`);
+          }
+
+          if (activeTagKeys.size > 0) {
+            for (const k of activeTagKeys) {
+              const label = (state.savedTags.get(k) && state.savedTags.get(k).label) || titleCaseTag(k);
+              reasons.push(`Tag: ${label}`);
+            }
+          }
 
           if (q) {
             let score = 0;
-            const nameL = (p.name || '').toLowerCase();
-            const pnL = (p.partNumber || '').toLowerCase();
-            const catL = (p.category || '').toLowerCase();
-            const descL = (p.description || '').toLowerCase();
+            if (idx.pnL && idx.pnL === q) { score += 110; reasons.push(`Part # ${p.partNumber}`); }
+            else if (idx.pnL && idx.pnL.includes(q)) { score += 75; reasons.push(`Part # ${p.partNumber}`); }
 
-            if (pnL && pnL === q) score += 100;
-            else if (pnL && pnL.includes(q)) score += 70;
-            if (nameL.startsWith(q)) score += 60;
-            else if (nameL.includes(q)) score += 40;
-            if (catL.includes(q)) score += 25;
-            if (descL.includes(q)) score += 15;
-
-            for (const t of allTags) {
-              if (t.key === qNorm) score += 55;
-              else if (t.key.includes(qNorm) && qNorm) score += 30;
+            for (const alt of idx.altCodes) {
+              if (alt.codeL === q || alt.codeL.includes(q)) {
+                score += alt.codeL === q ? 95 : 65;
+                reasons.push(`Alt # ${alt.code} (${alt.status})`);
+                break;
+              }
             }
-            for (const c of (p.compatibilities || [])) if ((c.note || '').toLowerCase().includes(q)) score += 12;
+
+            if (idx.nameL.startsWith(q)) { score += 65; reasons.push('Product Name'); }
+            else if (idx.nameL.includes(q)) { score += 45; reasons.push('Product Name'); }
+
+            if (idx.mfgL.includes(q)) { score += 35; reasons.push(`Maker: ${p.manufacturer}`); }
+            if (idx.catL.includes(q)) { score += 28; reasons.push(`Category: ${p.category}`); }
+
+            let fitMatched = false;
+            for (const f of (p.fitments || [])) {
+              const fitStr = `${f.manufacturer} ${f.model} ${f.variant} ${f.yearRange} ${f.notes}`.toLowerCase();
+              if (fitStr.includes(q)) {
+                score += 48;
+                if (!fitMatched) {
+                  reasons.push(`${[f.manufacturer, f.model].filter(Boolean).join(' ')} (${f.status})`);
+                  fitMatched = true;
+                }
+              }
+            }
+
+            for (const t of idx.tagList) {
+              if (t.key === qNorm || (qNorm && t.key.includes(qNorm))) {
+                score += t.key === qNorm ? 50 : 28;
+                if (!fitMatched) reasons.push(`Tag: ${t.label}`);
+                break;
+              }
+            }
+
+            if (idx.descL.includes(q)) { score += 14; if (!reasons.length) reasons.push('Description'); }
+
             if (score === 0) continue;
-            scored.push({ product: p, score });
+            scored.push({ product: p, score, reasons: Array.from(new Set(reasons)) });
           } else {
-            scored.push({ product: p, score: p.createdAt || 0 });
+            scored.push({ product: p, score: p.createdAt || 0, reasons: Array.from(new Set(reasons)) });
           }
         }
 
         scored.sort((a, b) => b.score - a.score);
-        return scored.map(s => s.product);
+        return scored;
       }
 
       function renderSearch() {
         renderStatusFilterChips();
-        const matches = computeSearchResults();
+        const results = computeSearchResults();
         $('clearSearchBtn').classList.toggle('visible', state.searchQuery.length > 0);
 
         const activeBlock = $('activeFiltersBlock');
@@ -2583,9 +3253,11 @@
 
         const qNorm = normalizeTagKey(state.searchQuery);
         const tagFreq = new Map();
-        const sourceProducts = matches.length ? matches : state.products;
+        const sourceProducts = results.length ? results.map(r => r.product) : state.products;
         for (const p of sourceProducts) {
-          for (const t of getAllProductTags(p)) {
+          const idx = state.searchIndex.get(p.id);
+          if (!idx) continue;
+          for (const t of idx.tagList) {
             if (state.activeTagFilters.has(t.key)) continue;
             const prev = tagFreq.get(t.key);
             const boost = (qNorm && t.key.includes(qNorm)) ? 50 : 0;
@@ -2621,17 +3293,17 @@
 
         const grid = $('searchResultsGrid');
         grid.innerHTML = '';
-        $('searchResultsMeta').textContent = `${matches.length} ${matches.length === 1 ? 'part' : 'parts'} found`;
+        $('searchResultsMeta').textContent = `${results.length} ${results.length === 1 ? 'part' : 'parts'} found`;
 
-        if (matches.length === 0) $('searchEmptyState').style.display = 'flex';
+        if (results.length === 0) $('searchEmptyState').style.display = 'flex';
         else {
           $('searchEmptyState').style.display = 'none';
-          matches.forEach(p => grid.appendChild(buildProductCard(p)));
+          results.forEach(r => grid.appendChild(buildProductCard(r.product, r.reasons)));
         }
       }
 
       /* =========================================================
-         13. DETAIL MODAL, CONFIRMATION, EXPORT & IMPORT
+         13. DETAIL MODAL & QUICK INDIVIDUAL FITMENT EDITOR
          ========================================================= */
       async function openProductDetail(productId) {
         const product = state.products.find(p => p.id === productId);
@@ -2642,49 +3314,87 @@
 
         $('detailCategoryBadge').textContent = product.category || 'Spare Part';
         $('detailTitle').textContent = product.name;
+        $('detailMfgSub').textContent = product.manufacturer ? `Manufacturer: ${product.manufacturer}` : '';
 
-        const compatOrder = { 'Direct Fit': 1, 'Modified Fit': 2, 'Unverified': 3, 'Incompatible': 4 };
-        const sortedCompat = [...(product.compatibilities || [])].sort(
-          (a, b) => (compatOrder[a.status] || 9) - (compatOrder[b.status] || 9)
+        const fitOrder = { 'Direct Fit': 1, 'Modified Fit': 2, 'Unverified': 3, 'Incompatible': 4 };
+        const sortedFits = [...(product.fitments || [])].sort(
+          (a, b) => (fitOrder[a.status] || 9) - (fitOrder[b.status] || 9)
         );
-        const hasUnverified = sortedCompat.some(c => c.status === 'Unverified');
+        const hasUnverified = sortedFits.some(f => f.status === 'Unverified');
 
-        const compatHtml = sortedCompat.length
-          ? sortedCompat.map(c => `
+        const imgs = product.images || [];
+        const galleryHtml = imgs.length
+          ? `<img class="detail-hero-img" id="detailHeroImg" src="${imgs[0]}" alt="${escapeHtml(product.name)}" draggable="false" />
+             ${imgs.length > 1 ? `
+               <div class="detail-thumb-row">
+                 ${imgs.map((src, i) => `
+                   <button type="button" class="detail-thumb-btn ${i === 0 ? 'active' : ''}" data-img-idx="${i}">
+                     <img src="${src}" alt="Thumb ${i + 1}" draggable="false" />
+                   </button>
+                 `).join('')}
+               </div>` : ''}`
+          : `<div class="detail-placeholder">
+               <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+             </div>`;
+
+        const altCodesHtml = (product.altPartNumbers || []).length
+          ? `<div style="margin-bottom:16px;">
+               <span class="filter-label">Alternative / Cross-Reference Part Numbers</span>
+               <div class="compat-list">
+                 ${product.altPartNumbers.map(a => `
+                   <div class="compat-item">
+                     <div class="compat-item-main">
+                       <span class="product-part-no">${escapeHtml(a.code)}</span>
+                       ${a.brand ? `<span class="compat-item-sub">${escapeHtml(a.brand)}</span>` : ''}
+                       <span class="fit-badge ${statusClass(a.status)}">${statusIcon(a.status)} ${escapeHtml(a.status)}</span>
+                       ${a.note ? `<span class="compat-item-note">${escapeHtml(a.note)}</span>` : ''}
+                     </div>
+                     <button type="button" class="btn btn-secondary btn-xs copy-alt-btn" data-code="${escapeHtml(a.code)}">Copy</button>
+                   </div>
+                 `).join('')}
+               </div>
+             </div>`
+          : '';
+
+        const fitHtml = sortedFits.length
+          ? sortedFits.map(f => `
               <div class="compat-item">
                 <div class="compat-item-main">
-                  <span class="compat-item-name">${escapeHtml(c.tag)}</span>
-                  <span class="fit-badge ${statusClass(c.status)}">${statusIcon(c.status)} ${escapeHtml(c.status)}</span>
-                  ${c.note ? `<span class="compat-item-note">· ${escapeHtml(c.note)}</span>` : ''}
+                  <span class="compat-item-name">${escapeHtml([f.manufacturer, f.model].filter(Boolean).join(' '))}</span>
+                  ${f.variant ? `<span class="compat-item-sub">${escapeHtml(f.variant)}</span>` : ''}
+                  ${f.yearRange ? `<span class="compat-item-sub">${escapeHtml(f.yearRange)}</span>` : ''}
+                  <span class="fit-badge ${statusClass(f.status)}">${statusIcon(f.status)} ${escapeHtml(f.status)}</span>
+                  ${f.notes ? `<span class="compat-item-note">${escapeHtml(f.notes)}</span>` : ''}
                 </div>
+                <button type="button" class="btn btn-secondary btn-xs detail-edit-fit-btn" data-fit-id="${escapeHtml(f.id)}">Edit Fit</button>
               </div>
             `).join('')
-          : `<p style="color:var(--text-muted);font-size:0.88rem;margin:0;">No motorcycle compatibility tags recorded yet.</p>`;
+          : `<p style="color:var(--text-muted);font-size:0.88rem;margin:0;">No motorcycle fitments recorded yet.</p>`;
 
         const generalTags = (product.tags || []).map(t =>
           `<button type="button" class="tag-pill interactive detail-tag-jump" data-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`
         ).join('');
 
         $('detailBody').innerHTML = `
-          ${product.imageData
-            ? `<img class="detail-hero-img" src="${product.imageData}" alt="${escapeHtml(product.name)}" draggable="false" />`
-            : `<div class="detail-placeholder">
-                 <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.78 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-               </div>`
-          }
+          ${galleryHtml}
 
           ${product.partNumber ? `
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-              <span class="product-part-no" style="font-size:0.84rem;padding:4px 10px;">Part # ${escapeHtml(product.partNumber)}</span>
+              <span class="product-part-no" style="font-size:0.86rem;padding:4px 10px;">Primary Part # ${escapeHtml(product.partNumber)}</span>
               <button type="button" class="btn btn-secondary btn-sm" id="copyPartNoBtn">Copy Number</button>
             </div>
           ` : ''}
 
-          ${product.description ? `<p style="margin:0 0 18px;color:var(--text-secondary);font-size:0.94rem;white-space:pre-line;">${escapeHtml(product.description)}</p>` : ''}
+          ${product.description ? `<p style="margin:0 0 16px;color:var(--text-secondary);font-size:0.94rem;white-space:pre-line;">${escapeHtml(product.description)}</p>` : ''}
+
+          ${altCodesHtml}
 
           <div style="margin-bottom:16px;">
-            <span class="filter-label">Motorcycle Compatibility</span>
-            <div class="compat-list">${compatHtml}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+              <span class="filter-label" style="margin:0;">Motorcycle Fitments (${sortedFits.length})</span>
+              <button type="button" class="btn btn-secondary btn-xs" id="detailAddFitBtn">+ Add Fitment</button>
+            </div>
+            <div class="compat-list">${fitHtml}</div>
             ${hasUnverified ? `
               <div class="unverified-notice">
                 <strong style="flex-shrink:0;">Note:</strong>
@@ -2702,13 +3412,31 @@
 
           <div class="modal-actions">
             <button type="button" class="btn btn-primary" id="detailEditBtn">Edit Part</button>
+            <button type="button" class="btn btn-secondary" id="detailDuplicateBtn">Duplicate</button>
             <button type="button" class="btn btn-secondary" id="detailExportBtn">Export Part</button>
             <button type="button" class="btn btn-danger" id="detailDeleteBtn" style="margin-left:auto;">Delete</button>
           </div>
         `;
 
+        $('detailBody').querySelectorAll('.detail-thumb-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.dataset.imgIdx, 10);
+            $('detailHeroImg').src = imgs[idx];
+            $('detailBody').querySelectorAll('.detail-thumb-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+
         const copyBtn = $('copyPartNoBtn');
         if (copyBtn) copyBtn.addEventListener('click', () => copyText(product.partNumber, 'Part number copied'));
+        $('detailBody').querySelectorAll('.copy-alt-btn').forEach(btn => {
+          btn.addEventListener('click', () => copyText(btn.dataset.code, 'Alt part # copied'));
+        });
+
+        $('detailBody').querySelectorAll('.detail-edit-fit-btn').forEach(btn => {
+          btn.addEventListener('click', () => openQuickFitModal(product.id, btn.dataset.fitId));
+        });
+        $('detailAddFitBtn').addEventListener('click', () => openQuickFitModal(product.id, null));
 
         $('detailBody').querySelectorAll('.detail-tag-jump').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -2720,12 +3448,13 @@
           });
         });
 
-        $('detailEditBtn').addEventListener('click', () => startEditProduct(product.id));
+        $('detailEditBtn').addEventListener('click', () => startEditProduct(product.id, false));
+        $('detailDuplicateBtn').addEventListener('click', () => startEditProduct(product.id, true));
         $('detailExportBtn').addEventListener('click', () => exportCatalogue([product], [], `motofit-${slugify(product.name)}.motofit.json`));
         $('detailDeleteBtn').addEventListener('click', () => {
           openConfirmModal(
             'Delete Spare Part?',
-            `This will permanently remove "${product.name}" and its compatibility records from local storage.`,
+            `This will permanently remove "${product.name}" and its fitment records from local storage.`,
             'Delete Part',
             async () => {
               await dbDelete('products', product.id);
@@ -2742,6 +3471,93 @@
 
       function closeDetailModal() { $('detailModal').classList.remove('open'); }
 
+      function openQuickFitModal(productId, fitmentId) {
+        const product = state.products.find(p => p.id === productId);
+        if (!product) return;
+        $('qfProductId').value = product.id;
+        $('qfFitmentId').value = fitmentId || '';
+
+        if (fitmentId) {
+          const fit = (product.fitments || []).find(f => f.id === fitmentId);
+          if (!fit) return;
+          $('fitmentModalTitle').textContent = 'Edit Motorcycle Fitment';
+          $('qfMfg').value = fit.manufacturer || '';
+          $('qfModel').value = fit.model || '';
+          $('qfVariant').value = fit.variant || '';
+          $('qfYear').value = fit.yearRange || '';
+          $('qfStatus').value = fit.status || 'Unverified';
+          $('qfNotes').value = fit.notes || '';
+          $('qfDeleteBtn').style.display = 'inline-flex';
+        } else {
+          $('fitmentModalTitle').textContent = 'Add Motorcycle Fitment';
+          $('quickFitForm').reset();
+          $('qfProductId').value = product.id;
+          $('qfFitmentId').value = '';
+          $('qfStatus').value = state.prefs.defaultFitStatus || 'Unverified';
+          $('qfDeleteBtn').style.display = 'none';
+        }
+        $('fitmentModal').classList.add('open');
+      }
+
+      async function handleSaveQuickFitment(e) {
+        e.preventDefault();
+        const product = state.products.find(p => p.id === $('qfProductId').value);
+        if (!product) return;
+
+        const rawModel = $('qfModel').value.trim();
+        if (!rawModel) { showToast('Enter a motorcycle model.'); $('qfModel').focus(); return; }
+
+        const model = resolveCanonicalTag(rawModel).label;
+        const rawMfg = $('qfMfg').value.trim();
+        const manufacturer = rawMfg ? resolveCanonicalTag(rawMfg).label : inferManufacturerForModel(model);
+        const fitId = $('qfFitmentId').value;
+
+        const updatedFit = {
+          id: fitId || generateId(),
+          manufacturer,
+          model,
+          variant: $('qfVariant').value.trim(),
+          yearRange: $('qfYear').value.trim(),
+          status: VALID_STATUSES.includes($('qfStatus').value) ? $('qfStatus').value : 'Unverified',
+          notes: $('qfNotes').value.trim()
+        };
+
+        const fits = [...(product.fitments || [])];
+        if (fitId) {
+          const idx = fits.findIndex(f => f.id === fitId);
+          if (idx >= 0) fits[idx] = updatedFit;
+          else fits.push(updatedFit);
+        } else {
+          const compKey = fitmentCompositeKey(updatedFit);
+          const dupIdx = fits.findIndex(f => fitmentCompositeKey(f) === compKey);
+          if (dupIdx >= 0) fits[dupIdx] = { ...updatedFit, id: fits[dupIdx].id };
+          else fits.push(updatedFit);
+        }
+
+        const updatedProduct = { ...product, fitments: fits, updatedAt: Date.now() };
+        await dbPut('products', updatedProduct);
+        $('fitmentModal').classList.remove('open');
+        await reloadCatalogue();
+        await openProductDetail(product.id);
+        showToast('Fitment updated.');
+      }
+
+      async function handleDeleteQuickFitment() {
+        const product = state.products.find(p => p.id === $('qfProductId').value);
+        const fitId = $('qfFitmentId').value;
+        if (!product || !fitId) return;
+        const updatedProduct = {
+          ...product,
+          fitments: (product.fitments || []).filter(f => f.id !== fitId),
+          updatedAt: Date.now()
+        };
+        await dbPut('products', updatedProduct);
+        $('fitmentModal').classList.remove('open');
+        await reloadCatalogue();
+        await openProductDetail(product.id);
+        showToast('Fitment removed.');
+      }
+
       function openConfirmModal(title, message, btnText, onConfirm) {
         $('confirmTitle').textContent = title;
         $('confirmMessage').textContent = message;
@@ -2750,6 +3566,9 @@
         $('confirmModal').classList.add('open');
       }
 
+      /* =========================================================
+         14. EXPORT, BACKUP & VALIDATED IMPORT (v1, v2 & v3 COMPATIBLE)
+         ========================================================= */
       function slugify(str) {
         return String(str || 'part').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'part';
       }
@@ -2761,7 +3580,7 @@
       function buildExportPayload(products, partNumbers) {
         return JSON.stringify({
           app: 'MOTOFIT',
-          schemaVersion: 2,
+          schemaVersion: 3,
           exportedAt: new Date().toISOString(),
           products,
           partNumbers
@@ -2774,20 +3593,18 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = filename || `motofit-catalogue-${new Date().toISOString().slice(0, 10)}.motofit.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        a.download = filename || `motofit-backup-${new Date().toISOString().slice(0, 10)}.motofit.json`;
+        document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('Export file downloaded.');
+        showToast('Backup file downloaded.');
       }
 
       async function shareExportFile(products, partNumbers) {
         if (!products.length && !partNumbers.length) { showToast('Nothing available to share yet.'); return; }
-        const fileName = `motofit-catalogue-${new Date().toISOString().slice(0, 10)}.motofit.json`;
+        const fileName = `motofit-backup-${new Date().toISOString().slice(0, 10)}.motofit.json`;
         const file = new File([buildExportPayload(products, partNumbers)], fileName, { type: 'application/json' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ title: 'MOTOFIT Catalogue', files: [file] }); return; }
+          try { await navigator.share({ title: 'MOTOFIT Catalogue Backup', files: [file] }); return; }
           catch (err) { if (err && err.name === 'AbortError') return; }
         }
         exportCatalogue(products, partNumbers, fileName);
@@ -2798,67 +3615,45 @@
         const name = typeof raw.name === 'string' ? raw.name.trim() : '';
         if (!name) return null;
 
-        const safeImage = (typeof raw.imageData === 'string' && /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(raw.imageData))
-          ? raw.imageData : '';
+        const isSafeDataImg = (s) => typeof s === 'string' && /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(s);
+        let images = [];
+        if (Array.isArray(raw.images)) images = raw.images.filter(isSafeDataImg).slice(0, 8);
+        else if (isSafeDataImg(raw.imageData)) images = [raw.imageData];
 
-        const compatibilities = Array.isArray(raw.compatibilities)
-          ? raw.compatibilities
-              .filter(c => c && typeof c.tag === 'string' && c.tag.trim())
-              .map(c => ({
-                tag: resolveCanonicalTag(c.tag).label,
-                status: VALID_STATUSES.includes(c.status) ? c.status : 'Unverified',
-                note: typeof c.note === 'string' ? c.note.trim().slice(0, 180) : ''
-              }))
-          : [];
+        // Normalize v3 fitments or migrate legacy v1/v2 compatibilities safely
+        const migrated = normalizeProductSchema({
+          ...raw,
+          images,
+          tags: Array.isArray(raw.tags)
+            ? Array.from(new Set(raw.tags.filter(t => typeof t === 'string' && t.trim()).map(t => resolveCanonicalTag(t).label)))
+            : []
+        }).normalized;
 
-        const tags = Array.isArray(raw.tags)
-          ? Array.from(new Set(raw.tags.filter(t => typeof t === 'string' && t.trim()).map(t => resolveCanonicalTag(t).label)))
-          : [];
-
-        const category = typeof raw.category === 'string' && raw.category.trim()
-          ? resolveCanonicalTag(raw.category).label : '';
-
-        return {
-          id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : generateId(),
-          name: name.slice(0, 140),
-          partNumber: typeof raw.partNumber === 'string' ? raw.partNumber.trim().toUpperCase().slice(0, 80) : '',
-          category,
-          description: typeof raw.description === 'string' ? raw.description.trim().slice(0, 1200) : '',
-          imageData: safeImage,
-          compatibilities,
-          tags,
-          createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : Date.now(),
-          updatedAt: Date.now(),
-          lastViewedAt: null
-        };
+        migrated.name = migrated.name.slice(0, 140);
+        migrated.partNumber = migrated.partNumber.slice(0, 80);
+        migrated.description = migrated.description.slice(0, 1500);
+        migrated.lastViewedAt = null;
+        return migrated;
       }
 
       function sanitizeImportedPartNumber(raw) {
         if (!raw || typeof raw !== 'object') return null;
-        const partNumber = typeof raw.partNumber === 'string' ? raw.partNumber.trim().toUpperCase() : '';
+        const partNumber = normalizeCode(raw.partNumber || '');
         const partName = typeof raw.partName === 'string' ? raw.partName.trim() : '';
         if (!partNumber || !partName) return null;
-        return {
-          id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : generateId(),
-          company: typeof raw.company === 'string' && raw.company.trim() ? resolveCanonicalTag(raw.company).label : 'General',
-          model: typeof raw.model === 'string' && raw.model.trim() ? resolveCanonicalTag(raw.model).label : '',
-          partName: titleCaseTag(partName).slice(0, 120),
-          partNumber: partNumber.slice(0, 80),
-          note: typeof raw.note === 'string' ? raw.note.trim().slice(0, 180) : '',
-          createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : Date.now(),
-          updatedAt: Date.now()
-        };
+        const migrated = normalizePartNumberSchema(raw).normalized;
+        migrated.partName = titleCaseTag(partName).slice(0, 120);
+        migrated.partNumber = partNumber.slice(0, 80);
+        return migrated;
       }
 
       function parseAndReviewImport(rawText) {
         let parsed;
-        try { parsed = JSON.parse(rawText); } catch { showToast('Invalid JSON format.'); return; }
+        try { parsed = JSON.parse(rawText); } catch { showToast('Invalid JSON file. Existing data untouched.'); return; }
 
-        let prodCandidates = [];
-        let pnCandidates = [];
-        if (Array.isArray(parsed)) {
-          prodCandidates = parsed;
-        } else if (parsed && typeof parsed === 'object') {
+        let prodCandidates = [], pnCandidates = [];
+        if (Array.isArray(parsed)) prodCandidates = parsed;
+        else if (parsed && typeof parsed === 'object') {
           if (Array.isArray(parsed.products)) prodCandidates = parsed.products;
           else if (parsed.name) prodCandidates = [parsed];
           if (Array.isArray(parsed.partNumbers)) pnCandidates = parsed.partNumbers;
@@ -2866,18 +3661,16 @@
 
         const sanitizedProds = prodCandidates.map(sanitizeImportedProduct).filter(Boolean);
         const sanitizedPNs = pnCandidates.map(sanitizeImportedPartNumber).filter(Boolean);
-
         if (!sanitizedProds.length && !sanitizedPNs.length) {
-          showToast('No valid MOTOFIT records found.');
+          showToast('No valid MOTOFIT records found. Existing data untouched.');
           return;
         }
 
         const newItems = [], conflicts = [];
         for (const incoming of sanitizedProds) {
-          const normPN = incoming.partNumber.toLowerCase().replace(/\s+/g, '');
           const match = state.products.find(existing =>
             existing.id === incoming.id ||
-            (normPN && existing.partNumber && existing.partNumber.toLowerCase().replace(/\s+/g, '') === normPN) ||
+            (incoming.partNumber && existing.partNumber && normalizeCode(existing.partNumber) === normalizeCode(incoming.partNumber)) ||
             (existing.name.toLowerCase() === incoming.name.toLowerCase() &&
              (existing.category || '').toLowerCase() === (incoming.category || '').toLowerCase())
           );
@@ -2888,9 +3681,8 @@
         for (const incoming of sanitizedPNs) {
           const match = state.partNumbers.find(existing =>
             existing.id === incoming.id ||
-            (existing.partNumber.toLowerCase() === incoming.partNumber.toLowerCase() &&
-             normalizeTagKey(existing.company) === normalizeTagKey(incoming.company) &&
-             normalizeTagKey(existing.model) === normalizeTagKey(incoming.model))
+            (normalizeCode(existing.partNumber) === normalizeCode(incoming.partNumber) &&
+             normalizeTagKey(existing.company) === normalizeTagKey(incoming.company))
           );
           if (match) conflicts.push({ kind: 'partNumber', incoming, existing: match, resolution: 'skip' });
           else newItems.push({ kind: 'partNumber', item: incoming });
@@ -2898,6 +3690,55 @@
 
         state.pendingImportPlan = { newItems, conflicts };
         renderImportReviewModal();
+      }
+
+      function mergeProductsSafe(existing, incoming) {
+        const mergedImages = Array.from(new Set([...(existing.images || []), ...(incoming.images || [])])).slice(0, 8);
+        const fitMap = new Map();
+        for (const f of (existing.fitments || [])) fitMap.set(fitmentCompositeKey(f), f);
+        for (const f of (incoming.fitments || [])) {
+          const k = fitmentCompositeKey(f);
+          if (!fitMap.has(k)) fitMap.set(k, { ...f, id: generateId() });
+        }
+        const altMap = new Map();
+        for (const a of (existing.altPartNumbers || [])) altMap.set(`${a.code}|${normalizeTagKey(a.brand)}`, a);
+        for (const a of (incoming.altPartNumbers || [])) {
+          const k = `${a.code}|${normalizeTagKey(a.brand)}`;
+          if (!altMap.has(k)) altMap.set(k, a);
+        }
+        const mergedTags = Array.from(new Set([...(existing.tags || []), ...(incoming.tags || [])]));
+        return {
+          ...existing,
+          manufacturer: existing.manufacturer || incoming.manufacturer,
+          partNumber: existing.partNumber || incoming.partNumber,
+          category: existing.category || incoming.category,
+          description: existing.description || incoming.description,
+          images: mergedImages,
+          fitments: Array.from(fitMap.values()),
+          altPartNumbers: Array.from(altMap.values()),
+          tags: mergedTags,
+          updatedAt: Date.now(),
+          schemaVersion: 3
+        };
+      }
+
+      function mergePartNumbersSafe(existing, incoming) {
+        const bikes = Array.from(new Set([...(existing.motorcycles || []), ...(incoming.motorcycles || [])]));
+        const crossMap = new Map();
+        for (const c of (existing.crossRefs || [])) crossMap.set(`${c.code}|${normalizeTagKey(c.company)}`, c);
+        for (const c of (incoming.crossRefs || [])) {
+          const k = `${c.code}|${normalizeTagKey(c.company)}`;
+          if (!crossMap.has(k)) crossMap.set(k, c);
+        }
+        return {
+          ...existing,
+          motorcycles: bikes,
+          crossRefs: Array.from(crossMap.values()),
+          linkedProductId: existing.linkedProductId || incoming.linkedProductId,
+          note: existing.note || incoming.note,
+          updatedAt: Date.now(),
+          schemaVersion: 3
+        };
       }
 
       function renderImportReviewModal() {
@@ -2928,7 +3769,7 @@
         if (conflicts.length > 0) {
           const heading = document.createElement('span');
           heading.className = 'filter-label';
-          heading.textContent = 'Existing Matches (Nothing is overwritten without your choice)';
+          heading.textContent = 'Existing Matches (Choose Action Per Conflict)';
           body.appendChild(heading);
 
           conflicts.forEach((c, idx) => {
@@ -2942,8 +3783,9 @@
                   <strong>${escapeHtml(label)}</strong>
                   <div class="compat-item-note">Matches existing: "${escapeHtml(existingLabel)}"</div>
                 </div>
-                <select class="input" data-conflict-idx="${idx}" style="width:auto;min-width:170px;padding:7px 10px;font-size:0.84rem;">
+                <select class="input" data-conflict-idx="${idx}" style="width:auto;min-width:190px;padding:7px 10px;font-size:0.84rem;">
                   <option value="skip" selected>Skip (Keep Existing)</option>
+                  <option value="merge">Merge New Fitments &amp; Photos</option>
                   <option value="copy">Import as Separate Copy</option>
                   <option value="replace">Replace Existing</option>
                 </select>
@@ -2960,37 +3802,47 @@
       async function applyImportPlan() {
         const plan = state.pendingImportPlan;
         if (!plan) return;
-        let added = 0, replaced = 0;
+        let added = 0, merged = 0, replaced = 0;
 
-        for (const entry of plan.newItems) {
-          await dbPut(entry.kind === 'product' ? 'products' : 'partNumbers', entry.item);
-          added++;
-        }
-        for (const c of plan.conflicts) {
-          const store = c.kind === 'product' ? 'products' : 'partNumbers';
-          if (c.resolution === 'copy') {
-            const copy = c.kind === 'product'
-              ? { ...c.incoming, id: generateId(), name: `${c.incoming.name} (Imported)` }
-              : { ...c.incoming, id: generateId(), note: `${c.incoming.note ? c.incoming.note + ' ' : ''}(Imported)` };
-            await dbPut(store, copy);
+        try {
+          for (const entry of plan.newItems) {
+            await dbPut(entry.kind === 'product' ? 'products' : 'partNumbers', entry.item);
             added++;
-          } else if (c.resolution === 'replace') {
-            await dbPut(store, { ...c.incoming, id: c.existing.id, createdAt: c.existing.createdAt });
-            replaced++;
           }
-        }
+          for (const c of plan.conflicts) {
+            const store = c.kind === 'product' ? 'products' : 'partNumbers';
+            if (c.resolution === 'merge') {
+              const combined = c.kind === 'product'
+                ? mergeProductsSafe(c.existing, c.incoming)
+                : mergePartNumbersSafe(c.existing, c.incoming);
+              await dbPut(store, combined);
+              merged++;
+            } else if (c.resolution === 'copy') {
+              const copy = c.kind === 'product'
+                ? { ...c.incoming, id: generateId(), name: `${c.incoming.name} (Imported)` }
+                : { ...c.incoming, id: generateId(), note: `${c.incoming.note ? c.incoming.note + ' ' : ''}(Imported)` };
+              await dbPut(store, copy);
+              added++;
+            } else if (c.resolution === 'replace') {
+              await dbPut(store, { ...c.incoming, id: c.existing.id, createdAt: c.existing.createdAt });
+              replaced++;
+            }
+          }
 
-        state.pendingImportPlan = null;
-        $('importModal').classList.remove('open');
-        $('importJsonPaste').value = '';
-        $('importFileInput').value = '';
-        await reloadCatalogue();
-        showToast(`Import complete: ${added} added, ${replaced} replaced.`);
-        switchTab('home', 'right');
+          state.pendingImportPlan = null;
+          $('importModal').classList.remove('open');
+          $('importJsonPaste').value = '';
+          $('importFileInput').value = '';
+          await reloadCatalogue();
+          showToast(`Import complete: ${added} added, ${merged} merged, ${replaced} replaced.`);
+          switchTab('home', 'right');
+        } catch (err) {
+          showToast('Import failed: ' + (err.message || 'Storage error'));
+        }
       }
 
       /* =========================================================
-         14. NETWORK & PWA REGISTRATION
+         15. NETWORK, PWA & BOOTSTRAP
          ========================================================= */
       function updateNetworkBadge() {
         const online = navigator.onLine;
@@ -3004,18 +3856,15 @@
         }
       }
 
-      /* =========================================================
-         15. BOOTSTRAP & EVENT WIRING
-         ========================================================= */
       async function reloadCatalogue() {
-        state.products = await dbGetAll('products');
-        state.partNumbers = await dbGetAll('partNumbers');
-        await rebuildTagIndex(state.products, state.partNumbers);
+        state.products = (await dbGetAll('products')).map(p => normalizeProductSchema(p).normalized);
+        state.partNumbers = (await dbGetAll('partNumbers')).map(pn => normalizePartNumberSchema(pn).normalized);
+        await rebuildTagAndSearchIndexes(state.products, state.partNumbers);
         renderHome();
         if (state.activeTab === 'partnos') renderPartNumbersTab();
         if (state.activeTab === 'search') renderSearch();
         if (state.activeTab === 'add') {
-          renderCompatSuggestions();
+          renderFitSuggestions();
           renderGeneralTagSuggestions();
           updateExportSummary();
         }
@@ -3030,36 +3879,34 @@
 
         window.addEventListener('online', updateNetworkBadge);
         window.addEventListener('offline', updateNetworkBadge);
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); state.deferredInstallPrompt = e; updatePWAInstallUI(); });
+        window.addEventListener('appinstalled', () => { state.deferredInstallPrompt = null; updatePWAInstallUI(); showToast('MOTOFIT installed!'); });
 
-        window.addEventListener('beforeinstallprompt', (e) => {
-          e.preventDefault();
-          state.deferredInstallPrompt = e;
-          updatePWAInstallUI();
-        });
-        window.addEventListener('appinstalled', () => {
-          state.deferredInstallPrompt = null;
-          updatePWAInstallUI();
-          showToast('MOTOFIT installed!');
-        });
+        try {
+          await openDB();
+          await migrateLegacyRecordsIfNeeded();
+          await reloadCatalogue();
+          $('appLoadingBanner').style.display = 'none';
+        } catch (err) {
+          $('appLoadingBanner').style.display = 'none';
+          $('appErrorMsg').textContent = err.message || 'Local storage could not be initialized.';
+          $('appErrorBanner').style.display = 'flex';
+        }
 
-        await openDB();
-        await reloadCatalogue();
         renderCategoryChips();
         renderPnFormChips();
-        renderCompatSuggestions();
+        renderFitSuggestions();
         renderGeneralTagSuggestions();
 
         $('themeToggle').addEventListener('click', () => {
           state.prefs.theme = state.prefs.theme === 'dark' ? 'light' : 'dark';
-          savePrefs(state.prefs);
-          applyPreferences();
+          savePrefs(state.prefs); applyPreferences();
         });
 
         $('headerInstallBtn').addEventListener('click', triggerPWAInstall);
         $('optInstallBtn').addEventListener('click', triggerPWAInstall);
         $('downloadPngIconsBtn').addEventListener('click', () => {
-          downloadPngIcon(192);
-          setTimeout(() => downloadPngIcon(512), 250);
+          downloadPngIcon(192); setTimeout(() => downloadPngIcon(512), 250);
           showToast('Downloading 192px & 512px PNG icons.');
         });
 
@@ -3079,13 +3926,12 @@
         $('optClearAllBtn').addEventListener('click', () => {
           openConfirmModal(
             'Clear All Workshop Data?',
-            'This will remove every saved spare part, part number, photo, and compatibility tag from this device.',
+            'This will remove every saved spare part, part number, photo, and fitment record from this device.',
             'Clear Everything',
             async () => {
               await dbClearAll();
               $('optionsModal').classList.remove('open');
-              resetPartForm();
-              resetPnForm();
+              resetPartForm(); resetPnForm();
               await reloadCatalogue();
               showToast('All local catalogue data cleared.');
             }
@@ -3093,27 +3939,17 @@
         });
 
         // Bottom Navigation
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-          btn.addEventListener('click', () => switchTab(btn.dataset.tab, 'auto'));
-        });
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab, 'auto')));
         $('brandHomeBtn').addEventListener('click', () => switchTab('home', 'auto'));
 
         // Home Search & Shortcuts
-        $('homeSearchInput').addEventListener('input', (e) => {
-          state.homeSearchQuery = e.target.value;
-          renderHomeQuickSearch();
-        });
-        $('homeSearchClear').addEventListener('click', () => {
-          state.homeSearchQuery = '';
-          $('homeSearchInput').value = '';
-          renderHomeQuickSearch();
-        });
+        $('homeSearchInput').addEventListener('input', (e) => { state.homeSearchQuery = e.target.value; renderHomeQuickSearch(); });
+        $('homeSearchClear').addEventListener('click', () => { state.homeSearchQuery = ''; $('homeSearchInput').value = ''; renderHomeQuickSearch(); });
         $('homeOpenFullSearchBtn').addEventListener('click', () => {
           state.searchQuery = state.homeSearchQuery;
           $('searchInput').value = state.homeSearchQuery;
           switchTab('search', 'auto');
         });
-
         $('homeStatsGrid').querySelectorAll('.stat-card').forEach(card => {
           card.addEventListener('click', () => {
             const target = card.dataset.jump;
@@ -3122,6 +3958,11 @@
             switchTab('search', 'auto');
           });
         });
+        $('shortcutAddPartBtn').addEventListener('click', () => { switchTab('add', 'auto'); switchAddMode('manual'); });
+        $('shortcutAddPnBtn').addEventListener('click', () => { switchTab('partnos', 'auto'); openPnForm(true); });
+        $('shortcutDirectFitsBtn').addEventListener('click', () => { state.searchStatusFilter = 'Direct Fit'; switchTab('search', 'auto'); });
+        $('shortcutBackupBtn').addEventListener('click', () => { switchTab('add', 'auto'); switchAddMode('export'); });
+
         $('emptyAddBtn').addEventListener('click', () => { switchTab('add', 'auto'); switchAddMode('manual'); });
         $('emptyPartNoBtn').addEventListener('click', () => { switchTab('partnos', 'auto'); openPnForm(true); });
         $('emptyImportBtn').addEventListener('click', () => { switchTab('add', 'auto'); switchAddMode('import'); });
@@ -3134,36 +3975,68 @@
         $('pnCloseFormBtn').addEventListener('click', () => { resetPnForm(); openPnForm(false); });
         $('pnEmptyAddBtn').addEventListener('click', () => openPnForm(true));
         $('pnCancelEditBtn').addEventListener('click', () => { resetPnForm(); openPnForm(false); });
-        $('pnModel').addEventListener('input', renderPnModelSuggestions);
+        $('pnModelInput').addEventListener('input', renderPnModelSuggestions);
+        $('pnModelInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); addPnDraftModel(); }
+        });
+        $('pnAddModelBtn').addEventListener('click', addPnDraftModel);
+        $('pnAddCrossBtn').addEventListener('click', addPnDraftCrossRef);
+        $('pnCrossCodeInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); addPnDraftCrossRef(); }
+        });
         $('pnForm').addEventListener('submit', handleSavePartNumber);
 
-        // Add mode switcher
+        // Add Mode Switcher
         document.querySelectorAll('.add-mode-card').forEach(card => {
           card.addEventListener('click', () => switchAddMode(card.dataset.mode));
         });
 
-        // Image Upload
+        // Multiple Image Uploads
         $('partImageInput').addEventListener('change', async (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          try { state.draftImageData = await compressImageFile(file); updateImagePreview(state.draftImageData); }
-          catch { showToast('Could not process that image.'); }
-        });
-        $('removeImageBtn').addEventListener('click', () => {
-          state.draftImageData = '';
-          $('partImageInput').value = '';
-          updateImagePreview('');
+          const files = Array.from(e.target.files || []);
+          if (!files.length) return;
+          const remaining = 8 - state.draftImages.length;
+          if (remaining <= 0) {
+            showToast('Maximum 8 photos per part.');
+            e.target.value = '';
+            return;
+          }
+          const batch = files.slice(0, remaining);
+          if (files.length > remaining) showToast(`Added ${remaining} photo(s) (8 photo limit).`);
+          for (const file of batch) {
+            try {
+              const compressed = await compressImageFile(file);
+              state.draftImages.push(compressed);
+            } catch {
+              showToast(`Skipped unreadable image "${file.name}".`);
+            }
+          }
+          renderDraftImages();
+          e.target.value = '';
         });
 
-        // Compatibility & Tag Builders
-        $('addCompatBtn').addEventListener('click', addDraftCompatibility);
-        $('compatTagInput').addEventListener('input', renderCompatSuggestions);
-        $('compatTagInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addDraftCompatibility(); } });
+        // Alternative Part Numbers Builder
+        $('addAltCodeBtn').addEventListener('click', addDraftAltCode);
+        $('altCodeInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); addDraftAltCode(); }
+        });
 
+        // Structured Fitments Builder
+        $('fitModelInput').addEventListener('input', renderFitSuggestions);
+        $('fitModelInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); addOrUpdateDraftFitment(); }
+        });
+        $('addFitmentBtn').addEventListener('click', addOrUpdateDraftFitment);
+        $('cancelFitEditBtn').addEventListener('click', clearFitmentBuilder);
+
+        // Additional Search Tags Builder
         $('addGeneralTagBtn').addEventListener('click', addDraftGeneralTag);
         $('generalTagInput').addEventListener('input', renderGeneralTagSuggestions);
-        $('generalTagInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addDraftGeneralTag(); } });
+        $('generalTagInput').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') { e.preventDefault(); addDraftGeneralTag(); }
+        });
 
+        // Form Submit & Reset
         $('partForm').addEventListener('submit', handleSavePart);
         $('resetFormBtn').addEventListener('click', (e) => { e.preventDefault(); resetPartForm(); });
         $('cancelEditBtn').addEventListener('click', () => { resetPartForm(); switchTab('home', 'right'); });
@@ -3173,6 +4046,7 @@
           const file = e.target.files && e.target.files[0];
           if (!file) return;
           const reader = new FileReader();
+          reader.onerror = () => showToast('Failed to read selected file.');
           reader.onload = () => parseAndReviewImport(reader.result);
           reader.readAsText(file);
         });
@@ -3186,23 +4060,49 @@
 
         // Search Tab
         $('searchInput').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderSearch(); });
-        $('clearSearchBtn').addEventListener('click', () => { state.searchQuery = ''; $('searchInput').value = ''; renderSearch(); $('searchInput').focus(); });
-        $('clearAllFiltersBtn').addEventListener('click', () => { state.activeTagFilters.clear(); state.searchStatusFilter = 'All'; renderSearch(); });
+        $('clearSearchBtn').addEventListener('click', () => {
+          state.searchQuery = '';
+          $('searchInput').value = '';
+          renderSearch();
+          $('searchInput').focus();
+        });
+        $('clearAllFiltersBtn').addEventListener('click', () => {
+          state.activeTagFilters.clear();
+          state.searchStatusFilter = 'All';
+          renderSearch();
+        });
         $('searchResetBtn').addEventListener('click', () => {
-          state.searchQuery = ''; $('searchInput').value = '';
-          state.activeTagFilters.clear(); state.searchStatusFilter = 'All'; renderSearch();
+          state.searchQuery = '';
+          $('searchInput').value = '';
+          state.activeTagFilters.clear();
+          state.searchStatusFilter = 'All';
+          renderSearch();
         });
 
-        // Modals
+        // Product Detail & Quick Fitment Modals
         $('closeDetailBtn').addEventListener('click', closeDetailModal);
         $('detailModal').addEventListener('click', (e) => { if (e.target === $('detailModal')) closeDetailModal(); });
-        $('confirmCancelBtn').addEventListener('click', () => { state.confirmAction = null; $('confirmModal').classList.remove('open'); });
+
+        $('closeFitmentModalBtn').addEventListener('click', () => $('fitmentModal').classList.remove('open'));
+        $('qfCancelBtn').addEventListener('click', () => $('fitmentModal').classList.remove('open'));
+        $('fitmentModal').addEventListener('click', (e) => {
+          if (e.target === $('fitmentModal')) $('fitmentModal').classList.remove('open');
+        });
+        $('quickFitForm').addEventListener('submit', handleSaveQuickFitment);
+        $('qfDeleteBtn').addEventListener('click', handleDeleteQuickFitment);
+
+        // Confirmation & Import Review Modals
+        $('confirmCancelBtn').addEventListener('click', () => {
+          state.confirmAction = null;
+          $('confirmModal').classList.remove('open');
+        });
         $('confirmDeleteBtn').addEventListener('click', async () => {
           const fn = state.confirmAction;
           state.confirmAction = null;
           $('confirmModal').classList.remove('open');
           if (fn) await fn();
         });
+
         $('closeImportModalBtn').addEventListener('click', () => $('importModal').classList.remove('open'));
         $('cancelImportBtn').addEventListener('click', () => $('importModal').classList.remove('open'));
         $('confirmImportBtn').addEventListener('click', applyImportPlan);
@@ -3210,6 +4110,7 @@
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') {
             closeDetailModal();
+            $('fitmentModal').classList.remove('open');
             $('optionsModal').classList.remove('open');
             $('confirmModal').classList.remove('open');
             $('importModal').classList.remove('open');
@@ -3223,4 +4124,4 @@
     })();
   </script>
 </body>
-</html>
+  </html>
