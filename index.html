@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="MOTOFIT" />
-  <meta name="description" content="MOTOFIT — Find the right fit. Offline-ready motorcycle spare-parts catalogue." />
+  <meta name="description" content="MOTOFIT — Find the right fit. Offline-ready motorcycle spare-parts & part number catalogue." />
   <title>MOTOFIT — Find the right fit.</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
@@ -21,7 +21,7 @@
       --bg-base: #EFEAE0;
       --bg-elevated: rgba(255, 254, 250, 0.36);
       --bg-glass: rgba(255, 253, 248, 0.34);
-      --bg-glass-strong: rgba(255, 253, 249, 0.56);
+      --bg-glass-strong: rgba(255, 253, 249, 0.58);
       --bg-subtle: rgba(18, 43, 34, 0.06);
       --bg-subtle-hover: rgba(18, 43, 34, 0.11);
 
@@ -179,10 +179,7 @@
       pointer-events: none;
     }
 
-    /* Scroll fix: never apply overflow-x: hidden on BOTH html and body */
-    html {
-      overscroll-behavior-y: contain;
-    }
+    html { overscroll-behavior-y: contain; }
     body {
       margin: 0;
       padding: 0;
@@ -202,7 +199,7 @@
     }
 
     /* =========================================================
-       MOVING LIQUID FLUID LAYER (Visible Refraction Under Glass)
+       MOVING LIQUID FLUID LAYER
        ========================================================= */
     .ambient-bg {
       position: fixed;
@@ -213,44 +210,27 @@
       transition: opacity 320ms ease;
     }
     html[data-fluid="off"] .ambient-bg { opacity: 0.25; }
-    .fluid-blob {
-      position: absolute;
-      filter: blur(56px);
-      will-change: transform, border-radius;
-      opacity: 0.95;
-    }
+    .fluid-blob { position: absolute; filter: blur(56px); will-change: transform, border-radius; opacity: 0.95; }
     .fluid-blob-1 {
-      width: min(74vw, 520px);
-      height: min(74vw, 520px);
-      top: -12%;
-      right: -14%;
+      width: min(74vw, 520px); height: min(74vw, 520px); top: -12%; right: -14%;
       background: radial-gradient(circle at 35% 35%, var(--orb-1), transparent 68%);
       border-radius: 42% 58% 63% 37% / 44% 39% 61% 56%;
       animation: liquidFlow1 13s ease-in-out infinite alternate;
     }
     .fluid-blob-2 {
-      width: min(82vw, 580px);
-      height: min(82vw, 580px);
-      bottom: -16%;
-      left: -18%;
+      width: min(82vw, 580px); height: min(82vw, 580px); bottom: -16%; left: -18%;
       background: radial-gradient(circle at 60% 45%, var(--orb-2), transparent 70%);
       border-radius: 58% 42% 38% 62% / 53% 61% 39% 47%;
       animation: liquidFlow2 16s ease-in-out infinite alternate;
     }
     .fluid-blob-3 {
-      width: min(64vw, 440px);
-      height: min(64vw, 440px);
-      top: 26%;
-      left: 14%;
+      width: min(64vw, 440px); height: min(64vw, 440px); top: 26%; left: 14%;
       background: radial-gradient(circle at 50% 50%, var(--orb-3), transparent 70%);
       border-radius: 48% 52% 41% 59% / 60% 38% 62% 40%;
       animation: liquidFlow3 14s ease-in-out infinite alternate;
     }
     .fluid-blob-4 {
-      width: min(56vw, 390px);
-      height: min(56vw, 390px);
-      top: 48%;
-      right: 4%;
+      width: min(56vw, 390px); height: min(56vw, 390px); top: 48%; right: 4%;
       background: radial-gradient(circle at 45% 55%, var(--orb-4), transparent 70%);
       border-radius: 61% 39% 54% 46% / 41% 58% 42% 59%;
       animation: liquidFlow4 18s ease-in-out infinite alternate;
@@ -301,78 +281,46 @@
     }
     .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
     .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: var(--accent-solid);
-      color: var(--accent-solid-text);
-      display: grid;
-      place-items: center;
+      width: 40px; height: 40px; border-radius: 13px;
+      background: var(--accent-solid); color: var(--accent-solid-text);
+      display: grid; place-items: center;
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      flex-shrink: 0;
-      border: 1px solid var(--border-hairline);
+      flex-shrink: 0; border: 1px solid var(--border-hairline);
     }
-    html[data-theme="light"] .brand-mark {
-      color: #A4E635;
-    }
+    html[data-theme="light"] .brand-mark { color: #A4E635; }
     .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
     .brand-name { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.06em; color: var(--text-primary); }
     .brand-tagline { font-size: 0.74rem; color: var(--text-secondary); font-weight: 560; }
     .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .offline-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-elevated);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-hairline);
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
-      font-size: 0.72rem;
-      font-weight: 650;
-      color: var(--text-secondary);
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+      border-radius: var(--radius-pill); background: var(--bg-elevated);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline); box-shadow: inset 0 1px 0 var(--glass-highlight);
+      font-size: 0.72rem; font-weight: 650; color: var(--text-secondary);
     }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #65A30D; }
     html[data-theme="dark"] .status-dot { background: #F5F5F7; }
     .status-dot.offline { background: #D99B26 !important; }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-elevated);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
-      color: var(--text-primary);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
+      width: 40px; height: 40px; border-radius: 13px;
+      border: 1px solid var(--border-hairline); background: var(--bg-elevated);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      box-shadow: inset 0 1px 0 var(--glass-highlight); color: var(--text-primary);
+      display: grid; place-items: center; cursor: pointer;
       transition: transform var(--spring), background var(--spring), border-color var(--spring);
     }
     .icon-btn:hover { background: var(--bg-subtle-hover); border-color: var(--border-strong); transform: translateY(-1px); }
     .icon-btn:active { transform: scale(0.94); }
 
     .install-chip-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border-strong);
-      background: var(--accent-solid);
-      color: var(--accent-solid-text);
-      font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
-      transition: transform var(--spring);
+      display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px;
+      border-radius: var(--radius-pill); border: 1px solid var(--border-strong);
+      background: var(--accent-solid); color: var(--accent-solid-text);
+      font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16); transition: transform var(--spring);
     }
     .install-chip-btn:active { transform: scale(0.95); }
 
@@ -404,71 +352,37 @@
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
-    /* Typography & Sections */
-    .hero-block { margin-bottom: 22px; }
+    .hero-block { margin-bottom: 18px; }
     .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
-      background: var(--accent-soft);
-      color: var(--accent-eyebrow-text);
-      border: 1px solid var(--accent-border);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
-      margin-bottom: 11px;
+      display: inline-flex; align-items: center; gap: 7px; font-size: 0.74rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 12px;
+      border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-eyebrow-text);
+      border: 1px solid var(--accent-border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 var(--glass-highlight); margin-bottom: 11px;
     }
-    .hero-title {
-      margin: 0 0 6px;
-      font-size: clamp(1.62rem, 3.2vw, 2.2rem);
-      font-weight: 790;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-    }
+    .hero-title { margin: 0 0 6px; font-size: clamp(1.62rem, 3.2vw, 2.2rem); font-weight: 790; letter-spacing: -0.025em; line-height: 1.15; }
     .hero-subtitle { margin: 0; color: var(--text-secondary); font-size: 0.96rem; max-width: 58ch; }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 26px 0 14px;
-    }
+    .section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 24px 0 14px; }
     .section-title { margin: 0; font-size: 1.07rem; font-weight: 730; letter-spacing: -0.01em; }
     .section-link {
-      background: none;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 0.84rem;
-      font-weight: 640;
-      cursor: pointer;
-      padding: 5px 10px;
-      border-radius: 10px;
-      transition: background var(--spring), color var(--spring);
+      background: none; border: none; color: var(--text-secondary); font-size: 0.84rem; font-weight: 640;
+      cursor: pointer; padding: 5px 10px; border-radius: 10px; transition: background var(--spring), color var(--spring);
     }
     .section-link:hover { background: var(--bg-subtle); color: var(--text-primary); }
 
     /* =========================================================
-       CLEAR LIQUID GLASS CARDS & INTERACTIVE SHEEN
+       CLEAR LIQUID GLASS CARDS
        ========================================================= */
-    .glass-card, .stat-card, .product-card, .add-mode-card {
+    .glass-card, .stat-card, .product-card, .add-mode-card, .pn-row-card {
       position: relative;
       background: var(--bg-elevated);
       backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
       -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
       border: 1px solid var(--border-hairline);
-      box-shadow:
-        inset 0 1px 0 var(--glass-highlight),
-        inset 0 0 0 1px var(--glass-inner-ring),
-        var(--shadow-soft);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), inset 0 0 0 1px var(--glass-inner-ring), var(--shadow-soft);
     }
-    .glass-card::before, .stat-card::before, .product-card::before {
+    .glass-card::before, .stat-card::before, .product-card::before, .pn-row-card::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -481,12 +395,8 @@
 
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
     .stat-card {
-      padding: 16px 18px;
-      border-radius: var(--radius-lg);
-      cursor: pointer;
-      transition: transform var(--spring), border-color var(--spring);
-      text-align: left;
-      overflow: hidden;
+      padding: 16px 18px; border-radius: var(--radius-lg); cursor: pointer;
+      transition: transform var(--spring), border-color var(--spring); text-align: left; overflow: hidden;
     }
     .stat-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
     .stat-card:active { transform: scale(0.98); }
@@ -496,70 +406,73 @@
     /* Product Cards Grid */
     .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
     .product-card {
-      display: flex;
-      flex-direction: column;
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform var(--spring), box-shadow var(--spring), border-color var(--spring);
-      text-align: left;
-      padding: 0;
+      display: flex; flex-direction: column; border-radius: var(--radius-xl); overflow: hidden;
+      cursor: pointer; transition: transform var(--spring), box-shadow var(--spring), border-color var(--spring);
+      text-align: left; padding: 0;
     }
-    .product-card:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-strong);
-      box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-float);
-    }
+    .product-card:hover { transform: translateY(-3px); border-color: var(--border-strong); box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-float); }
     .product-card:active { transform: scale(0.985); }
     .product-thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      background: rgba(128, 128, 128, 0.08);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
+      position: relative; width: 100%; aspect-ratio: 16 / 10;
+      background: rgba(128, 128, 128, 0.08); overflow: hidden; display: grid; place-items: center;
     }
     .product-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
     .product-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-muted); font-size: 0.74rem; font-weight: 600; }
     .card-category-pill {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(12, 14, 14, 0.68);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      color: #F7F7F8;
-      font-size: 0.7rem;
-      font-weight: 620;
+      position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: var(--radius-pill);
+      background: rgba(12, 14, 14, 0.68); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18); color: #F7F7F8; font-size: 0.7rem; font-weight: 620;
     }
     .product-card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
     .product-card-title { margin: 0; font-size: 1rem; font-weight: 730; color: var(--text-primary); line-height: 1.28; }
     .product-part-no {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      background: var(--bg-subtle);
-      padding: 2px 8px;
-      border-radius: 6px;
-      align-self: flex-start;
+      font-family: var(--font-mono); font-size: 0.77rem; font-weight: 650; color: var(--text-primary);
+      background: var(--bg-subtle); border: 1px solid var(--border-hairline);
+      padding: 3px 9px; border-radius: 7px; align-self: flex-start; letter-spacing: 0.02em;
     }
     .card-compat-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
 
+    /* Part Number Directory Cards */
+    .pn-list { display: flex; flex-direction: column; gap: 11px; }
+    .pn-row-card {
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      transition: transform var(--spring), border-color var(--spring);
+    }
+    .pn-row-card:hover { transform: translateY(-1px); border-color: var(--border-strong); }
+    .pn-row-main { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 210px; }
+    .pn-meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .pn-company-badge {
+      padding: 3px 9px; border-radius: var(--radius-pill);
+      background: var(--accent-solid); color: var(--accent-solid-text);
+      font-size: 0.71rem; font-weight: 720; letter-spacing: 0.02em;
+    }
+    .pn-model-badge {
+      padding: 3px 9px; border-radius: var(--radius-pill);
+      background: var(--bg-subtle); border: 1px solid var(--border-hairline);
+      color: var(--text-secondary); font-size: 0.72rem; font-weight: 650;
+    }
+    .pn-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    .pn-part-name { font-size: 1rem; font-weight: 740; color: var(--text-primary); }
+    .pn-code-pill {
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 750;
+      padding: 4px 10px; border-radius: 9px;
+      background: var(--accent-soft); color: var(--text-primary);
+      border: 1px solid var(--accent-border); letter-spacing: 0.04em;
+    }
+    .pn-note { font-size: 0.8rem; color: var(--text-secondary); }
+    .pn-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
     /* Compatibility Status Badges */
     .fit-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 9px;
-      border-radius: var(--radius-pill);
-      font-size: 0.71rem;
-      font-weight: 680;
-      border: 1px solid transparent;
-      line-height: 1.2;
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px;
+      border-radius: var(--radius-pill); font-size: 0.71rem; font-weight: 680;
+      border: 1px solid transparent; line-height: 1.2;
     }
     .fit-direct { background: var(--status-direct-bg); color: var(--status-direct-text); border-color: var(--status-direct-border); }
     .fit-modified { background: var(--status-modified-bg); color: var(--status-modified-text); border-color: var(--status-modified-border); }
@@ -567,51 +480,29 @@
     .fit-unverified { background: var(--status-unverified-bg); color: var(--status-unverified-text); border: 1px dashed var(--status-unverified-border); }
 
     /* Empty State */
-    .empty-state { padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .empty-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 18px;
-      background: var(--accent-soft);
-      color: var(--text-primary);
-      display: grid;
-      place-items: center;
-      margin-bottom: 4px;
-    }
+    .empty-state { padding: 34px 22px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .empty-icon { width: 58px; height: 58px; border-radius: 18px; background: var(--accent-soft); color: var(--text-primary); display: grid; place-items: center; margin-bottom: 4px; }
     .empty-state h3 { margin: 0; font-size: 1.15rem; font-weight: 740; }
     .empty-state p { margin: 0; max-width: 44ch; font-size: 0.9rem; color: var(--text-secondary); }
     .empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
 
     /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: var(--radius-md);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 660;
-      border: 1px solid transparent;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: var(--radius-md); font-family: inherit;
+      font-size: 0.9rem; font-weight: 660; border: 1px solid transparent; cursor: pointer;
       transition: transform var(--spring), background var(--spring), box-shadow var(--spring), border-color var(--spring);
       text-decoration: none;
     }
     .btn:active { transform: scale(0.96); }
     .btn-primary {
-      background: var(--accent-solid);
-      color: var(--accent-solid-text);
+      background: var(--accent-solid); color: var(--accent-solid-text);
       box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
     .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .btn-secondary {
-      background: var(--bg-elevated);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      color: var(--text-primary);
-      border-color: var(--border-hairline);
-      box-shadow: inset 0 1px 0 var(--glass-highlight);
+      background: var(--bg-elevated); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: var(--text-primary); border-color: var(--border-hairline); box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
     .btn-secondary:hover { background: var(--bg-subtle-hover); border-color: var(--border-strong); }
     .btn-danger { background: var(--status-incompatible-bg); color: var(--status-incompatible-text); border-color: var(--status-incompatible-border); }
@@ -620,26 +511,14 @@
     /* Add Tab Mode Switcher */
     .add-mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
     .add-mode-card {
-      padding: 14px 12px;
-      border-radius: var(--radius-lg);
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      text-align: center;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 660;
-      transition: all var(--spring);
+      padding: 14px 12px; border-radius: var(--radius-lg); color: var(--text-secondary);
+      display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
+      cursor: pointer; font-family: inherit; font-size: 0.84rem; font-weight: 660; transition: all var(--spring);
     }
     .add-mode-card:hover { border-color: var(--border-strong); color: var(--text-primary); }
     .add-mode-card.active {
-      background: var(--accent-solid);
-      color: var(--accent-solid-text);
-      border-color: var(--accent-solid);
-      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.28);
+      background: var(--accent-solid); color: var(--accent-solid-text);
+      border-color: var(--accent-solid); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.28);
     }
 
     .add-panel { display: none; }
@@ -652,17 +531,10 @@
     .form-group.full { grid-column: 1 / -1; }
     label { font-size: 0.82rem; font-weight: 680; color: var(--text-secondary); }
     .input, select, textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.42);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 0.93rem;
-      outline: none;
+      width: 100%; padding: 11px 14px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      color: var(--text-primary); font-family: inherit; font-size: 0.93rem; outline: none;
       transition: border-color var(--spring), box-shadow var(--spring), background var(--spring);
     }
     html[data-theme="dark"] .input,
@@ -671,38 +543,19 @@
       background: rgba(255, 255, 255, 0.06);
       border-color: rgba(255, 255, 255, 0.16);
     }
-    html[data-theme="dark"] select option {
-      background: #141417;
-      color: #F7F7F8;
-    }
-    .input:focus, select:focus, textarea:focus {
-      border-color: var(--accent-solid);
-      box-shadow: 0 0 0 3px var(--focus-ring);
-    }
+    html[data-theme="dark"] select option { background: #141417; color: #F7F7F8; }
+    .input:focus, select:focus, textarea:focus { border-color: var(--accent-solid); box-shadow: 0 0 0 3px var(--focus-ring); }
     textarea { resize: vertical; min-height: 84px; }
 
     /* Image Uploader */
     .upload-box {
-      border: 1.5px dashed var(--border-strong);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      background: var(--bg-subtle);
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      border: 1.5px dashed var(--border-strong); border-radius: var(--radius-lg); padding: 16px;
+      background: var(--bg-subtle); display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
     }
     .upload-preview {
-      width: 88px;
-      height: 88px;
-      border-radius: 14px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hairline);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      color: var(--text-muted);
+      width: 88px; height: 88px; border-radius: 14px; background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline); overflow: hidden; display: grid; place-items: center;
+      flex-shrink: 0; color: var(--text-muted);
     }
     .upload-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .upload-controls { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 190px; }
@@ -714,173 +567,88 @@
     .inline-builder select { flex: 1.2; min-width: 135px; }
     .suggestions-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .suggestion-chip {
-      padding: 5px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-secondary);
-      font-size: 0.75rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all var(--spring);
+      padding: 5px 10px; border-radius: var(--radius-pill); background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline); color: var(--text-secondary);
+      font-size: 0.75rem; font-weight: 600; cursor: pointer; transition: all var(--spring);
     }
     .suggestion-chip:hover { background: var(--accent-soft); color: var(--text-primary); border-color: var(--border-strong); }
 
     .compat-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .compat-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--bg-elevated);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-hairline);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: var(--radius-md); background: var(--bg-elevated);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--border-hairline);
     }
     .compat-item-main { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
     .compat-item-name { font-weight: 680; font-size: 0.9rem; }
     .compat-item-note { font-size: 0.78rem; color: var(--text-secondary); }
-    .remove-chip-btn {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      padding: 4px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-    }
+    .remove-chip-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; border-radius: 8px; display: grid; place-items: center; }
     .remove-chip-btn:hover { background: var(--bg-subtle); color: var(--status-incompatible-text); }
 
     .tag-chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
     .tag-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-elevated);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--border-hairline);
-      font-size: 0.78rem;
-      font-weight: 620;
-      color: var(--text-primary);
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px;
+      border-radius: var(--radius-pill); background: var(--bg-elevated);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-hairline); font-size: 0.78rem; font-weight: 620; color: var(--text-primary);
     }
     .tag-pill.interactive { cursor: pointer; transition: all var(--spring); }
     .tag-pill.interactive:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-    .tag-pill.active {
-      background: var(--accent-solid);
-      color: var(--accent-solid-text);
-      border-color: var(--accent-solid);
-    }
+    .tag-pill.active { background: var(--accent-solid); color: var(--accent-solid-text); border-color: var(--accent-solid); }
 
-    /* Search Screen */
-    .search-bar-wrap { position: relative; display: flex; align-items: center; margin-bottom: 14px; }
+    /* Search Bars (Shared by Home, Part #, and Search) */
+    .search-bar-wrap { position: relative; display: flex; align-items: center; margin-bottom: 16px; }
     .search-icon { position: absolute; left: 16px; color: var(--text-muted); pointer-events: none; display: grid; place-items: center; }
     .search-input {
-      width: 100%;
-      padding: 15px 46px;
-      border-radius: 18px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-elevated);
+      width: 100%; padding: 14px 46px; border-radius: 18px;
+      border: 1px solid var(--border-strong); background: var(--bg-elevated);
       backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
       -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
       box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-soft);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 1rem;
-      outline: none;
+      color: var(--text-primary); font-family: inherit; font-size: 0.98rem; outline: none;
       transition: border-color var(--spring), box-shadow var(--spring);
     }
     .search-input:focus { border-color: var(--accent-solid); box-shadow: 0 0 0 4px var(--focus-ring), var(--shadow-soft); }
     .search-clear {
-      position: absolute;
-      right: 12px;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      cursor: pointer;
-      display: none;
-      place-items: center;
+      position: absolute; right: 12px; width: 30px; height: 30px; border-radius: 50%;
+      border: none; background: var(--bg-subtle); color: var(--text-secondary);
+      cursor: pointer; display: none; place-items: center; font-size: 1.1rem;
     }
     .search-clear.visible { display: grid; }
 
     .filter-block { margin-bottom: 14px; }
     .filter-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      margin-bottom: 7px;
-      display: block;
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 7px; display: block;
     }
     .search-meta { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 12px; font-size: 0.84rem; color: var(--text-secondary); font-weight: 600; }
 
-    /* Floating Clear-Glass Bottom Navigation with Sliding Pill */
+    /* Floating Clear-Glass Bottom Navigation (4 Tabs: Home, Part #, Add, Search) */
     .bottom-nav-wrap {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: max(14px, env(safe-area-inset-bottom));
-      z-index: 45;
-      display: flex;
-      justify-content: center;
-      padding: 0 16px;
-      pointer-events: none;
+      position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom));
+      z-index: 45; display: flex; justify-content: center; padding: 0 14px; pointer-events: none;
     }
     .bottom-nav {
-      pointer-events: auto;
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      width: 100%;
-      max-width: 404px;
-      padding: 6px;
-      border-radius: 26px;
-      background: var(--bg-glass-strong);
-      backdrop-filter: blur(28px) saturate(190%);
+      pointer-events: auto; position: relative; display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 6px; width: 100%; max-width: 464px; padding: 6px; border-radius: 26px;
+      background: var(--bg-glass-strong); backdrop-filter: blur(28px) saturate(190%);
       -webkit-backdrop-filter: blur(28px) saturate(190%);
       border: 1px solid var(--border-strong);
       box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-float);
     }
     .nav-pill-indicator {
-      position: absolute;
-      top: 6px;
-      left: 6px;
-      bottom: 6px;
-      width: calc((100% - 24px) / 3);
-      border-radius: 20px;
-      background: var(--accent-solid);
+      position: absolute; top: 6px; left: 6px; bottom: 6px;
+      width: calc((100% - 30px) / 4);
+      border-radius: 20px; background: var(--accent-solid);
       box-shadow: 0 8px 20px -4px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
       transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 0;
-      pointer-events: none;
+      z-index: 0; pointer-events: none;
     }
     .nav-btn {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 9px 10px;
-      border-radius: 20px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
+      position: relative; z-index: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 3px; padding: 9px 6px;
+      border-radius: 20px; border: none; background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
       transition: color 240ms ease, transform var(--spring);
     }
     .nav-btn:active { transform: scale(0.94); }
@@ -889,69 +657,38 @@
 
     /* Modals */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(6, 8, 8, 0.56);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      overflow-y: auto;
+      position: fixed; inset: 0; z-index: 80; background: rgba(6, 8, 8, 0.56);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      display: none; align-items: center; justify-content: center; padding: 18px; overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; animation: fadeIn 180ms ease; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .modal-sheet {
-      width: 100%;
-      max-width: 640px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      background: var(--bg-glass-strong);
-      backdrop-filter: blur(28px) saturate(190%);
+      width: 100%; max-width: 640px; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
+      background: var(--bg-glass-strong); backdrop-filter: blur(28px) saturate(190%);
       -webkit-backdrop-filter: blur(28px) saturate(190%);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-xl);
       box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow-float);
-      padding: 22px;
-      position: relative;
-      animation: scaleIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 22px; position: relative; animation: scaleIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .modal-sheet.narrow { max-width: 460px; }
-    @keyframes scaleIn {
-      from { opacity: 0; transform: scale(0.95) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
+    @keyframes scaleIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .modal-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
     .detail-hero-img { width: 100%; max-height: 280px; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--border-hairline); margin-bottom: 16px; }
     .detail-placeholder { width: 100%; height: 170px; border-radius: var(--radius-lg); background: var(--bg-subtle); display: grid; place-items: center; margin-bottom: 16px; color: var(--text-muted); }
     .unverified-notice {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      padding: 10px 12px;
-      border-radius: var(--radius-md);
-      background: var(--status-unverified-bg);
-      border: 1px dashed var(--status-unverified-border);
-      color: var(--status-unverified-text);
-      font-size: 0.8rem;
-      margin-top: 10px;
+      display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px;
+      border-radius: var(--radius-md); background: var(--status-unverified-bg);
+      border: 1px dashed var(--status-unverified-border); color: var(--status-unverified-text);
+      font-size: 0.8rem; margin-top: 10px;
     }
     .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border-hairline); }
 
     /* Options Controls */
     .option-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 13px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-hairline);
-      margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 13px 14px; border-radius: var(--radius-md); background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline); margin-bottom: 10px;
     }
     .option-meta { display: flex; flex-direction: column; gap: 2px; }
     .option-title { font-size: 0.9rem; font-weight: 700; color: var(--text-primary); }
@@ -960,23 +697,12 @@
     .switch { position: relative; display: inline-block; width: 46px; height: 26px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .switch-slider {
-      position: absolute;
-      inset: 0;
-      cursor: pointer;
-      background: var(--border-strong);
-      border-radius: var(--radius-pill);
-      transition: background 220ms ease;
+      position: absolute; inset: 0; cursor: pointer; background: var(--border-strong);
+      border-radius: var(--radius-pill); transition: background 220ms ease;
     }
     .switch-slider::before {
-      content: "";
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      left: 3px;
-      top: 3px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      content: ""; position: absolute; width: 20px; height: 20px; left: 3px; top: 3px;
+      border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
       transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .switch input:checked + .switch-slider { background: var(--accent-solid); }
@@ -985,45 +711,25 @@
 
     .segmented-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
     .seg-btn {
-      padding: 8px 6px;
-      border-radius: 11px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 660;
-      cursor: pointer;
-      transition: all var(--spring);
+      padding: 8px 6px; border-radius: 11px; border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated); color: var(--text-secondary); font-family: inherit;
+      font-size: 0.78rem; font-weight: 660; cursor: pointer; transition: all var(--spring);
     }
     .seg-btn.active { background: var(--accent-solid); color: var(--accent-solid-text); border-color: var(--accent-solid); }
 
     /* Import Review */
     .import-conflict-row {
-      padding: 12px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-elevated);
-      margin-bottom: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated); margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
     }
     .import-conflict-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Toast */
     .toast-container { position: fixed; top: 76px; right: 18px; z-index: 100; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
     .toast {
-      pointer-events: auto;
-      padding: 11px 16px;
-      border-radius: 14px;
-      background: var(--accent-solid);
-      color: var(--accent-solid-text);
-      border: 1px solid var(--border-hairline);
-      box-shadow: var(--shadow-float);
-      font-size: 0.86rem;
-      font-weight: 650;
-      animation: fadeSlideUp 200ms ease;
+      pointer-events: auto; padding: 11px 16px; border-radius: 14px; background: var(--accent-solid);
+      color: var(--accent-solid-text); border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-float); font-size: 0.86rem; font-weight: 650; animation: fadeSlideUp 200ms ease;
     }
 
     @media (max-width: 640px) {
@@ -1100,52 +806,155 @@
           <p class="hero-subtitle">Store spare parts once, tag motorcycle fitments cleanly, and find the right fit offline in seconds.</p>
         </div>
 
-        <div class="stats-grid" id="homeStatsGrid">
-          <button class="stat-card" data-jump-search="all">
-            <span class="stat-value" id="statTotalParts">0</span>
-            <span class="stat-label">Saved Parts</span>
-          </button>
-          <button class="stat-card" data-jump-search="Direct Fit">
-            <span class="stat-value" id="statDirectFits">0</span>
-            <span class="stat-label">Direct Fit Links</span>
-          </button>
-          <button class="stat-card" data-jump-search="tags">
-            <span class="stat-value" id="statUniqueTags">0</span>
-            <span class="stat-label">Active Tags</span>
-          </button>
+        <!-- Home Search Bar -->
+        <div class="search-bar-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="search" id="homeSearchInput" class="search-input" placeholder="Quick search parts, part # (e.g. 36DH4174), or bike..." autocomplete="off" />
+          <button type="button" id="homeSearchClear" class="search-clear" aria-label="Clear home search">&times;</button>
         </div>
 
-        <div id="homeEmptyState" class="glass-card empty-state" style="display:none">
-          <div class="empty-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-            </svg>
+        <!-- Live Home Quick Search Results -->
+        <div id="homeQuickResultsSection" style="display:none;margin-bottom:22px;">
+          <div class="section-header" style="margin-top:8px;">
+            <h2 class="section-title" id="homeQuickResultsTitle">Matching Results</h2>
+            <button class="section-link" id="homeOpenFullSearchBtn">Open full Search &rarr;</button>
           </div>
-          <h3>Your workshop catalogue is empty</h3>
-          <p>Start by adding a spare part manually with its photo and compatibility tags, or import a catalogue file shared by another workshop.</p>
-          <div class="empty-actions">
-            <button class="btn btn-primary" id="emptyAddBtn">Add First Part</button>
-            <button class="btn btn-secondary" id="emptyImportBtn">Import Records</button>
+          <div id="homeQuickPartsGrid" class="products-grid" style="margin-bottom:14px;"></div>
+          <div id="homeQuickPnList" class="pn-list"></div>
+          <div id="homeQuickEmpty" class="glass-card empty-state" style="display:none;">
+            <p>No saved parts or part numbers match that query yet.</p>
           </div>
         </div>
 
-        <div id="recentlyAddedSection" style="display:none">
-          <div class="section-header">
-            <h2 class="section-title">Recently Added</h2>
-            <button class="section-link" id="homeBrowseAllBtn">Browse All &rarr;</button>
+        <div id="homeDefaultContent">
+          <div class="stats-grid" id="homeStatsGrid">
+            <button class="stat-card" data-jump="search-all">
+              <span class="stat-value" id="statTotalParts">0</span>
+              <span class="stat-label">Saved Parts</span>
+            </button>
+            <button class="stat-card" data-jump="partnos">
+              <span class="stat-value" id="statPartNumbers">0</span>
+              <span class="stat-label">Part Numbers</span>
+            </button>
+            <button class="stat-card" data-jump="search-direct">
+              <span class="stat-value" id="statDirectFits">0</span>
+              <span class="stat-label">Direct Fit Links</span>
+            </button>
           </div>
-          <div class="products-grid" id="recentlyAddedGrid"></div>
-        </div>
 
-        <div id="recentlyViewedSection" style="display:none">
-          <div class="section-header">
-            <h2 class="section-title">Recently Viewed</h2>
+          <div id="homeEmptyState" class="glass-card empty-state" style="display:none">
+            <div class="empty-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <h3>Your workshop catalogue is empty</h3>
+            <p>Add a spare part manually, save company part numbers in the Part # tab, or import records from another workshop.</p>
+            <div class="empty-actions">
+              <button class="btn btn-primary" id="emptyAddBtn">Add First Part</button>
+              <button class="btn btn-secondary" id="emptyPartNoBtn">Add Part #</button>
+              <button class="btn btn-secondary" id="emptyImportBtn">Import</button>
+            </div>
           </div>
-          <div class="products-grid" id="recentlyViewedGrid"></div>
+
+          <div id="recentlyAddedSection" style="display:none">
+            <div class="section-header">
+              <h2 class="section-title">Recently Added</h2>
+              <button class="section-link" id="homeBrowseAllBtn">Browse All &rarr;</button>
+            </div>
+            <div class="products-grid" id="recentlyAddedGrid"></div>
+          </div>
+
+          <div id="recentlyViewedSection" style="display:none">
+            <div class="section-header">
+              <h2 class="section-title">Recently Viewed</h2>
+            </div>
+            <div class="products-grid" id="recentlyViewedGrid"></div>
+          </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 2: ADD ==================== -->
+      <!-- ==================== TAB 2: PART NUMBERS ==================== -->
+      <section id="view-partnos" class="tab-view" aria-label="Part Numbers Directory">
+        <div class="hero-block">
+          <span class="hero-eyebrow">OEM &amp; Brand Part Codes</span>
+          <h1 class="hero-title">Part Numbers Directory</h1>
+          <p class="hero-subtitle">Add and find exact part numbers across Hero, Honda, Bajaj, TVS, Yamaha, and more.</p>
+        </div>
+
+        <div class="search-bar-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="search" id="pnSearchInput" class="search-input" placeholder="Find code (e.g. 36DH4174), part (Disc Pad), or bike (Pulsar 150)..." autocomplete="off" />
+          <button type="button" id="pnSearchClear" class="search-clear" aria-label="Clear part number search">&times;</button>
+        </div>
+
+        <div class="filter-block">
+          <span class="filter-label">Filter by Company</span>
+          <div class="tag-chips-wrap" id="pnCompanyFilters"></div>
+        </div>
+
+        <div class="section-header" style="margin-top:18px;">
+          <h2 class="section-title" id="pnCountHeading">Saved Part Numbers (0)</h2>
+          <button type="button" class="btn btn-primary btn-sm" id="togglePnFormBtn">+ Add Part #</button>
+        </div>
+
+        <!-- Add / Edit Part Number Form -->
+        <form id="pnForm" class="glass-card form-card" style="display:none;margin-bottom:18px;" novalidate>
+          <input type="hidden" id="pnEditingId" />
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;">
+            <h3 class="section-title" id="pnFormTitle">Add Part Number</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="pnCloseFormBtn">Close</button>
+          </div>
+
+          <div class="form-group">
+            <label for="pnCompany">Company / Make *</label>
+            <input class="input" id="pnCompany" type="text" placeholder="e.g. Bajaj, Hero, Honda, TVS" required />
+            <div class="suggestions-strip" id="pnCompanyQuickChips"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pnModel">Motorcycle / Model *</label>
+              <input class="input" id="pnModel" type="text" placeholder="e.g. Pulsar 150" required />
+              <div class="suggestions-strip" id="pnModelSuggestions"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="pnPartName">Spare Part Name *</label>
+              <input class="input" id="pnPartName" type="text" placeholder="e.g. Disc Pad" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pnCode">Part Number *</label>
+              <input class="input" id="pnCode" type="text" placeholder="e.g. 36DH4174" style="font-family:var(--font-mono);" required />
+            </div>
+
+            <div class="form-group">
+              <label for="pnNote">Spec / Position Note</label>
+              <input class="input" id="pnNote" type="text" placeholder="e.g. Front Disc, Genuine OEM" />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="pnCancelEditBtn" style="display:none;">Cancel Edit</button>
+            <button type="submit" class="btn btn-primary" id="pnSaveBtn">Save Part Number</button>
+          </div>
+        </form>
+
+        <div class="pn-list" id="pnListContainer"></div>
+
+        <div id="pnEmptyState" class="glass-card empty-state" style="display:none;">
+          <h3>No part numbers recorded yet</h3>
+          <p>Save company-wise part numbers like Bajaj <code>36DH4174</code> for Pulsar 150 Disc Pad so anyone in the workshop can find or copy them immediately.</p>
+          <button type="button" class="btn btn-primary btn-sm" id="pnEmptyAddBtn">+ Add First Part Number</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: ADD ==================== -->
       <section id="view-add" class="tab-view" aria-label="Add, Import or Export">
         <div class="hero-block">
           <h1 class="hero-title" id="addViewTitle">Catalogue Actions</h1>
@@ -1201,7 +1010,7 @@
 
               <div class="form-group">
                 <label for="partNumber">Part Number</label>
-                <input class="input" id="partNumber" type="text" placeholder="e.g. 14401-KST-940" />
+                <input class="input" id="partNumber" type="text" placeholder="e.g. 36DH4174" style="font-family:var(--font-mono);" />
               </div>
 
               <div class="form-group full">
@@ -1234,9 +1043,9 @@
             </div>
 
             <div class="form-group">
-              <label>Additional Search Tags (Make, Part Type, Keywords)</label>
+              <label>Additional Search Tags (Company, Part Type, Keywords)</label>
               <div class="inline-builder">
-                <input class="input" id="generalTagInput" type="text" placeholder="e.g. Hero, Timing Chain, OEM" autocomplete="off" />
+                <input class="input" id="generalTagInput" type="text" placeholder="e.g. Hero, Bajaj, Timing Chain" autocomplete="off" />
                 <button type="button" class="btn btn-secondary btn-sm" id="addGeneralTagBtn">+ Add Tag</button>
               </div>
               <div class="suggestions-strip" id="generalTagSuggestions"></div>
@@ -1263,7 +1072,7 @@
                 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
                   <label for="importFileInput" class="btn btn-primary" style="cursor:pointer;margin:0;">Select JSON File</label>
                   <input type="file" id="importFileInput" accept=".json,.motofit.json,application/json" style="display:none" />
-                  <span class="upload-hint">Validates structure, tags &amp; fit statuses automatically.</span>
+                  <span class="upload-hint">Validates parts, part numbers, tags &amp; fit statuses.</span>
                 </div>
               </div>
             </div>
@@ -1283,12 +1092,12 @@
           <div class="glass-card form-card">
             <h2 class="section-title" style="margin-bottom:8px;">Export Catalogue</h2>
             <p style="margin:0 0 18px;color:var(--text-secondary);font-size:0.9rem;">
-              Create a portable backup file containing your parts, compressed images, tags, and compatibility statuses. No account required.
+              Create a portable backup file containing your spare parts, part numbers directory, images, tags, and compatibility statuses.
             </p>
 
             <div class="compat-item" style="margin-bottom:14px;">
               <div>
-                <strong id="exportCountLabel">0 parts ready to export</strong>
+                <strong id="exportCountLabel">0 parts &amp; 0 part numbers ready</strong>
                 <div class="compat-item-note">Saved locally in IndexedDB</div>
               </div>
               <button type="button" class="btn btn-primary" id="exportAllBtn">Download Backup</button>
@@ -1305,7 +1114,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 3: SEARCH ==================== -->
+      <!-- ==================== TAB 4: SEARCH ==================== -->
       <section id="view-search" class="tab-view" aria-label="Search Catalogue">
         <div class="hero-block">
           <h1 class="hero-title">Search Parts &amp; Fitments</h1>
@@ -1316,7 +1125,7 @@
           <span class="search-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <input type="search" id="searchInput" class="search-input" placeholder="Try 'Timing Chain', 'Splendor Plus', '14401'..." autocomplete="off" />
+          <input type="search" id="searchInput" class="search-input" placeholder="Try 'Timing Chain', 'Splendor Plus', '36DH4174'..." autocomplete="off" />
           <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search">&times;</button>
         </div>
 
@@ -1352,20 +1161,24 @@
       </section>
     </main>
 
-    <!-- Floating Bottom Navigation (Exactly 3 Primary Tabs) -->
+    <!-- Floating Clear-Glass Bottom Navigation (Home, Part #, Add, Search) -->
     <nav class="bottom-nav-wrap" aria-label="Primary Navigation">
       <div class="bottom-nav">
         <div class="nav-pill-indicator" id="navPillIndicator" aria-hidden="true"></div>
         <button class="nav-btn active" data-tab="home" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           <span>Home</span>
         </button>
+        <button class="nav-btn" data-tab="partnos" type="button">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+          <span>Part #</span>
+        </button>
         <button class="nav-btn" data-tab="add" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
           <span>Add</span>
         </button>
         <button class="nav-btn" data-tab="search" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <span>Search</span>
         </button>
       </div>
@@ -1400,7 +1213,7 @@
       <div class="option-row">
         <div class="option-meta">
           <span class="option-title">Swipe Left / Right Tabs</span>
-          <span class="option-desc">Swipe horizontally to switch Home, Add &amp; Search</span>
+          <span class="option-desc">Swipe horizontally to switch Home, Part #, Add &amp; Search</span>
         </div>
         <label class="switch">
           <input type="checkbox" id="optSwipeToggle" />
@@ -1464,7 +1277,7 @@
   <!-- ==================== MODAL: CONFIRMATION ==================== -->
   <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <div class="modal-sheet narrow">
-      <h2 id="confirmTitle" style="margin:0 0 8px;font-size:1.18rem;">Delete Spare Part?</h2>
+      <h2 id="confirmTitle" style="margin:0 0 8px;font-size:1.18rem;">Delete Item?</h2>
       <p id="confirmMessage" style="margin:0;color:var(--text-secondary);font-size:0.92rem;"></p>
       <div class="modal-actions" style="justify-content:flex-end;">
         <button type="button" class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
@@ -1499,31 +1312,24 @@
 
       /* =========================================================
          1. APP GUARD: RESTRICT LONG-CLICK, REFRESH & ZOOMING
-            (Preserves normal vertical touch scrolling)
          ========================================================= */
       function initAppProtections() {
-        document.addEventListener('contextmenu', (e) => {
-          e.preventDefault();
-        }, { passive: false });
+        document.addEventListener('contextmenu', (e) => e.preventDefault(), { passive: false });
 
         ['gesturestart', 'gesturechange', 'gestureend'].forEach(evt => {
           document.addEventListener(evt, (e) => e.preventDefault(), { passive: false });
         });
 
-        // Only block multi-finger pinch zoom; single-finger vertical scroll stays untouched
         document.addEventListener('touchmove', (e) => {
           if (e.touches && e.touches.length > 1) e.preventDefault();
         }, { passive: false });
 
-        // Prevent double-tap zoom on non-form elements
         let lastTouchEnd = 0;
         document.addEventListener('touchend', (e) => {
           const now = Date.now();
           if (now - lastTouchEnd <= 260) {
             const tag = (e.target && e.target.tagName) || '';
-            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
-              e.preventDefault();
-            }
+            if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') e.preventDefault();
           }
           lastTouchEnd = now;
         }, { passive: false });
@@ -1535,22 +1341,24 @@
         document.addEventListener('keydown', (e) => {
           const k = (e.key || '').toLowerCase();
           if (k === 'f5') { e.preventDefault(); return; }
-          if ((e.ctrlKey || e.metaKey) && ['r', '+', '=', '-', '_', '0'].includes(k)) {
-            e.preventDefault();
-          }
+          if ((e.ctrlKey || e.metaKey) && ['r', '+', '=', '-', '_', '0'].includes(k)) e.preventDefault();
         });
       }
 
       /* =========================================================
-         2. CANONICAL TAG DICTIONARY
+         2. CANONICAL COMPANIES, TAGS & MODELS DICTIONARY
          ========================================================= */
+      const CANONICAL_COMPANIES = [
+        'Hero', 'Honda', 'Bajaj', 'TVS', 'Royal Enfield', 'Yamaha', 'Suzuki', 'KTM', 'Kawasaki'
+      ];
+
       const CANONICAL_CATEGORIES = [
         'Engine', 'Brakes', 'Transmission', 'Electrical', 'Suspension',
         'Filters', 'Cables', 'Lighting', 'Body & Frame', 'Wheels & Tyres', 'Fuel System'
       ];
 
       const CANONICAL_TAGS = [
-        'Hero', 'Honda', 'Bajaj', 'TVS', 'Royal Enfield', 'Yamaha', 'Suzuki', 'KTM', 'Kawasaki',
+        ...CANONICAL_COMPANIES,
         'Splendor Plus', 'HF Deluxe', 'Passion Pro', 'Glamour', 'Xpulse 200',
         'Activa 6G', 'Shine 125', 'SP 125', 'Unicorn 160', 'Hornet 2.0',
         'Pulsar 150', 'Pulsar NS200', 'Platina 100', 'CT 100', 'Dominar 400',
@@ -1558,7 +1366,7 @@
         'Classic 350', 'Bullet 350', 'Himalayan', 'Hunter 350', 'Meteor 350',
         'FZ-S V3', 'R15 V4', 'MT-15', 'RayZR 125',
         'Access 125', 'Gixxer 155', 'Duke 200', 'Duke 390',
-        'Timing Chain', 'Clutch Plate', 'Brake Pad', 'Brake Shoe', 'Air Filter',
+        'Timing Chain', 'Disc Pad', 'Clutch Plate', 'Brake Pad', 'Brake Shoe', 'Air Filter',
         'Oil Filter', 'Spark Plug', 'Chain Sprocket Kit', 'Clutch Cable', 'Throttle Cable',
         'Headlight Bulb', 'Rectifier Regulator', 'Stator Coil', 'Wheel Bearing', 'Fork Oil Seal'
       ];
@@ -1577,7 +1385,7 @@
       };
 
       const VALID_STATUSES = ['Direct Fit', 'Modified Fit', 'Incompatible', 'Unverified'];
-      const TAB_ORDER = ['home', 'add', 'search'];
+      const TAB_ORDER = ['home', 'partnos', 'add', 'search'];
 
       /* =========================================================
          3. USER PREFERENCES
@@ -1667,10 +1475,10 @@
       }
 
       /* =========================================================
-         5. INDEXEDDB STORAGE LAYER
+         5. INDEXEDDB STORAGE LAYER (v2 adds partNumbers store)
          ========================================================= */
       const DB_NAME = 'motofit_catalogue_db';
-      const DB_VERSION = 1;
+      const DB_VERSION = 2;
       let dbInstance = null;
 
       function openDB() {
@@ -1686,6 +1494,11 @@
             }
             if (!db.objectStoreNames.contains('tags')) {
               db.createObjectStore('tags', { keyPath: 'key' });
+            }
+            if (!db.objectStoreNames.contains('partNumbers')) {
+              const pnStore = db.createObjectStore('partNumbers', { keyPath: 'id' });
+              pnStore.createIndex('company', 'company');
+              pnStore.createIndex('partNumber', 'partNumber');
             }
           };
           req.onsuccess = (e) => { dbInstance = e.target.result; resolve(dbInstance); };
@@ -1726,15 +1539,16 @@
       async function dbClearAll() {
         const db = await openDB();
         return new Promise((resolve, reject) => {
-          const tx = db.transaction(['products', 'tags'], 'readwrite');
+          const tx = db.transaction(['products', 'tags', 'partNumbers'], 'readwrite');
           tx.objectStore('products').clear();
           tx.objectStore('tags').clear();
+          tx.objectStore('partNumbers').clear();
           tx.oncomplete = resolve;
           tx.onerror = () => reject(tx.error);
         });
       }
 
-      async function rebuildTagIndex(products) {
+      async function rebuildTagIndex(products, partNumbers) {
         const map = new Map();
         const touch = (label) => {
           const res = resolveCanonicalTag(label);
@@ -1746,6 +1560,10 @@
           if (p.category) touch(p.category);
           for (const t of (p.tags || [])) touch(t);
           for (const c of (p.compatibilities || [])) touch(c.tag);
+        }
+        for (const pn of partNumbers) {
+          if (pn.company) touch(pn.company);
+          if (pn.model) touch(pn.model);
         }
         state.savedTags = map;
         const db = await openDB();
@@ -1765,12 +1583,16 @@
       const state = {
         prefs: loadPrefs(),
         products: [],
+        partNumbers: [],
         savedTags: new Map(),
         activeTab: 'home',
         addMode: 'manual',
         draftImageData: '',
         draftCompatibilities: [],
         draftGeneralTags: [],
+        homeSearchQuery: '',
+        pnSearchQuery: '',
+        pnCompanyFilter: 'All',
         searchQuery: '',
         searchStatusFilter: 'All',
         activeTagFilters: new Set(),
@@ -1803,6 +1625,15 @@
           el.style.transition = 'all 220ms ease';
           setTimeout(() => el.remove(), 230);
         }, 2500);
+      }
+
+      async function copyText(text, label = 'Copied') {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`${label}: ${text}`);
+        } catch {
+          showToast('Copy blocked by browser.');
+        }
       }
 
       function statusClass(status) {
@@ -1922,6 +1753,7 @@
 
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (tab === 'home') renderHome();
+        if (tab === 'partnos') renderPartNumbersTab();
         if (tab === 'add') updateExportSummary();
         if (tab === 'search') renderSearch();
       }
@@ -1997,13 +1829,9 @@
         } else {
           headerBtn.style.display = 'none';
           optBtn.textContent = 'How to Install';
-          if (location.protocol === 'file:') {
-            desc.textContent = 'Opened via file:// — serve over HTTPS or localhost to install';
-          } else if (!window.isSecureContext) {
-            desc.textContent = 'Requires HTTPS or localhost for browser install';
-          } else {
-            desc.textContent = 'Use browser menu "Add to Home Screen / Install App"';
-          }
+          if (location.protocol === 'file:') desc.textContent = 'Opened via file:// — serve over HTTPS or localhost to install';
+          else if (!window.isSecureContext) desc.textContent = 'Requires HTTPS or localhost for browser install';
+          else desc.textContent = 'Use browser menu "Add to Home Screen / Install App"';
         }
       }
 
@@ -2011,67 +1839,43 @@
         if (state.deferredInstallPrompt) {
           state.deferredInstallPrompt.prompt();
           const { outcome } = await state.deferredInstallPrompt.userChoice;
-          if (outcome === 'accepted') {
-            state.deferredInstallPrompt = null;
-            showToast('Installing MOTOFIT...');
-          }
+          if (outcome === 'accepted') { state.deferredInstallPrompt = null; showToast('Installing MOTOFIT...'); }
           updatePWAInstallUI();
           return;
         }
-        if (location.protocol === 'file:' || !window.isSecureContext) {
-          showToast('Serve via HTTPS or localhost to enable PWA install.');
-        } else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
-          showToast('On iOS Safari: tap Share → Add to Home Screen.');
-        } else {
-          showToast('Open browser menu (⋮) → Install app / Add to Home screen.');
-        }
+        if (location.protocol === 'file:' || !window.isSecureContext) showToast('Serve via HTTPS or localhost to enable PWA install.');
+        else if (/iphone|ipad|ipod/i.test(navigator.userAgent)) showToast('On iOS Safari: tap Share → Add to Home Screen.');
+        else showToast('Open browser menu (⋮) → Install app / Add to Home screen.');
       }
 
       function downloadPngIcon(size) {
         const canvas = document.createElement('canvas');
-        canvas.width = size;
-        canvas.height = size;
+        canvas.width = size; canvas.height = size;
         const ctx = canvas.getContext('2d');
-        const r = size * 0.22;
         ctx.fillStyle = '#122B22';
-        ctx.beginPath();
-        ctx.roundRect(0, 0, size, size, r);
-        ctx.fill();
-
-        ctx.strokeStyle = '#A4E635';
-        ctx.lineWidth = size * 0.065;
-        ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.roundRect(0, 0, size, size, size * 0.22); ctx.fill();
+        ctx.strokeStyle = '#A4E635'; ctx.lineWidth = size * 0.065; ctx.lineCap = 'round';
         const c = size / 2;
-        ctx.beginPath();
-        ctx.arc(c, c, size * 0.14, 0, Math.PI * 2);
-        ctx.stroke();
-
+        ctx.beginPath(); ctx.arc(c, c, size * 0.14, 0, Math.PI * 2); ctx.stroke();
         for (let i = 0; i < 8; i++) {
           const ang = (i * Math.PI) / 4;
-          const x1 = c + Math.cos(ang) * size * 0.23;
-          const y1 = c + Math.sin(ang) * size * 0.23;
-          const x2 = c + Math.cos(ang) * size * 0.34;
-          const y2 = c + Math.sin(ang) * size * 0.34;
           ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
+          ctx.moveTo(c + Math.cos(ang) * size * 0.23, c + Math.sin(ang) * size * 0.23);
+          ctx.lineTo(c + Math.cos(ang) * size * 0.34, c + Math.sin(ang) * size * 0.34);
           ctx.stroke();
         }
         canvas.toBlob((blob) => {
           if (!blob) return;
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
-          a.href = url;
-          a.download = `icon-${size}.png`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
+          a.href = url; a.download = `icon-${size}.png`;
+          document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
         }, 'image/png');
       }
 
       /* =========================================================
-         9. RENDERING: PRODUCT CARDS & HOME
+         9. RENDERING: PRODUCT CARDS, HOME & HOME QUICK SEARCH
          ========================================================= */
       function buildProductCard(product) {
         const card = document.createElement('button');
@@ -2113,12 +1917,138 @@
         return card;
       }
 
+      function getUnifiedPartNumbers() {
+        const list = state.partNumbers.map(pn => ({ ...pn, source: 'directory' }));
+        // Also surface catalogue spare parts that carry a part number
+        for (const p of state.products) {
+          if (!p.partNumber) continue;
+          const normCode = p.partNumber.trim().toLowerCase();
+          const alreadyListed = list.some(item => item.partNumber.trim().toLowerCase() === normCode);
+          if (!alreadyListed) {
+            const firstBike = (p.compatibilities && p.compatibilities[0] && p.compatibilities[0].tag) || p.category || 'General';
+            const companyGuess = (p.tags || []).find(t => CANONICAL_COMPANIES.some(c => normalizeTagKey(c) === normalizeTagKey(t))) || 'Catalogue';
+            list.push({
+              id: p.id,
+              source: 'catalogue',
+              company: companyGuess,
+              model: firstBike,
+              partName: p.name,
+              partNumber: p.partNumber,
+              note: p.category || '',
+              createdAt: p.createdAt || 0
+            });
+          }
+        }
+        return list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      }
+
+      function buildPartNumberCard(entry) {
+        const card = document.createElement('div');
+        card.className = 'pn-row-card';
+        const isDir = entry.source === 'directory';
+        card.innerHTML = `
+          <div class="pn-row-main">
+            <div class="pn-meta-row">
+              <span class="pn-company-badge">${escapeHtml(entry.company || 'General')}</span>
+              ${entry.model ? `<span class="pn-model-badge">${escapeHtml(entry.model)}</span>` : ''}
+              ${!isDir ? `<span class="fit-badge fit-direct">In Catalogue</span>` : ''}
+            </div>
+            <div class="pn-title-line">
+              <span class="pn-part-name">${escapeHtml(entry.partName)}</span>
+              <span class="pn-code-pill">${escapeHtml(entry.partNumber)}</span>
+            </div>
+            ${entry.note ? `<div class="pn-note">${escapeHtml(entry.note)}</div>` : ''}
+          </div>
+          <div class="pn-actions">
+            <button type="button" class="btn btn-secondary btn-sm pn-copy-btn">Copy #</button>
+            ${isDir ? `
+              <button type="button" class="btn btn-secondary btn-sm pn-promote-btn" title="Create full spare part card with photo &amp; tags">+ Full Part</button>
+              <button type="button" class="btn btn-secondary btn-sm pn-edit-btn">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm pn-del-btn">Delete</button>
+            ` : `
+              <button type="button" class="btn btn-primary btn-sm pn-open-part-btn">View Part</button>
+            `}
+          </div>
+        `;
+
+        card.querySelector('.pn-copy-btn').addEventListener('click', () => copyText(entry.partNumber, 'Part number copied'));
+        if (isDir) {
+          card.querySelector('.pn-promote-btn').addEventListener('click', () => promotePartNumberToFullPart(entry));
+          card.querySelector('.pn-edit-btn').addEventListener('click', () => startEditPartNumber(entry.id));
+          card.querySelector('.pn-del-btn').addEventListener('click', () => {
+            openConfirmModal(
+              'Delete Part Number?',
+              `Remove part number "${entry.partNumber}" (${entry.company} · ${entry.partName})?`,
+              'Delete',
+              async () => {
+                await dbDelete('partNumbers', entry.id);
+                await reloadCatalogue();
+                showToast('Part number deleted.');
+              }
+            );
+          });
+        } else {
+          card.querySelector('.pn-open-part-btn').addEventListener('click', () => openProductDetail(entry.id));
+        }
+        return card;
+      }
+
+      function renderHomeQuickSearch() {
+        const q = state.homeSearchQuery.trim();
+        $('homeSearchClear').classList.toggle('visible', q.length > 0);
+
+        if (!q) {
+          $('homeQuickResultsSection').style.display = 'none';
+          $('homeDefaultContent').style.display = 'block';
+          return;
+        }
+
+        $('homeDefaultContent').style.display = 'none';
+        $('homeQuickResultsSection').style.display = 'block';
+
+        const qL = q.toLowerCase();
+        const qNorm = normalizeTagKey(q);
+
+        const matchedParts = state.products.filter(p => {
+          const tags = getAllProductTags(p);
+          return (p.name || '').toLowerCase().includes(qL) ||
+            (p.partNumber || '').toLowerCase().includes(qL) ||
+            (p.category || '').toLowerCase().includes(qL) ||
+            (p.description || '').toLowerCase().includes(qL) ||
+            tags.some(t => t.key.includes(qNorm));
+        }).slice(0, 4);
+
+        const matchedPNs = getUnifiedPartNumbers().filter(pn =>
+          (pn.partNumber || '').toLowerCase().includes(qL) ||
+          (pn.partName || '').toLowerCase().includes(qL) ||
+          (pn.company || '').toLowerCase().includes(qL) ||
+          (pn.model || '').toLowerCase().includes(qL) ||
+          (pn.note || '').toLowerCase().includes(qL)
+        ).slice(0, 6);
+
+        const partsGrid = $('homeQuickPartsGrid');
+        const pnList = $('homeQuickPnList');
+        partsGrid.innerHTML = '';
+        pnList.innerHTML = '';
+
+        matchedParts.forEach(p => partsGrid.appendChild(buildProductCard(p)));
+        matchedPNs.forEach(pn => pnList.appendChild(buildPartNumberCard(pn)));
+
+        const total = matchedParts.length + matchedPNs.length;
+        $('homeQuickResultsTitle').textContent = `${total} Quick ${total === 1 ? 'Match' : 'Matches'}`;
+        $('homeQuickEmpty').style.display = total === 0 ? 'flex' : 'none';
+      }
+
       function renderHome() {
         const products = state.products;
+        const unifiedPNs = getUnifiedPartNumbers();
+
         $('statTotalParts').textContent = products.length;
+        $('statPartNumbers').textContent = unifiedPNs.length;
         const directTotal = products.reduce((sum, p) => sum + (p.compatibilities || []).filter(c => c.status === 'Direct Fit').length, 0);
         $('statDirectFits').textContent = directTotal;
-        $('statUniqueTags').textContent = state.savedTags.size;
+
+        renderHomeQuickSearch();
 
         if (products.length === 0) {
           $('homeEmptyState').style.display = 'flex';
@@ -2147,7 +2077,190 @@
       }
 
       /* =========================================================
-         10. ADD / EDIT FORM & TAG BUILDERS
+         10. PART NUMBERS TAB LOGIC
+         ========================================================= */
+      function renderPnFormChips() {
+        const cWrap = $('pnCompanyQuickChips');
+        cWrap.innerHTML = '';
+        CANONICAL_COMPANIES.forEach(comp => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'suggestion-chip';
+          btn.textContent = comp;
+          btn.addEventListener('click', () => { $('pnCompany').value = comp; });
+          cWrap.appendChild(btn);
+        });
+
+        renderPnModelSuggestions();
+      }
+
+      function renderPnModelSuggestions() {
+        const input = $('pnModel').value;
+        const list = getTagSuggestions(input, new Set(CANONICAL_COMPANIES.map(normalizeTagKey)));
+        const wrap = $('pnModelSuggestions');
+        wrap.innerHTML = '';
+        list.slice(0, 6).forEach(item => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'suggestion-chip';
+          btn.textContent = item.label;
+          btn.addEventListener('click', () => { $('pnModel').value = item.label; });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function openPnForm(show = true) {
+        $('pnForm').style.display = show ? 'block' : 'none';
+        $('togglePnFormBtn').textContent = show ? 'Hide Form' : '+ Add Part #';
+      }
+
+      function resetPnForm() {
+        $('pnForm').reset();
+        $('pnEditingId').value = '';
+        $('pnFormTitle').textContent = 'Add Part Number';
+        $('pnSaveBtn').textContent = 'Save Part Number';
+        $('pnCancelEditBtn').style.display = 'none';
+      }
+
+      function startEditPartNumber(id) {
+        const entry = state.partNumbers.find(x => x.id === id);
+        if (!entry) return;
+        openPnForm(true);
+        $('pnEditingId').value = entry.id;
+        $('pnCompany').value = entry.company || '';
+        $('pnModel').value = entry.model || '';
+        $('pnPartName').value = entry.partName || '';
+        $('pnCode').value = entry.partNumber || '';
+        $('pnNote').value = entry.note || '';
+        $('pnFormTitle').textContent = `Edit Part # (${entry.partNumber})`;
+        $('pnSaveBtn').textContent = 'Update Part Number';
+        $('pnCancelEditBtn').style.display = 'inline-flex';
+        window.scrollTo({ top: 180, behavior: 'smooth' });
+      }
+
+      function promotePartNumberToFullPart(entry) {
+        switchTab('add', 'auto');
+        switchAddMode('manual');
+        resetPartForm();
+        $('partName').value = entry.partName || '';
+        $('partNumber').value = entry.partNumber || '';
+        $('partDescription').value = entry.note || '';
+        if (entry.model) {
+          state.draftCompatibilities = [{
+            tag: resolveCanonicalTag(entry.model).label,
+            status: state.prefs.defaultFitStatus || 'Unverified',
+            note: entry.note || ''
+          }];
+        }
+        if (entry.company) {
+          state.draftGeneralTags = [resolveCanonicalTag(entry.company).label];
+        }
+        renderDraftCompatibilities();
+        renderDraftGeneralTags();
+        renderCompatSuggestions();
+        renderGeneralTagSuggestions();
+        showToast('Pre-filled from Part # directory. Add photo & save!');
+      }
+
+      async function handleSavePartNumber(e) {
+        e.preventDefault();
+        const rawCompany = $('pnCompany').value.trim();
+        const rawModel = $('pnModel').value.trim();
+        const partName = $('pnPartName').value.trim();
+        const partNumber = $('pnCode').value.trim().toUpperCase();
+        const note = $('pnNote').value.trim();
+
+        if (!rawCompany || !rawModel || !partName || !partNumber) {
+          showToast('Fill in Company, Model, Part Name, and Part Number.');
+          return;
+        }
+
+        const company = resolveCanonicalTag(rawCompany).label;
+        const model = resolveCanonicalTag(rawModel).label;
+        const editingId = $('pnEditingId').value;
+
+        if (!editingId) {
+          const dup = state.partNumbers.find(x =>
+            x.partNumber.trim().toLowerCase() === partNumber.toLowerCase() &&
+            normalizeTagKey(x.company) === normalizeTagKey(company) &&
+            normalizeTagKey(x.model) === normalizeTagKey(model)
+          );
+          if (dup) {
+            showToast(`"${partNumber}" for ${company} ${model} already exists.`);
+            return;
+          }
+        }
+
+        const existing = editingId ? state.partNumbers.find(x => x.id === editingId) : null;
+        const record = {
+          id: editingId || generateId(),
+          company,
+          model,
+          partName: titleCaseTag(partName),
+          partNumber,
+          note,
+          createdAt: existing ? existing.createdAt : Date.now(),
+          updatedAt: Date.now()
+        };
+
+        await dbPut('partNumbers', record);
+        await reloadCatalogue();
+        resetPnForm();
+        openPnForm(false);
+        showToast(editingId ? 'Part number updated.' : 'Part number saved.');
+      }
+
+      function renderPartNumbersTab() {
+        const unified = getUnifiedPartNumbers();
+        $('pnSearchClear').classList.toggle('visible', state.pnSearchQuery.length > 0);
+
+        // Company Filter Chips (canonical + any custom saved companies)
+        const companySet = new Map();
+        companySet.set('All', 'All Companies');
+        CANONICAL_COMPANIES.forEach(c => companySet.set(normalizeTagKey(c), c));
+        unified.forEach(u => {
+          if (u.company && u.company !== 'Catalogue') {
+            const k = normalizeTagKey(u.company);
+            if (!companySet.has(k)) companySet.set(k, u.company);
+          }
+        });
+
+        const filtersWrap = $('pnCompanyFilters');
+        filtersWrap.innerHTML = '';
+        for (const [key, label] of companySet.entries()) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tag-pill interactive' + (state.pnCompanyFilter === key ? ' active' : '');
+          btn.textContent = label;
+          btn.addEventListener('click', () => { state.pnCompanyFilter = key; renderPartNumbersTab(); });
+          filtersWrap.appendChild(btn);
+        }
+
+        const q = state.pnSearchQuery.trim().toLowerCase();
+        const filtered = unified.filter(item => {
+          if (state.pnCompanyFilter !== 'All' && normalizeTagKey(item.company) !== state.pnCompanyFilter) return false;
+          if (!q) return true;
+          return (item.partNumber || '').toLowerCase().includes(q) ||
+            (item.partName || '').toLowerCase().includes(q) ||
+            (item.company || '').toLowerCase().includes(q) ||
+            (item.model || '').toLowerCase().includes(q) ||
+            (item.note || '').toLowerCase().includes(q);
+        });
+
+        $('pnCountHeading').textContent = `Saved Part Numbers (${filtered.length})`;
+        const listEl = $('pnListContainer');
+        listEl.innerHTML = '';
+
+        if (filtered.length === 0) {
+          $('pnEmptyState').style.display = 'flex';
+        } else {
+          $('pnEmptyState').style.display = 'none';
+          filtered.forEach(entry => listEl.appendChild(buildPartNumberCard(entry)));
+        }
+      }
+
+      /* =========================================================
+         11. ADD / EDIT SPARE PART FORM
          ========================================================= */
       function renderCategoryChips() {
         const wrap = $('categoryQuickChips');
@@ -2189,10 +2302,7 @@
           btn.type = 'button';
           btn.className = 'suggestion-chip';
           btn.textContent = `+ ${item.label}`;
-          btn.addEventListener('click', () => {
-            $('compatTagInput').value = item.label;
-            addDraftCompatibility();
-          });
+          btn.addEventListener('click', () => { $('compatTagInput').value = item.label; addDraftCompatibility(); });
           wrap.appendChild(btn);
         });
       }
@@ -2208,10 +2318,7 @@
           btn.type = 'button';
           btn.className = 'suggestion-chip';
           btn.textContent = `+ ${item.label}`;
-          btn.addEventListener('click', () => {
-            $('generalTagInput').value = item.label;
-            addDraftGeneralTag();
-          });
+          btn.addEventListener('click', () => { $('generalTagInput').value = item.label; addDraftGeneralTag(); });
           wrap.appendChild(btn);
         });
       }
@@ -2224,12 +2331,8 @@
         const note = $('compatNoteInput').value.trim();
 
         const idx = state.draftCompatibilities.findIndex(c => normalizeTagKey(c.tag) === resolved.key);
-        if (idx >= 0) {
-          state.draftCompatibilities[idx] = { tag: resolved.label, status, note };
-          showToast(`Updated "${resolved.label}" (${status})`);
-        } else {
-          state.draftCompatibilities.push({ tag: resolved.label, status, note });
-        }
+        if (idx >= 0) { state.draftCompatibilities[idx] = { tag: resolved.label, status, note }; showToast(`Updated "${resolved.label}" (${status})`); }
+        else state.draftCompatibilities.push({ tag: resolved.label, status, note });
 
         $('compatTagInput').value = '';
         $('compatNoteInput').value = '';
@@ -2264,9 +2367,7 @@
         const raw = $('generalTagInput').value;
         const resolved = resolveCanonicalTag(raw);
         if (!resolved) return;
-        if (!state.draftGeneralTags.some(t => normalizeTagKey(t) === resolved.key)) {
-          state.draftGeneralTags.push(resolved.label);
-        }
+        if (!state.draftGeneralTags.some(t => normalizeTagKey(t) === resolved.key)) state.draftGeneralTags.push(resolved.label);
         $('generalTagInput').value = '';
         renderDraftGeneralTags();
         renderGeneralTagSuggestions();
@@ -2348,7 +2449,7 @@
         if (!name) { showToast('Please enter a product name.'); $('partName').focus(); return; }
 
         const editingId = $('editingId').value;
-        const partNumber = $('partNumber').value.trim();
+        const partNumber = $('partNumber').value.trim().toUpperCase();
         const rawCategory = $('partCategory').value.trim();
         const categoryResolved = rawCategory ? resolveCanonicalTag(rawCategory).label : '';
         const description = $('partDescription').value.trim();
@@ -2394,7 +2495,7 @@
       }
 
       /* =========================================================
-         11. SEARCH & FILTERING
+         12. SEARCH TAB FILTERING
          ========================================================= */
       function renderStatusFilterChips() {
         const wrap = $('statusFilters');
@@ -2530,7 +2631,7 @@
       }
 
       /* =========================================================
-         12. DETAIL MODAL, CONFIRMATION, EXPORT & IMPORT
+         13. DETAIL MODAL, CONFIRMATION, EXPORT & IMPORT
          ========================================================= */
       async function openProductDetail(productId) {
         const product = state.products.find(p => p.id === productId);
@@ -2607,12 +2708,7 @@
         `;
 
         const copyBtn = $('copyPartNoBtn');
-        if (copyBtn) {
-          copyBtn.addEventListener('click', async () => {
-            try { await navigator.clipboard.writeText(product.partNumber); showToast('Part number copied.'); }
-            catch { showToast('Copy blocked by browser.'); }
-          });
-        }
+        if (copyBtn) copyBtn.addEventListener('click', () => copyText(product.partNumber, 'Part number copied'));
 
         $('detailBody').querySelectorAll('.detail-tag-jump').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -2625,7 +2721,7 @@
         });
 
         $('detailEditBtn').addEventListener('click', () => startEditProduct(product.id));
-        $('detailExportBtn').addEventListener('click', () => exportProducts([product], `motofit-${slugify(product.name)}.motofit.json`));
+        $('detailExportBtn').addEventListener('click', () => exportCatalogue([product], [], `motofit-${slugify(product.name)}.motofit.json`));
         $('detailDeleteBtn').addEventListener('click', () => {
           openConfirmModal(
             'Delete Spare Part?',
@@ -2659,17 +2755,22 @@
       }
 
       function updateExportSummary() {
-        const count = state.products.length;
-        $('exportCountLabel').textContent = `${count} ${count === 1 ? 'part' : 'parts'} ready to export`;
+        $('exportCountLabel').textContent = `${state.products.length} parts & ${state.partNumbers.length} part numbers ready`;
       }
 
-      function buildExportPayload(products) {
-        return JSON.stringify({ app: 'MOTOFIT', schemaVersion: 1, exportedAt: new Date().toISOString(), products }, null, 2);
+      function buildExportPayload(products, partNumbers) {
+        return JSON.stringify({
+          app: 'MOTOFIT',
+          schemaVersion: 2,
+          exportedAt: new Date().toISOString(),
+          products,
+          partNumbers
+        }, null, 2);
       }
 
-      function exportProducts(products, filename) {
-        if (!products.length) { showToast('No parts available to export.'); return; }
-        const blob = new Blob([buildExportPayload(products)], { type: 'application/json' });
+      function exportCatalogue(products, partNumbers, filename) {
+        if (!products.length && !partNumbers.length) { showToast('Nothing available to export yet.'); return; }
+        const blob = new Blob([buildExportPayload(products, partNumbers)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -2681,15 +2782,15 @@
         showToast('Export file downloaded.');
       }
 
-      async function shareExportFile(products) {
-        if (!products.length) { showToast('No parts available to share.'); return; }
+      async function shareExportFile(products, partNumbers) {
+        if (!products.length && !partNumbers.length) { showToast('Nothing available to share yet.'); return; }
         const fileName = `motofit-catalogue-${new Date().toISOString().slice(0, 10)}.motofit.json`;
-        const file = new File([buildExportPayload(products)], fileName, { type: 'application/json' });
+        const file = new File([buildExportPayload(products, partNumbers)], fileName, { type: 'application/json' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ title: 'MOTOFIT Spare Parts Catalogue', files: [file] }); return; }
+          try { await navigator.share({ title: 'MOTOFIT Catalogue', files: [file] }); return; }
           catch (err) { if (err && err.name === 'AbortError') return; }
         }
-        exportProducts(products, fileName);
+        exportCatalogue(products, partNumbers, fileName);
       }
 
       function sanitizeImportedProduct(raw) {
@@ -2720,7 +2821,7 @@
         return {
           id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : generateId(),
           name: name.slice(0, 140),
-          partNumber: typeof raw.partNumber === 'string' ? raw.partNumber.trim().slice(0, 80) : '',
+          partNumber: typeof raw.partNumber === 'string' ? raw.partNumber.trim().toUpperCase().slice(0, 80) : '',
           category,
           description: typeof raw.description === 'string' ? raw.description.trim().slice(0, 1200) : '',
           imageData: safeImage,
@@ -2732,21 +2833,47 @@
         };
       }
 
+      function sanitizeImportedPartNumber(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const partNumber = typeof raw.partNumber === 'string' ? raw.partNumber.trim().toUpperCase() : '';
+        const partName = typeof raw.partName === 'string' ? raw.partName.trim() : '';
+        if (!partNumber || !partName) return null;
+        return {
+          id: typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : generateId(),
+          company: typeof raw.company === 'string' && raw.company.trim() ? resolveCanonicalTag(raw.company).label : 'General',
+          model: typeof raw.model === 'string' && raw.model.trim() ? resolveCanonicalTag(raw.model).label : '',
+          partName: titleCaseTag(partName).slice(0, 120),
+          partNumber: partNumber.slice(0, 80),
+          note: typeof raw.note === 'string' ? raw.note.trim().slice(0, 180) : '',
+          createdAt: typeof raw.createdAt === 'number' ? raw.createdAt : Date.now(),
+          updatedAt: Date.now()
+        };
+      }
+
       function parseAndReviewImport(rawText) {
         let parsed;
         try { parsed = JSON.parse(rawText); } catch { showToast('Invalid JSON format.'); return; }
 
-        let candidates = [];
-        if (Array.isArray(parsed)) candidates = parsed;
-        else if (parsed && Array.isArray(parsed.products)) candidates = parsed.products;
-        else if (parsed && typeof parsed === 'object' && parsed.name) candidates = [parsed];
-        else { showToast('No valid MOTOFIT product records found.'); return; }
+        let prodCandidates = [];
+        let pnCandidates = [];
+        if (Array.isArray(parsed)) {
+          prodCandidates = parsed;
+        } else if (parsed && typeof parsed === 'object') {
+          if (Array.isArray(parsed.products)) prodCandidates = parsed.products;
+          else if (parsed.name) prodCandidates = [parsed];
+          if (Array.isArray(parsed.partNumbers)) pnCandidates = parsed.partNumbers;
+        }
 
-        const sanitized = candidates.map(sanitizeImportedProduct).filter(Boolean);
-        if (!sanitized.length) { showToast('No valid product entries passed validation.'); return; }
+        const sanitizedProds = prodCandidates.map(sanitizeImportedProduct).filter(Boolean);
+        const sanitizedPNs = pnCandidates.map(sanitizeImportedPartNumber).filter(Boolean);
+
+        if (!sanitizedProds.length && !sanitizedPNs.length) {
+          showToast('No valid MOTOFIT records found.');
+          return;
+        }
 
         const newItems = [], conflicts = [];
-        for (const incoming of sanitized) {
+        for (const incoming of sanitizedProds) {
           const normPN = incoming.partNumber.toLowerCase().replace(/\s+/g, '');
           const match = state.products.find(existing =>
             existing.id === incoming.id ||
@@ -2754,8 +2881,19 @@
             (existing.name.toLowerCase() === incoming.name.toLowerCase() &&
              (existing.category || '').toLowerCase() === (incoming.category || '').toLowerCase())
           );
-          if (match) conflicts.push({ incoming, existing: match, resolution: 'skip' });
-          else newItems.push(incoming);
+          if (match) conflicts.push({ kind: 'product', incoming, existing: match, resolution: 'skip' });
+          else newItems.push({ kind: 'product', item: incoming });
+        }
+
+        for (const incoming of sanitizedPNs) {
+          const match = state.partNumbers.find(existing =>
+            existing.id === incoming.id ||
+            (existing.partNumber.toLowerCase() === incoming.partNumber.toLowerCase() &&
+             normalizeTagKey(existing.company) === normalizeTagKey(incoming.company) &&
+             normalizeTagKey(existing.model) === normalizeTagKey(incoming.model))
+          );
+          if (match) conflicts.push({ kind: 'partNumber', incoming, existing: match, resolution: 'skip' });
+          else newItems.push({ kind: 'partNumber', item: incoming });
         }
 
         state.pendingImportPlan = { newItems, conflicts };
@@ -2768,7 +2906,7 @@
         const { newItems, conflicts } = plan;
 
         $('importSummaryText').textContent =
-          `${newItems.length} new ${newItems.length === 1 ? 'part' : 'parts'} ready to add · ${conflicts.length} ${conflicts.length === 1 ? 'conflict' : 'conflicts'} detected`;
+          `${newItems.length} new ${newItems.length === 1 ? 'record' : 'records'} ready · ${conflicts.length} ${conflicts.length === 1 ? 'conflict' : 'conflicts'} detected`;
 
         const body = $('importReviewBody');
         body.innerHTML = '';
@@ -2780,7 +2918,7 @@
           info.innerHTML = `
             <div>
               <strong>${newItems.length} New ${newItems.length === 1 ? 'Record' : 'Records'}</strong>
-              <div class="compat-item-note">${newItems.slice(0, 4).map(i => escapeHtml(i.name)).join(', ')}${newItems.length > 4 ? ` +${newItems.length - 4} more` : ''}</div>
+              <div class="compat-item-note">${newItems.slice(0, 4).map(x => escapeHtml(x.kind === 'product' ? x.item.name : `${x.item.partNumber} (${x.item.partName})`)).join(', ')}${newItems.length > 4 ? ` +${newItems.length - 4} more` : ''}</div>
             </div>
             <span class="fit-badge fit-direct">Ready</span>
           `;
@@ -2794,14 +2932,15 @@
           body.appendChild(heading);
 
           conflicts.forEach((c, idx) => {
+            const label = c.kind === 'product' ? c.incoming.name : `${c.incoming.company} · ${c.incoming.partNumber}`;
+            const existingLabel = c.kind === 'product' ? c.existing.name : `${c.existing.company} · ${c.existing.partNumber}`;
             const row = document.createElement('div');
             row.className = 'import-conflict-row';
             row.innerHTML = `
               <div class="import-conflict-head">
                 <div>
-                  <strong>${escapeHtml(c.incoming.name)}</strong>
-                  ${c.incoming.partNumber ? `<span class="product-part-no" style="margin-left:6px;">${escapeHtml(c.incoming.partNumber)}</span>` : ''}
-                  <div class="compat-item-note">Matches existing: "${escapeHtml(c.existing.name)}"</div>
+                  <strong>${escapeHtml(label)}</strong>
+                  <div class="compat-item-note">Matches existing: "${escapeHtml(existingLabel)}"</div>
                 </div>
                 <select class="input" data-conflict-idx="${idx}" style="width:auto;min-width:170px;padding:7px 10px;font-size:0.84rem;">
                   <option value="skip" selected>Skip (Keep Existing)</option>
@@ -2823,13 +2962,20 @@
         if (!plan) return;
         let added = 0, replaced = 0;
 
-        for (const item of plan.newItems) { await dbPut('products', item); added++; }
+        for (const entry of plan.newItems) {
+          await dbPut(entry.kind === 'product' ? 'products' : 'partNumbers', entry.item);
+          added++;
+        }
         for (const c of plan.conflicts) {
+          const store = c.kind === 'product' ? 'products' : 'partNumbers';
           if (c.resolution === 'copy') {
-            await dbPut('products', { ...c.incoming, id: generateId(), name: `${c.incoming.name} (Imported)` });
+            const copy = c.kind === 'product'
+              ? { ...c.incoming, id: generateId(), name: `${c.incoming.name} (Imported)` }
+              : { ...c.incoming, id: generateId(), note: `${c.incoming.note ? c.incoming.note + ' ' : ''}(Imported)` };
+            await dbPut(store, copy);
             added++;
           } else if (c.resolution === 'replace') {
-            await dbPut('products', { ...c.incoming, id: c.existing.id, createdAt: c.existing.createdAt });
+            await dbPut(store, { ...c.incoming, id: c.existing.id, createdAt: c.existing.createdAt });
             replaced++;
           }
         }
@@ -2844,7 +2990,7 @@
       }
 
       /* =========================================================
-         13. NETWORK & PWA REGISTRATION
+         14. NETWORK & PWA REGISTRATION
          ========================================================= */
       function updateNetworkBadge() {
         const online = navigator.onLine;
@@ -2859,12 +3005,14 @@
       }
 
       /* =========================================================
-         14. BOOTSTRAP & EVENT WIRING
+         15. BOOTSTRAP & EVENT WIRING
          ========================================================= */
       async function reloadCatalogue() {
         state.products = await dbGetAll('products');
-        await rebuildTagIndex(state.products);
+        state.partNumbers = await dbGetAll('partNumbers');
+        await rebuildTagIndex(state.products, state.partNumbers);
         renderHome();
+        if (state.activeTab === 'partnos') renderPartNumbersTab();
         if (state.activeTab === 'search') renderSearch();
         if (state.activeTab === 'add') {
           renderCompatSuggestions();
@@ -2897,6 +3045,7 @@
         await openDB();
         await reloadCatalogue();
         renderCategoryChips();
+        renderPnFormChips();
         renderCompatSuggestions();
         renderGeneralTagSuggestions();
 
@@ -2915,26 +3064,14 @@
         });
 
         // Options Modal
-        $('optionsOpenBtn').addEventListener('click', () => {
-          syncOptionsModalUI();
-          $('optionsModal').classList.add('open');
-        });
+        $('optionsOpenBtn').addEventListener('click', () => { syncOptionsModalUI(); $('optionsModal').classList.add('open'); });
         $('closeOptionsBtn').addEventListener('click', () => $('optionsModal').classList.remove('open'));
         $('optDoneBtn').addEventListener('click', () => $('optionsModal').classList.remove('open'));
         $('optionsModal').addEventListener('click', (e) => { if (e.target === $('optionsModal')) $('optionsModal').classList.remove('open'); });
 
-        $('optWorkshopName').addEventListener('input', (e) => {
-          state.prefs.workshopName = e.target.value;
-          savePrefs(state.prefs);
-          applyPreferences();
-        });
+        $('optWorkshopName').addEventListener('input', (e) => { state.prefs.workshopName = e.target.value; savePrefs(state.prefs); applyPreferences(); });
         $('optGlassModeGroup').querySelectorAll('.seg-btn').forEach(btn => {
-          btn.addEventListener('click', () => {
-            state.prefs.glassMode = btn.dataset.glass;
-            savePrefs(state.prefs);
-            applyPreferences();
-            syncOptionsModalUI();
-          });
+          btn.addEventListener('click', () => { state.prefs.glassMode = btn.dataset.glass; savePrefs(state.prefs); applyPreferences(); syncOptionsModalUI(); });
         });
         $('optSwipeToggle').addEventListener('change', (e) => { state.prefs.swipeTabs = e.target.checked; savePrefs(state.prefs); });
         $('optFluidToggle').addEventListener('change', (e) => { state.prefs.fluidGlow = e.target.checked; savePrefs(state.prefs); applyPreferences(); });
@@ -2942,12 +3079,13 @@
         $('optClearAllBtn').addEventListener('click', () => {
           openConfirmModal(
             'Clear All Workshop Data?',
-            'This will remove every saved spare part, photo, and compatibility tag from this device. Export a backup first if needed.',
+            'This will remove every saved spare part, part number, photo, and compatibility tag from this device.',
             'Clear Everything',
             async () => {
               await dbClearAll();
               $('optionsModal').classList.remove('open');
               resetPartForm();
+              resetPnForm();
               await reloadCatalogue();
               showToast('All local catalogue data cleared.');
             }
@@ -2960,16 +3098,44 @@
         });
         $('brandHomeBtn').addEventListener('click', () => switchTab('home', 'auto'));
 
-        // Home shortcuts
+        // Home Search & Shortcuts
+        $('homeSearchInput').addEventListener('input', (e) => {
+          state.homeSearchQuery = e.target.value;
+          renderHomeQuickSearch();
+        });
+        $('homeSearchClear').addEventListener('click', () => {
+          state.homeSearchQuery = '';
+          $('homeSearchInput').value = '';
+          renderHomeQuickSearch();
+        });
+        $('homeOpenFullSearchBtn').addEventListener('click', () => {
+          state.searchQuery = state.homeSearchQuery;
+          $('searchInput').value = state.homeSearchQuery;
+          switchTab('search', 'auto');
+        });
+
         $('homeStatsGrid').querySelectorAll('.stat-card').forEach(card => {
           card.addEventListener('click', () => {
-            state.searchStatusFilter = card.dataset.jumpSearch === 'Direct Fit' ? 'Direct Fit' : 'All';
+            const target = card.dataset.jump;
+            if (target === 'partnos') { switchTab('partnos', 'auto'); return; }
+            state.searchStatusFilter = target === 'search-direct' ? 'Direct Fit' : 'All';
             switchTab('search', 'auto');
           });
         });
         $('emptyAddBtn').addEventListener('click', () => { switchTab('add', 'auto'); switchAddMode('manual'); });
+        $('emptyPartNoBtn').addEventListener('click', () => { switchTab('partnos', 'auto'); openPnForm(true); });
         $('emptyImportBtn').addEventListener('click', () => { switchTab('add', 'auto'); switchAddMode('import'); });
         $('homeBrowseAllBtn').addEventListener('click', () => switchTab('search', 'auto'));
+
+        // Part Numbers Tab
+        $('pnSearchInput').addEventListener('input', (e) => { state.pnSearchQuery = e.target.value; renderPartNumbersTab(); });
+        $('pnSearchClear').addEventListener('click', () => { state.pnSearchQuery = ''; $('pnSearchInput').value = ''; renderPartNumbersTab(); });
+        $('togglePnFormBtn').addEventListener('click', () => openPnForm($('pnForm').style.display === 'none'));
+        $('pnCloseFormBtn').addEventListener('click', () => { resetPnForm(); openPnForm(false); });
+        $('pnEmptyAddBtn').addEventListener('click', () => openPnForm(true));
+        $('pnCancelEditBtn').addEventListener('click', () => { resetPnForm(); openPnForm(false); });
+        $('pnModel').addEventListener('input', renderPnModelSuggestions);
+        $('pnForm').addEventListener('submit', handleSavePartNumber);
 
         // Add mode switcher
         document.querySelectorAll('.add-mode-card').forEach(card => {
@@ -3015,10 +3181,10 @@
           if (!txt) { showToast('Paste exported JSON first.'); return; }
           parseAndReviewImport(txt);
         });
-        $('exportAllBtn').addEventListener('click', () => exportProducts(state.products));
-        $('shareAllBtn').addEventListener('click', () => shareExportFile(state.products));
+        $('exportAllBtn').addEventListener('click', () => exportCatalogue(state.products, state.partNumbers));
+        $('shareAllBtn').addEventListener('click', () => shareExportFile(state.products, state.partNumbers));
 
-        // Search
+        // Search Tab
         $('searchInput').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderSearch(); });
         $('clearSearchBtn').addEventListener('click', () => { state.searchQuery = ''; $('searchInput').value = ''; renderSearch(); $('searchInput').focus(); });
         $('clearAllFiltersBtn').addEventListener('click', () => { state.activeTagFilters.clear(); state.searchStatusFilter = 'All'; renderSearch(); });
@@ -3057,4 +3223,4 @@
     })();
   </script>
 </body>
-            </html>
+</html>
